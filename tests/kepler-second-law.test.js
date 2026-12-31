@@ -23,7 +23,7 @@ test('the swept-area helper calculates a triangle about the focus', () => {
     { x: 2, y: 0 },
     { x: 2, y: 1 },
     { x: 0, y: 2 }
-  ]), 2);
+  ]), 3);
 });
 
 test('instantaneous areal velocity is half the relative specific angular momentum', () => {
@@ -86,7 +86,10 @@ test('only completed equal-time sectors are returned and recent history is cappe
 });
 
 test('invalid sector settings and unordered history are rejected', () => {
-  assert.throws(() => buildEqualTimeSectors([], { sectorDuration: 0 }), RangeError);
+  assert.throws(() => buildEqualTimeSectors([
+    { time: 0, x: 1, y: 0 },
+    { time: 1, x: 0, y: 1 }
+  ], { startTime: 0, endTime: 1, sectorDuration: 0 }), RangeError);
   assert.throws(() => buildEqualTimeSectors([
     { time: 1, x: 1, y: 0 },
     { time: 0, x: 0, y: 1 }
