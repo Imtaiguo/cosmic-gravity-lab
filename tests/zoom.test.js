@@ -9,6 +9,11 @@ test('2D zoom increases and decreases smoothly', () => {
 
 test('2D zoom is clamped to a useful range', () => {
   assert.equal(zoom2DScale(MAX_2D_ZOOM, -1), MAX_2D_ZOOM);
-  assert.equal(zoom2DScale(MIN_2D_ZOOM, 1), MIN_2D_ZOOM);
-  assert.equal(MAX_2D_ZOOM, 50);
+  assert.equal(MIN_2D_ZOOM, 0.02);
+  assert.equal(MAX_2D_ZOOM, 100);
+});
+
+test('2D zoom can reach the expanded 100x maximum', () => {
+  assert.equal(zoom2DScale(50, -1), 60);
+  assert.equal(zoom2DScale(100, -1), 100);
 });
