@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const OUTPUT_DIR = fileURLToPath(new URL('../assets/textures/solar-system/', import.meta.url));
-const SOURCE = 'https://ssi.solarsystemscope.com/textures/download/';
+const SOURCE = 'https://www.solarsystemscope.com/textures/download/';
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 const FILES = [
   '2k_sun.jpg', '2k_mercury.jpg', '2k_venus_atmosphere.jpg',
@@ -46,10 +46,15 @@ async function download(name) {
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const bytes = Buffer.from(await response.arrayBuffer());
+      const contentType = response.headers.get('content-type') || 'unknown';
       if (bytes.length < 1024 || bytes.length > MAX_FILE_BYTES) {
-        throw new Error(`unexpected file size: ${bytes.length} bytes`);
+        const preview = bytes.subarray(0, 240).toString('utf8').replace(/\\s+/g, ' ').trim();
+        throw new Error(`unexpected file size: ${bytes.length} bytes (HTTP ${response.status}, content-type: ${contentType}, body: ${preview})`);
       }
-      if (!hasValidSignature(name, bytes)) throw new Error('response is not a valid JPEG/PNG image');
+      if (!hasValidSignature(name, bytes)) {
+        const preview = bytes.subarray(0, 160).toString('utf8').replace(/\\s+/g, ' ').trim();
+        throw new Error(`response is not a valid JPEG/PNG image (content-type: ${contentType}, body: ${preview})`);
+      }
       await writeFile(temporary, bytes);
       await rename(temporary, destination);
       console.log(`Downloaded: ${name} (${bytes.length.toLocaleString()} bytes)`);
