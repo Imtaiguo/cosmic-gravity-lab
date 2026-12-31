@@ -32,14 +32,17 @@ npm run serve
 npm test
 ```
 
-## 使用 JPL 真实星历
+## 使用 JPL 真实星历（文件导入）
 
-1. 在页面上方选择日期。
-2. 点击“加载 JPL 星历”，等待太阳和八大行星状态向量返回。
-3. 页面以太阳系质心（SSB）为原点，使用 ICRF 参考系，并将数据统一换算为 AU、年和太阳质量单位。
-4. 加载后可以观察三维位置，也可以从该时刻的状态向量继续运行本项目的牛顿 N 体模拟。
+由于 JPL Horizons 的 API 不允许直接嵌入普通网站，网页不再从浏览器自动请求 API。请使用官方 Horizons 网页界面下载数据，再导入本项目：
 
-数据来自 [NASA/JPL Horizons API](https://ssd-api.jpl.nasa.gov/doc/horizons.html)。浏览器直接访问 JPL API 需要网络连接；若当前网络、浏览器跨域策略或 JPL 服务暂时阻止请求，页面会提示加载失败。该版本尚未配置代理服务。
+1. 打开 [NASA/JPL Horizons](https://ssd.jpl.nasa.gov/horizons/app.html)。
+2. 分别选择太阳（NAIF ID 10）和八大行星（水星 199、金星 299、地球 399、火星 499、木星 599、土星 699、天王星 799、海王星 899），每个天体单独生成一个文件。
+3. 每次查询统一设置：Ephemeris Type = **Vector Table**；Center = **Solar System Barycenter (SSB / 500@0)**；Start = 页面所选日期，Stop = 次日，Step = 1 d；Reference Plane = **FRAME**；Reference System = **ICRF**；Aberration Correction = **NONE**；Vector Table = **2**；Output Units = **AU-D**（也支持 KM-S）；CSV Format = **YES**；输出选择 **Download/Save**。
+4. 下载得到 9 个原始 TXT 文件后，回到本项目，选择同一个日期，点击“导入 JPL 文件”，一次性选择这 9 个文件。
+5. 页面识别文件中的目标天体 ID 和单位，换算为 AU、年、太阳质量单位后建立三维太阳系。
+
+请保留 Horizons 下载的原始 TXT 文件，不要用 Excel 另存。所有文件必须使用相同日期、SSB 原点和坐标参考设置。官方操作说明：[Horizons Manual](https://ssd.jpl.nasa.gov/horizons/manual.html)；[Web Interface Tutorial](https://ssd.jpl.nasa.gov/horizons/tutorial.html)。
 
 ## 重要的模型边界
 
