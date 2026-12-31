@@ -2,7 +2,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.m
 
 const TEXTURE_ROOT='https://spaceengine.solarsystemscope.com/textures/download/';
 const TEXTURES={
- sun:'2k_sun.jpg',mercury:'2k_mercury.jpg',venus:'2k_venus_surface.jpg',
+ sun:'2k_sun.jpg',mercury:'2k_mercury.jpg',venus:'2k_venus_atmosphere.jpg',venusSurface:'2k_venus_surface.jpg',
  earth:'2k_earth_daymap.jpg',earthClouds:'2k_earth_clouds.jpg',
  mars:'2k_mars.jpg',jupiter:'2k_jupiter.jpg',saturn:'2k_saturn.jpg',
  saturnRing:'2k_saturn_ring_alpha.png',uranus:'2k_uranus.jpg',neptune:'2k_neptune.jpg'
@@ -25,10 +25,10 @@ export class SolarSystemRenderer{
   this.sunLight=new THREE.PointLight(0xffefcf,180,0,2);this.scene.add(this.sunLight);
   this.loader=new THREE.TextureLoader();this.loader.setCrossOrigin('anonymous');
   this.textures={};this.bodies=new Map();this.trailLines=new Map();this.selectedHalo=null;
-  this.starField=this.makeStarField();this.scene.add(this.starField);
+  this.starField=this.makeStarField();this.scene.add(this.starField);this.makeOrbitGuides();
   this.ready=false;this.readyPromise=this.loadTextures().then(()=>{this.ready=true;});
  }
- makeStarField(){
+ makeOrbitGuides(){\n  const radii=[.387,.723,1,1.524,5.203,9.537,19.19,30.07];\n  for(const radius of radii){const pts=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,0,Math.sin(a)*radius));}const geo=new THREE.BufferGeometry().setFromPoints(pts);const line=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:0x53708e,transparent:true,opacity:.18}));this.scene.add(line);}\n }\n makeStarField(){
   const count=2600,positions=new Float32Array(count*3);
   for(let i=0;i<count;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=360+Math.random()*100;const q=Math.sqrt(1-u*u);positions[i*3]=r*q*Math.cos(a);positions[i*3+1]=r*u;positions[i*3+2]=r*q*Math.sin(a);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(positions,3));
