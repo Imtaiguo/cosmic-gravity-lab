@@ -30,3 +30,6 @@
 .target-follow-status{font-size:10px;line-height:1.7;color:#8294ac;margin:2px 0 10px}
 .target-follow-status b{color:#dceaf7;font-weight:600}
 #target-follow-toggle:disabled{opacity:.5;cursor:not-allowed}
+
+/* Simulation time and observation controls */
+.time-observation{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px}.time-observation-readout{display:grid;gap:4px;min-width:0}.time-observation-readout strong{font:14px var(--mono);color:#e4f0fc}.time-observation-readout small{font-size:9px;color:#8291a8}.time-jump-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.time-jump{border:1px solid #2b4059;border-radius:7px;background:#101d2d;color:#b9d2e5;padding:8px 11px;font:10px var(--sans);cursor:pointer}.time-jump:hover{border-color:#5b829c;color:#effaff}.time-jump[hidden]{display:none}@media(max-width:760px){.time-observation{align-items:flex-start;flex-direction:column}.time-jump-actions{justify-content:flex-start;width:100%}.time-jump{flex:1;min-width:65px}}
