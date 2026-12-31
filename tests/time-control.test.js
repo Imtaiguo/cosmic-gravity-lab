@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSimulation } from '../src/view/time-control.js';
+import { advanceSimulation, rebuildSimulationAtTime } from '../src/view/time-control.js';
 import { GravitySystem } from '../src/physics/system.js';
 const makeSystem = () => new GravitySystem({ bodies: [{ id: 'a', mass: 1, x: 0, y: 0, vx: 1, vy: 0 }], collision: false });
 test('time advance uses bounded positive physics substeps and updates system time', () => {
@@ -17,4 +17,30 @@ test('time advance stops before exceeding its integration-step budget', () => {
   const system = makeSystem();
   assert.throws(() => advanceSimulation(system, 1, 0.01, { maxSteps: 2 }), /safe integration-step limit/);
   assert.ok(Math.abs(system.time - 0.02) < 1e-12);
+});
+
+test('rebuilds a target time from the initial snapshot and is repeatable', () => {
+  const initial = makeSystem().snapshot();
+  const first = rebuildSimulationAtTime(initial, 0.1, 0.01);
+  const second = rebuildSimulationAtTime(initial, 0.1, 0.01);
+  assert.ok(Math.abs(first.system.time - 0.1) < 1e-12);
+  assert.deepEqual(first.system.snapshot(), second.system.snapshot());
+  const later = rebuildSimulationAtTime(initial, 0.2, 0.01);
+  const earlierAgain = rebuildSimulationAtTime(initial, 0.1, 0.01);
+  assert.deepEqual(first.system.snapshot(), earlierAgain.system.snapshot());
+  assert.notDeepEqual(first.system.snapshot(), later.system.snapshot());
+});
+test('rebuild preserves current physical settings without mutating the initial snapshot', () => {
+  const initial = makeSystem().snapshot();
+  const result = rebuildSimulationAtTime(initial, 0.02, 0.01, { settings: { G: 2, softening: 0.5, collision: true } });
+  assert.equal(result.system.G, 2);
+  assert.equal(result.system.softening, 0.5);
+  assert.equal(result.system.collision, true);
+  assert.equal(initial.G, 1);
+});
+test('rebuild rejects targets before the initial time and leaves the source snapshot untouched on failure', () => {
+  const initial = makeSystem().snapshot();
+  assert.throws(() => rebuildSimulationAtTime(initial, -1, 0.01), RangeError);
+  assert.throws(() => rebuildSimulationAtTime(initial, 1, 0.01, { maxSteps: 2 }), /safe integration-step limit/);
+  assert.equal(initial.time, 0);
 });
