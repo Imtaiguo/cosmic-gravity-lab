@@ -1,3 +1,5 @@
+import { GravitySystem } from '../physics/system.js';
+
 /** Advance simulated time only through the physics integrator. */
 export function advanceSimulation(system, duration, maxStep, { onStep = null, maxSteps = 2000 } = {}) {
   if (!system || typeof system.step !== 'function') throw new TypeError('system.step must be available');
@@ -16,4 +18,19 @@ export function advanceSimulation(system, duration, maxStep, { onStep = null, ma
     steps += 1;
   }
   return { steps, advanced: duration - Math.max(0, remaining) };
+}
+
+/** Rebuild a simulation from its initial snapshot at an absolute target time. */
+export function rebuildSimulationAtTime(snapshot, targetTime, maxStep, { settings = null, maxSteps = 100000 } = {}) {
+  if (!snapshot || !Array.isArray(snapshot.bodies) || !snapshot.bodies.length) throw new TypeError('a valid initial snapshot is required');
+  if (!Number.isFinite(targetTime) || targetTime < (snapshot.time || 0)) throw new RangeError('target time must be finite and not earlier than the initial time');
+  const candidate = GravitySystem.fromSnapshot(snapshot);
+  if (settings) {
+    if (Number.isFinite(settings.G)) candidate.G = settings.G;
+    if (Number.isFinite(settings.softening)) candidate.softening = settings.softening;
+    if (typeof settings.collision === 'boolean') candidate.collision = settings.collision;
+  }
+  const duration = targetTime - candidate.time;
+  const result = duration > 0 ? advanceSimulation(candidate, duration, maxStep, { maxSteps }) : { steps: 0, advanced: 0 };
+  return { system: candidate, ...result };
 }
