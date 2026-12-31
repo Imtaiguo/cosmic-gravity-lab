@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{accelerations,totalEnergy,momentum,angularMomentum}from'../src/physics/gravity.js';import{stepVelocityVerlet}from'../src/physics/integrator.js';import{GravitySystem}from'../src/physics/system.js';
+test('3D acceleration includes z and preserves pairwise momentum',()=>{const b=[{mass:2,x:0,y:0,z:0},{mass:1,x:0,y:0,z:2}],a=accelerations(b,1,0);assert.ok(a[0].z>0);assert.ok(Math.abs(2*a[0].z+a[1].z)<1e-12);});
+test('3D energy and momentum include z velocity',()=>{const b=[{mass:2,x:0,y:0,z:0,vx:0,vy:0,vz:3}];assert.equal(totalEnergy(b).kinetic,9);assert.equal(momentum(b).z,6);});
+test('3D angular momentum is vector-valued',()=>{const l=angularMomentum([{mass:1,x:0,y:1,z:0,vx:0,vy:0,vz:2}]);assert.equal(l.x,2);});
+test('Velocity-Verlet advances z and vz',()=>{const b=[{mass:1,x:0,y:0,z:0,vx:0,vy:0,vz:0},{mass:1,x:0,y:0,z:2,vx:0,vy:0,vz:0}];stepVelocityVerlet(b,.01);assert.ok(b[0].z>0);});
+test('collision distance is 3D and merged vz conserves momentum',()=>{const s=new GravitySystem({bodies:[{id:'a',mass:2,x:0,y:0,z:0,vx:0,vy:0,vz:0,radius:1},{id:'b',mass:1,x:0,y:0,z:1.5,vx:0,vy:0,vz:-3,radius:1}]});s.mergeCollisions();assert.equal(s.bodies.length,1);assert.equal(s.bodies[0].vz,-1);});
+test('legacy 2D bodies default z and vz to zero',()=>{const s=new GravitySystem({bodies:[{id:'a',mass:1,x:0,y:0,vx:0,vy:0}]});assert.equal(s.bodies[0].z,0);assert.equal(s.bodies[0].vz,0);});
