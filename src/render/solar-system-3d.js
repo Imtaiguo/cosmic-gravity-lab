@@ -76,11 +76,13 @@ export class SolarSystemRenderer{
   this.bodies.set(id,entry);return entry;
  }
  syncBodies(bodies){
+  const focal=this.container.clientHeight*.5/Math.tan(THREE.MathUtils.degToRad(this.camera.fov*.5));
   for(const body of bodies){if(!this.bodies.has(body.id))this.createBody(body);const o=this.bodies.get(body.id),p=new THREE.Vector3(body.x,body.z||0,body.y);o.sphere.position.copy(p);o.sphere.rotation.y+=o.sphere.userData.spin*.016;
-   o.label.position.set(p.x,p.y+o.radius*1.65,p.z);
-   if(o.clouds){o.clouds.position.copy(p);o.clouds.rotation.y+=.0007;}
-   if(o.atmosphere)o.atmosphere.position.copy(p);
-   if(o.ring){o.ring.position.copy(p);}
+   const depth=Math.max(.001,this.camera.position.distanceTo(p)),projected=o.radius*focal/depth,displayScale=Math.max(1,2.2/Math.max(.0001,projected));o.displayScale=displayScale;o.sphere.scale.setScalar(displayScale);
+   o.label.position.set(p.x,p.y+o.radius*1.65*displayScale,p.z);o.label.scale.set(o.radius*5.6*displayScale,o.radius*1.4*displayScale,1);
+   if(o.clouds){o.clouds.position.copy(p);o.clouds.scale.setScalar(displayScale);o.clouds.rotation.y+=.0007;}
+   if(o.atmosphere){o.atmosphere.position.copy(p);o.atmosphere.scale.setScalar(displayScale);}
+   if(o.ring){o.ring.position.copy(p);o.ring.scale.setScalar(displayScale);}
   }
  }
  syncTrails(trails,enabled){
@@ -93,14 +95,14 @@ export class SolarSystemRenderer{
  }
  render(bodies,cameraState,orbitState,selectedId,trails,showTrails=true,showLabels=true){
   if(!this.ready)return;
-  this.syncBodies(bodies);this.syncTrails(trails,showTrails);
-  for(const [id,o] of this.bodies)o.label.visible=showLabels;
   const targetBody=cameraState.targetId?bodies.find(b=>b.id===cameraState.targetId):null;
   const target=targetBody?new THREE.Vector3(targetBody.x,targetBody.z||0,targetBody.y):new THREE.Vector3(cameraState.target.x,cameraState.target.z||0,cameraState.target.y);
   const distance=Math.max(.025,cameraState.distance),yaw=orbitState.yaw,pitch=orbitState.pitch,cp=Math.cos(pitch);
   this.camera.position.set(target.x+distance*cp*Math.sin(yaw),target.y+distance*Math.sin(pitch),target.z-distance*cp*Math.cos(yaw));
-  this.camera.lookAt(target);this.sunLight.position.set(0,0,0);
-  const selected=this.bodies.get(selectedId);if(selected){if(!this.selectedHalo){this.selectedHalo=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),new THREE.MeshBasicMaterial({color:0xe7f3ff,wireframe:true,transparent:true,opacity:.36}));this.scene.add(this.selectedHalo);}this.selectedHalo.visible=true;this.selectedHalo.position.copy(selected.sphere.position);this.selectedHalo.scale.setScalar(selected.radius*1.16);}else if(this.selectedHalo)this.selectedHalo.visible=false;
+  this.camera.lookAt(target);this.syncBodies(bodies);this.syncTrails(trails,showTrails);
+  for(const [id,o] of this.bodies)o.label.visible=showLabels;
+  this.sunLight.position.set(0,0,0);
+  const selected=this.bodies.get(selectedId);if(selected){if(!this.selectedHalo){this.selectedHalo=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),new THREE.MeshBasicMaterial({color:0xe7f3ff,wireframe:true,transparent:true,opacity:.36}));this.scene.add(this.selectedHalo);}this.selectedHalo.visible=true;this.selectedHalo.position.copy(selected.sphere.position);this.selectedHalo.scale.setScalar(selected.radius*1.16*(selected.displayScale||1));}else if(this.selectedHalo)this.selectedHalo.visible=false;
   const w=this.container.clientWidth,h=this.container.clientHeight;if(w&&h){this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);}
   this.renderer.render(this.scene,this.camera);
  }
