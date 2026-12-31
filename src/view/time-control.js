@@ -42,26 +42,8 @@ export function playbackAccumulatorDelta(elapsedSeconds, speed, stepSize, { sola
 }
 
 
-/** Smoothly render between two physics states using cubic Hermite interpolation. */
-export function interpolateBodyStates(previousBodies, currentBodies, alpha, stepSize) {
-  if (!Array.isArray(previousBodies) || !Array.isArray(currentBodies)) throw new TypeError('body states must be arrays');
-  if (!Number.isFinite(alpha) || alpha < 0 || alpha > 1 || !Number.isFinite(stepSize) || stepSize <= 0) throw new RangeError('alpha must be between 0 and 1 and step size must be positive');
-  const previousById = new Map(previousBodies.map(body => [body.id, body]));
-  const s = alpha, s2 = s * s, s3 = s2 * s;
-  const h00 = 2 * s3 - 3 * s2 + 1, h10 = s3 - 2 * s2 + s;
-  const h01 = -2 * s3 + 3 * s2, h11 = s3 - s2;
-  const dh00 = (6 * s2 - 6 * s) / stepSize, dh10 = 3 * s2 - 4 * s + 1;
-  const dh01 = (-6 * s2 + 6 * s) / stepSize, dh11 = 3 * s2 - 2 * s;
-  return currentBodies.map(current => {
-    const previous = previousById.get(current.id);
-    if (!previous) return { ...current };
-    const body = { ...current };
-    for (const axis of ['x', 'y', 'z']) {
-      const p0 = previous[axis] || 0, p1 = current[axis] || 0;
-      const v0 = previous['v' + axis] || 0, v1 = current['v' + axis] || 0;
-      body[axis] = h00 * p0 + h10 * stepSize * v0 + h01 * p1 + h11 * stepSize * v1;
-      body['v' + axis] = dh00 * p0 + dh10 * v0 + dh01 * p1 + dh11 * v1;
-    }
-    return body;
-  });
+/** Use finer internal steps during Solar System playback while preserving the daily scene time scale. */
+export function playbackStepSize(sceneStepSize, { solar = false } = {}) {
+  if (!Number.isFinite(sceneStepSize) || sceneStepSize <= 0) throw new RangeError('scene step size must be positive and finite');
+  return solar ? sceneStepSize / 6000 : sceneStepSize;
 }
