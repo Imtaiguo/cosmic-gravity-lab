@@ -124,7 +124,7 @@ function renderKeplerSecondLawReadout(){
  const sectors=kepler2SectorDuration?buildEqualTimeSectors(kepler2SweepHistory,{startTime:kepler2SweepStartTime,endTime:system.time,sectorDuration:kepler2SectorDuration,maxSectors:8}):[];
  const number=(value,digits=6)=>Number.isFinite(value)?value.toFixed(digits):'—';
  $('kepler2-distance').textContent=number(elements.radius,4)+' AU';
- $('kepler2-speed').textContent=number(elements.speed,4)+' AU/年';
+ $('kepler2-current-speed').textContent=number(elements.speed,4)+' AU/年';
  $('kepler2-current-rate').textContent=number(currentRate,7)+' AU²/年';
  $('kepler2-theory-rate').textContent=number(kepler2TheoreticalArealVelocity,7)+' AU²/年';
  const rates=sectors.map(sector=>sector.arealVelocity);
