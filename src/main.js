@@ -9,7 +9,7 @@ async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!s
 function activate3D(){viewMode='3d';const wrap=$('canvas-wrap'),overlay=$('webgl-loading');wrap.classList.add('webgl-active');if(solarRenderer?.ready){wrap.classList.add('webgl-ready');overlay.classList.add('loaded');draw();return;}wrap.classList.remove('webgl-ready');overlay.classList.remove('loaded');overlay.textContent='正在启动三维场景…';ensureSolarRenderer().then(()=>{wrap.classList.add('webgl-ready');overlay.classList.add('loaded');draw();}).catch(error=>{solarRendererPromise=null;console.error(error);viewMode='2d';wrap.classList.remove('webgl-active','webgl-ready');$('view-mode').textContent='切换 3D';toast('3D 启动失败：'+(error?.message||'未知错误')+'；已退回二维视图');draw();});}
 function deactivate3D(){viewMode='2d';$('canvas-wrap').classList.remove('webgl-active','webgl-ready');}
 function cameraTarget(){if(camera3d.targetId){const b=system?.bodies.find(x=>x.id===camera3d.targetId);if(b)return{x:b.x,y:b.y,z:b.z||0};}return camera3d.target;}
-function cameraBasis(){const yaw=orbit.yaw,pitch=orbit.pitch,sp=Math.sin(pitch),cp=Math.cos(pitch),sy=Math.sin(yaw),cy=Math.cos(yaw);return{right:{x:-cy,y:-sy,z:0},forward:{x:-sy*cp,y:cy*cp,z:-sp},up:{x:-sy*sp,y:cy*sp,z:cp}};}
+function cameraBasis(){const yaw=orbit.yaw,pitch=orbit.pitch,sp=Math.sin(pitch),cp=Math.cos(pitch),sy=Math.sin(yaw),cy=Math.cos(yaw);return{right:{x:cy,y:sy,z:0},forward:{x:-sy*cp,y:cy*cp,z:-sp},up:{x:-sy*sp,y:cy*sp,z:cp}};}
 function updateCameraMovement(elapsed){
  if(viewMode!=='3d'||!solarRenderer||!movementKeys.size)return;
  const basis=cameraBasis();let forward=0,strafe=0,vertical=0;
