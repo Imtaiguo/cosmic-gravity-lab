@@ -41,3 +41,6 @@
 #kepler-lab-panel .wide-btn{width:100%;margin-top:3px}
 #kepler-lab-panel .planet-fact b{font-size:10px}
 #kepler-lab-panel .microcopy{margin-top:12px}
+
+.kepler-sector-list{display:grid;gap:6px;margin-top:8px}.kepler-sector-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 8px;border:1px solid #20334a;border-radius:7px;background:#101b2b}.kepler-sector-row span{font-size:9px;color:#9aacc2}.kepler-sector-row b{font:10px var(--mono);color:#d9e8f7}.kepler-sector-row small{grid-column:1/-1;font:9px var(--mono);color:#71859e}.kepler-sector-list .microcopy{margin:0}
+#kepler-second-law-panel[hidden]{display:none}#kepler-second-law-panel .wide-btn{width:100%;margin-top:3px}#kepler-second-law-panel .planet-fact b{font-size:10px}
