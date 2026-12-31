@@ -3,7 +3,7 @@ import { scenes } from './scenes.js';
 import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
-let dt=.008;const movementKeys=new Set();let pointerLockEstablished=false;const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
+let dt=.008;const movementKeys=new Set();let pointerLockEstablished=false,fullscreenWasRunning=false;const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200);}
 async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!solarRendererPromise){solarRendererPromise=(async()=>{const {SolarSystemRenderer}=await import('./render/solar-system-3d.js');const renderer=new SolarSystemRenderer($('webgl-stage'),progress=>{const overlay=$('webgl-loading');if(!overlay)return;if(progress.completed<progress.total){overlay.textContent='正在加载行星纹理 '+progress.completed+'/'+progress.total+(progress.failed.length?' · '+progress.failed.length+' 张不可用':'');}else{overlay.textContent=progress.failed.length?'三维场景已就绪 · '+progress.failed.length+' 张纹理使用备用材质':'三维场景已就绪';setTimeout(()=>overlay.classList.add('loaded'),1800);}});solarRenderer=renderer;return renderer;})();}return solarRendererPromise;}
 function activate3D(){viewMode='3d';$('webgl-loading').classList.remove('loaded');$('webgl-loading').textContent='正在启动三维场景…';$('canvas-wrap').classList.add('webgl-active');ensureSolarRenderer().then(()=>{$('canvas-wrap').classList.add('webgl-ready');draw();}).catch(error=>{solarRendererPromise=null;console.error(error);viewMode='2d';$('canvas-wrap').classList.remove('webgl-active','webgl-ready');$('view-mode').textContent='切换 3D';toast('3D 启动失败：'+(error?.message||'未知错误')+'；已退回二维视图');draw();});}
@@ -56,19 +56,24 @@ async function enterSpaceflightFullscreen(){
  const wrap=$('canvas-wrap'),glCanvas=document.querySelector('#webgl-stage canvas');
  if(viewMode!=='3d'){toast('请先切换到 3D 太阳系');return;}
  if(document.fullscreenElement===wrap)return;
+ fullscreenWasRunning=running;
+ if(!running)toggleRun();
  let fullscreenRequest;
- try{fullscreenRequest=wrap.requestFullscreen();}catch(error){toast('无法进入全屏：'+(error?.message||'浏览器不支持'));return;}
+ try{fullscreenRequest=wrap.requestFullscreen();}catch(error){if(!fullscreenWasRunning&&running)toggleRun();fullscreenWasRunning=false;toast('无法进入全屏：'+(error?.message||'浏览器不支持'));return;}
  let pointerRequest;
  try{pointerRequest=glCanvas?.requestPointerLock?.();}catch(error){pointerRequest=Promise.reject(error);}
  const results=await Promise.allSettled([fullscreenRequest,Promise.resolve(pointerRequest)]);
- if(results[0].status==='rejected'){toast('全屏不可用：请检查浏览器权限');return;}
+ if(results[0].status==='rejected'){if(!fullscreenWasRunning&&running)toggleRun();fullscreenWasRunning=false;toast('全屏不可用：请检查浏览器权限');return;}
  if(results[1].status==='rejected')toast('鼠标锁定不可用：仍可使用鼠标拖动转向');
+ toast('太空漫游已启动 · WASD 移动 · P 暂停/继续 · Esc 退出');
 }
 document.addEventListener('fullscreenchange',()=>{
  const wrap=$('canvas-wrap');
  if(document.fullscreenElement!==wrap){
   if(document.pointerLockElement)document.exitPointerLock?.();
   pointerLockEstablished=false;movementKeys.clear();drag=null;
+  if(!fullscreenWasRunning&&running)toggleRun();
+  fullscreenWasRunning=false;
  }
 });
 document.addEventListener('pointerlockchange',()=>{
@@ -83,6 +88,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
 window.addEventListener('keydown',e=>{
  if(e.code==='Escape'&&document.fullscreenElement===$('canvas-wrap')){e.preventDefault();if(document.pointerLockElement)document.exitPointerLock?.();if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});return;}
+ if(e.code==='KeyP'&&document.fullscreenElement===$('canvas-wrap')){e.preventDefault();toggleRun();return;}
  if(viewMode!=='3d'||!movementCodes.has(e.code))return;
  if(e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
  movementKeys.add(e.code);
