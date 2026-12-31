@@ -234,7 +234,6 @@ function drawKeplerSectors(){
  const central=system.bodies.find(body=>body.id==='central-star');
  if(!central)return;
  const sectors=buildEqualTimeSectors(kepler2SweepHistory,{startTime:kepler2SweepStartTime,endTime:system.time,sectorDuration:kepler2SectorDuration,maxSectors:8});
- if(!sectors.length)return;
  const origin=worldToScreen(central.x,central.y,central.z||0);
  const fills=['rgba(92,190,224,.15)','rgba(112,157,220,.13)','rgba(92,190,224,.11)','rgba(112,157,220,.10)'];
  sectors.forEach((sector,index)=>{
