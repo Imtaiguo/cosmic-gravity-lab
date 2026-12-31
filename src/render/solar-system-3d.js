@@ -1,4 +1,13 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+let THREE;
+try {
+ THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+} catch (primaryError) {
+ try {
+  THREE = await import('https://unpkg.com/three@0.180.0/build/three.module.js');
+ } catch (fallbackError) {
+  throw new Error('Three.js 模块加载失败：jsDelivr 与 unpkg 均无法访问。请检查网络、浏览器扩展或内容安全策略。', {cause:fallbackError});
+ }
+}
 const ROOT='https://spaceengine.solarsystemscope.com/textures/download/';
 const FILES={sun:'2k_sun.jpg',mercury:'2k_mercury.jpg',venus:'2k_venus_atmosphere.jpg',earth:'2k_earth_daymap.jpg',earthClouds:'2k_earth_clouds.jpg',mars:'2k_mars.jpg',jupiter:'2k_jupiter.jpg',saturn:'2k_saturn.jpg',saturnRing:'2k_saturn_ring_alpha.png',uranus:'2k_uranus.jpg',neptune:'2k_neptune.jpg'};
 const RADII={sun:.16,mercury:.018,venus:.026,earth:.028,mars:.021,jupiter:.105,saturn:.092,uranus:.046,neptune:.044};
@@ -7,7 +16,11 @@ const COLORS={sun:0xffc15b,mercury:0x9d9287,venus:0xd8b98d,earth:0x4b8ed0,mars:0
 export class SolarSystemRenderer{
  constructor(container,onProgress=()=>{}){
   this.container=container;this.onProgress=onProgress;this.disposed=false;this.textures={};this.bodies=new Map();this.trailLines=new Map();this.selectedHalo=null;
-  this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;this.renderer.domElement.style.cssText='width:100%;height:100%;display:block';container.appendChild(this.renderer.domElement);
+  try {
+   this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+  } catch (error) {
+   throw new Error('WebGL 2 渲染器创建失败。浏览器可能禁用了 WebGL 2，或显卡驱动无法创建图形上下文。', {cause:error});
+  }this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;this.renderer.domElement.style.cssText='width:100%;height:100%;display:block';container.appendChild(this.renderer.domElement);
   this.scene=new THREE.Scene();this.scene.background=new THREE.Color(0x030712);this.camera=new THREE.PerspectiveCamera(57,1,.002,1500);this.scene.add(new THREE.AmbientLight(0x9ab5e0,.16));this.sunLight=new THREE.PointLight(0xffefcf,180,0,2);this.scene.add(this.sunLight);
   this.loader=new THREE.TextureLoader();this.loader.setCrossOrigin('anonymous');this.lastWidth=0;this.lastHeight=0;this.scene.add(this.makeStars());this.makeOrbits();this.ready=true;
   // Textures are progressive enhancements: never gate scene creation or first render on them.
