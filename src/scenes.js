@@ -1,0 +1,7 @@
+const body=(id,name,mass,x,y,vx,vy,radius,color,type='planet')=>({id,name,mass,x,y,vx,vy,radius,color,type});
+export const scenes={
+binary:{name:'双星系统',description:'两颗恒星围绕共同质心运行。',G:1,softening:1.2,bodies:[body('a','天狼 A',1200,-95,0,0,-1.7,13,'#f7c66b','star'),body('b','天狼 B',1200,95,0,0,1.7,13,'#8ecbff','star')]},
+solar:{name:'简化太阳系',description:'从中心恒星出发，观察不同轨道半径上的行星。',G:1,softening:1.4,bodies:[body('sun','恒星',18000,0,0,0,0,19,'#ffd166','star'),body('mercury','水星',8,72,0,0,15.8,5,'#b9a58c'),body('venus','金星',24,125,0,0,12,7,'#e6b77b'),body('earth','地球',30,190,0,0,9.75,8,'#68b8ff'),body('mars','火星',12,270,0,0,8,6,'#e88765'),body('jupiter','木星',500,390,0,0,6.8,14,'#d7ad87')]},
+three:{name:'三体问题',description:'三个质量相近的天体，初始条件微小变化也可能改变长期轨道。',G:1,softening:2,bodies:[body('a','天体 A',1000,-115,-45,.8,-1.15,11,'#ffcf70'),body('b','天体 B',1000,115,-45,.8,1.15,11,'#8ecbff'),body('c','天体 C',1000,0,125,-1.6,0,11,'#d9a5ff')]},
+cluster:{name:'随机星团',description:'一组相互吸引的恒星，观察引力如何重塑星团。',G:.65,softening:4,bodies:Array.from({length:18},(_,i)=>{const a=i*2.399,r=45+(i%6)*28;return body('s'+i,'恒星 '+(i+1),80+(i%4)*30,Math.cos(a)*r,Math.sin(a)*r,-Math.sin(a)*.8,Math.cos(a)*.8,4+i%3,['#ffd166','#8ecbff','#d9a5ff','#ff9b85'][i%4],'star')})}
+};
