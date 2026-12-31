@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{stepVelocityVerlet}from'../src/physics/integrator.js';import{totalEnergy}from'../src/physics/gravity.js';
+test('velocity Verlet advances positions and velocities',()=>{const b=[{mass:1,x:0,y:0,vx:0,vy:0},{mass:1,x:10,y:0,vx:0,vy:1}];stepVelocityVerlet(b,.01);assert.notEqual(b[0].x,0);assert.notEqual(b[0].vy,0);});
+test('velocity Verlet approximately conserves energy in a circular two-body orbit',()=>{const b=[{mass:100,x:-5,y:0,vx:0,vy:-Math.sqrt(5)},{mass:100,x:5,y:0,vx:0,vy:Math.sqrt(5)}],e0=totalEnergy(b,1,.1).total;for(let i=0;i<10000;i++)stepVelocityVerlet(b,.001,1,.1);const e1=totalEnergy(b,1,.1).total;assert.ok(Math.abs((e1-e0)/e0)<1e-7);});
+test('invalid time step throws',()=>assert.throws(()=>stepVelocityVerlet([],0),RangeError));
