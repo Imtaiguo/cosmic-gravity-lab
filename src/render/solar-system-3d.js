@@ -54,7 +54,22 @@ export class SolarSystemRenderer{
    else{failed.push(file);if(result.error){errors.push(result.error);console.warn('[SolarSystemRenderer] Texture failed:',result.error);}}
    this.onProgress({completed:complete,total:entries.length,failed:[...failed],errors:[...errors]});
   }));
-  return{loaded:Object.keys(this.textures).length,failed,errors};
+  const diagnostics=this.getDiagnostics();
+  console.info('[SolarSystemRenderer] Texture diagnostics:',diagnostics);
+  return{loaded:Object.keys(this.textures).length,failed,errors,diagnostics};
+ }
+ getDiagnostics(){
+  const gl=this.renderer.getContext();
+  const textures=Object.entries(FILES).map(([key,file])=>{
+   const texture=this.textures[key]||null;
+   const bodyKey=key==='earthClouds'?'earth':key==='saturnRing'?'saturn':key;
+   const body=this.bodies.get(bodyKey);
+   const material=key==='earthClouds'?body?.clouds?.material:key==='saturnRing'?body?.ring?.material:body?.sphere?.material;
+   const boundTexture=key==='earthClouds'?material?.alphaMap:material?.map;
+   const image=texture?.image;
+   return{key,file,loaded:!!texture,imageComplete:image?.complete??null,width:image?.naturalWidth||image?.width||0,height:image?.naturalHeight||image?.height||0,materialCreated:!!material,materialBound:!!texture&&boundTexture===texture};
+  });
+  return{rendererReady:this.ready,contextLost:gl.isContextLost(),maxTextureSize:gl.getParameter(gl.MAX_TEXTURE_SIZE),gpuTextureCount:this.renderer.info.memory.textures,programCount:this.renderer.info.programs?.length??null,textures};
  }
  applyTexture(key,tex){if(key==='earthClouds'){const o=this.bodies.get('earth');if(o?.clouds){o.clouds.material.alphaMap=tex;o.clouds.material.needsUpdate=true;}return;}if(key==='saturnRing'){const o=this.bodies.get('saturn');if(o?.ring){o.ring.material.map=tex;o.ring.material.needsUpdate=true;}return;}const o=this.bodies.get(key);if(o){o.sphere.material.map=tex;o.sphere.material.color.set(0xffffff);o.sphere.material.needsUpdate=true;}}
  makeLabel(name,r){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.font='600 48px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=9;x.strokeStyle='rgba(3,8,18,.92)';x.strokeText(name,256,64);x.fillStyle='#e5efff';x.fillText(name,256,64);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.scale.set(r*5.6,r*1.4,1);return sprite;}
