@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{parseHorizonsVector}from'../src/ephemeris/jpl-horizons.js';
+test('parses a JPL CSV state vector between SOE and EOE markers',()=>{const text='header\\n$$SOE\\n2461133.0, A.D. 2026-Dec-31 00:00:00.0000, 1.25, -2.5, 3.75, 0.01, -0.02, 0.03,\\n$$EOE\\nfooter';assert.deepEqual(parseHorizonsVector(text),{jd:2461133,x:1.25,y:-2.5,z:3.75,vx:.01,vy:-.02,vz:.03});});
+test('parses Horizons scientific notation with D exponents',()=>{const text='$$SOE\\n2461133, date, 1.0D+00, 2.0D+00, 3.0D+00, 4.0D-02, 5.0D-02, 6.0D-02\\n$$EOE';assert.equal(parseHorizonsVector(text).vz,.06);});
+test('rejects a response without a vector data block',()=>assert.throws(()=>parseHorizonsVector('no data'),/没有找到状态向量/));
