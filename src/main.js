@@ -40,7 +40,7 @@ canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode==='rotate
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(viewMode==='3d')camera3d.distance=Math.max(.08,Math.min(500,camera3d.distance*(e.deltaY<0?.88:1.14)));else camera.scale=Math.max(.05,Math.min(5,camera.scale*(e.deltaY<0?1.12:.89)));draw();},{passive:false});
 $('view-mode').onclick=()=>{if(viewMode==='2d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';draw();toast('已切回二维视图');}};
-$('orbit-selected').onclick=()=>{if(!selectedId)return toast('请先选择一个天体');const b=system.bodies.find(x=>x.id===selectedId);camera3d.targetId=selectedId;camera3d.distance=Math.max(.35,(b?.radius||.04)*18);activate3D();$('view-mode').textContent='切换 2D';toast('正在环绕观察：'+(b?.name||'目标天体'));};
+$('orbit-selected').onclick=()=>{if(!selectedId)return toast('请先选择一个天体');const b=system.bodies.find(x=>x.id===selectedId);camera3d.targetId=selectedId;camera3d.distance=Math.max(.12,({sun:.16,mercury:.018,venus:.026,earth:.028,mars:.021,jupiter:.105,saturn:.092,uranus:.046,neptune:.044}[b?.id]||.08)*8);activate3D();$('view-mode').textContent='切换 2D';toast('正在环绕观察：'+(b?.name||'目标天体'));};
 $('free-camera').onclick=()=>{camera3d.target={...cameraTarget()};camera3d.targetId=null;activate3D();$('view-mode').textContent='切换 2D';toast('自由漫游：右键或 Shift 拖动平移');};
 $('ephemeris-date').value=new Date().toISOString().slice(0,10);
 function loadOrbitalScene(date=$('ephemeris-date').value){
