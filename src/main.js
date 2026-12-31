@@ -1,6 +1,6 @@
 import { GravitySystem } from './physics/system.js';
 import { scenes } from './scenes.js';
-import { parseHorizonsExport, buildSolarSystemFromHorizonsExports } from './ephemeris/jpl-horizons.js';
+import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},drag=null,viewMode='2d',orbit={yaw:0,pitch:.62};
 let dt=.008;const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
@@ -30,25 +30,20 @@ function animate(now){requestAnimationFrame(animate);if(!lastFrame)lastFrame=now
 function toggleRun(){running=!running;$('run-state').textContent=running?'模拟运行中':'模拟已暂停';$('play-btn').textContent=running?'Ⅱ':'▶';document.querySelector('.status-dot').classList.toggle('running',running);}
 function selectAt(px,py){let best=null,bestD=Infinity;for(const b of system.bodies){const p=worldToScreen(b.x,b.y,b.z),d=Math.hypot(px-p.x,py-p.y);if(d<Math.max(14,b.radius*camera.scale+7)*(devicePixelRatio||1)&&d<bestD){best=b;bestD=d;}}if(best){selectedId=best.id;renderBodyList();renderInspector();draw();return true;}return false;}
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(selectAt(x,y))drag={mode:'body',x:e.clientX,y:e.clientY};else drag=viewMode==='3d'?{mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode==='rotate'){orbit.yaw=drag.yaw-(e.clientX-drag.x)*.008;orbit.pitch=Math.max(-1.35,Math.min(1.35,drag.pitch+(e.clientY-drag.y)*.008));draw();return;}if(drag.mode==='pan'){camera.x=drag.cx-(e.clientX-drag.x)/(camera.scale*(devicePixelRatio||1));camera.y=drag.cy-(e.clientY-drag.y)/(camera.scale*(devicePixelRatio||1));draw();}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();camera.scale=Math.max(.05,Math.min(activeScene==='jpl'?80:5,camera.scale*(e.deltaY<0?1.12:.89)));draw();},{passive:false});canvas.addEventListener('dblclick',e=>{const r=canvas.getBoundingClientRect(),p=screenToWorld((e.clientX-r.left)*(devicePixelRatio||1),(e.clientY-r.top)*(devicePixelRatio||1));addBodyAt(p.x,p.y);});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode==='rotate'){orbit.yaw=drag.yaw-(e.clientX-drag.x)*.008;orbit.pitch=Math.max(-1.35,Math.min(1.35,drag.pitch-(e.clientY-drag.y)*.008));draw();return;}if(drag.mode==='pan'){camera.x=drag.cx-(e.clientX-drag.x)/(camera.scale*(devicePixelRatio||1));camera.y=drag.cy-(e.clientY-drag.y)/(camera.scale*(devicePixelRatio||1));draw();}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);canvas.addEventListener('wheel',e=>{e.preventDefault();camera.scale=Math.max(.05,Math.min(activeScene==='jpl'?80:5,camera.scale*(e.deltaY<0?1.12:.89)));draw();},{passive:false});canvas.addEventListener('dblclick',e=>{const r=canvas.getBoundingClientRect(),p=screenToWorld((e.clientX-r.left)*(devicePixelRatio||1),(e.clientY-r.top)*(devicePixelRatio||1));addBodyAt(p.x,p.y);});
 $('view-mode').onclick=()=>{viewMode=viewMode==='2d'?'3d':'2d';$('view-mode').textContent=viewMode==='3d'?'切换 2D':'切换 3D';if(viewMode==='3d')orbit={yaw:.45,pitch:.62};draw();toast(viewMode==='3d'?'已启用三维投影视图':'已切回二维视图');};
 $('ephemeris-date').value=new Date().toISOString().slice(0,10);
-$('load-ephemeris').onclick=()=>$('ephemeris-files').click();
-$('ephemeris-files').onchange=async e=>{
- const files=Array.from(e.target.files||[]);if(!files.length)return;
+function loadOrbitalScene(date=$('ephemeris-date').value){
  try{
-  if(files.length!==9)throw new Error('请一次选择 9 个文件：太阳和八大行星各一个。');
-  const parsed=await Promise.all(files.map(async file=>parseHorizonsExport(await file.text())));
-  const byBody={};for(const body of parsed){if(byBody[body.id])throw new Error('重复上传了 '+body.name+' 的文件。');byBody[body.id]=body;}
-  const date=$('ephemeris-date').value||'未注明日期',data=buildSolarSystemFromHorizonsExports(byBody,date);
+  const data=buildSolarSystemFromOrbitalElements(date);
   system=new GravitySystem({bodies:data.bodies,G:data.G,softening:data.softening,collision:false});
-  initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;selectedId='earth';activeScene='jpl';dt=1/365.25;running=false;trails.clear();viewMode='3d';orbit={yaw:.45,pitch:.62};camera={x:0,y:0,scale:15};
+  initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;selectedId='earth';activeScene='orbital-solar';dt=1/365.25;running=false;trails.clear();viewMode='3d';orbit={yaw:.45,pitch:.62};camera={x:0,y:0,scale:15};
   $('view-mode').textContent='切换 2D';$('g-control').min='0.1';$('g-control').max='50';$('g-control').step='0.1';$('g-control').value=data.G;$('g-value').textContent=data.G.toFixed(2);$('soft-control').min='0.00001';$('soft-control').max='0.1';$('soft-control').step='0.00001';$('soft-control').value=data.softening;$('soft-value').textContent=data.softening.toFixed(5);$('collision-control').checked=false;
-  $('scene-description').textContent='NASA/JPL Horizons · '+date+' · 太阳系质心 / ICRF';$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');
-  renderBodyList();renderInspector();updateMetrics();draw();toast('已导入 '+data.bodies.length+' 个天体的 JPL 三维星历');
- }catch(error){toast('星历导入失败：'+(error?.message||'文件格式不正确'));console.error(error);}
- finally{e.target.value='';}
-};
+  $('scene-description').textContent='太阳系 · 开普勒轨道根数近似 · '+date+' · AU / year';$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');
+  renderBodyList();renderInspector();updateMetrics();draw();toast('已自动计算太阳和八大行星的位置');
+ }catch(error){toast('太阳系加载失败：'+(error?.message||'日期或轨道参数无效'));console.error(error);}
+}
+$('load-ephemeris').textContent='加载太阳系';$('load-ephemeris').onclick=()=>loadOrbitalScene();$('ephemeris-date').onchange=()=>loadOrbitalScene();
 $('play-btn').onclick=toggleRun;$('step-btn').onclick=()=>{running=false;$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');system.step(dt);recordTrails();updateMetrics();renderBodyList();draw();};$('restart-btn').onclick=resetToInitial;$('reset-scene').onclick=resetToInitial;$('center-view').onclick=()=>{camera={x:0,y:0,scale:activeScene==='jpl'?15:1.35};draw();};$('clear-trails').onclick=()=>{trails.clear();draw();};$('add-body').onclick=()=>addBodyAt();$('g-control').oninput=e=>{system.G=Number(e.target.value);$('g-value').textContent=system.G.toFixed(2);updateMetrics();};$('soft-control').oninput=e=>{system.softening=Number(e.target.value);$('soft-value').textContent=system.softening.toFixed(1);updateMetrics();};$('collision-control').onchange=e=>system.collision=e.target.checked;$('trail-length').oninput=e=>$('trail-value').textContent=e.target.value;['trail-control','vector-control','gravity-control','labels-control'].forEach(id=>$(id).onchange=draw);
 $('save-scene').onclick=()=>{try{localStorage.setItem('cosmic-gravity-lab-scene',JSON.stringify(system.snapshot()));toast('场景已保存到本地浏览器');}catch{toast('保存失败：浏览器存储不可用');}};
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
