@@ -15,7 +15,7 @@ import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './ex
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},bodySizeScale=1.35,camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
 let dt=.008,stressRestore=null,simulationEpoch=null,keplerExperiment={speedRatio:1,flightPathAngleDeg:0};
-let kepler2SweepHistory=[],kepler2SweepStartTime=0,kepler2SectorDuration=0,kepler2TheoreticalArealVelocity=0,kepler2Experiment={speedRatio:.8};
+let kepler2SweepHistory=[],kepler2SweepStartTime=0,kepler2SectorDuration=0,kepler2TheoreticalArealVelocity=0,kepler2Experiment={radiusAu:1,speedRatio:.8};
 const movementKeys=new Set();const targetFollow=new TargetFollowController();const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200);}
 async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!solarRendererPromise){solarRendererPromise=(async()=>{const {SolarSystemRenderer}=await import('./render/solar-system-3d.js');const renderer=new SolarSystemRenderer($('webgl-stage'),progress=>{const overlay=$('webgl-loading');if(!overlay)return;if(progress.completed<progress.total){overlay.textContent='正在后台加载行星纹理 '+progress.completed+'/'+progress.total+(progress.failed.length?' · '+progress.failed.length+' 张不可用':'');}else{overlay.textContent=progress.failed.length?'三维场景已就绪 · '+progress.failed.length+' 张纹理使用备用材质':'三维场景已就绪';}});solarRenderer=renderer;return renderer;})();}return solarRendererPromise;}
@@ -136,17 +136,19 @@ function renderKeplerSecondLawReadout(){
  $('kepler2-sector-count').textContent=sectors.length+' / 8';
  $('kepler2-sector-list').innerHTML=sectors.length?sectors.map(sector=>'<div class="kepler-sector-row"><span>区间 '+sector.index+' · 扫掠面积</span><b>'+number(sector.area,7)+' AU²</b><small>T '+number(sector.startTime,4)+'–'+number(sector.endTime,4)+' 年 · 面积速度 '+number(sector.arealVelocity,7)+' AU²/年</small></div>').join(''):'<p class="microcopy">开始播放模拟。每经过 '+number(kepler2SectorDuration,4)+' 年的相同时间间隔，就会生成一个扫掠面积区间。</p>';
 }
-function loadKeplerSecondLaw({speedRatio=kepler2Experiment.speedRatio}={}){
+function loadKeplerSecondLaw({radiusAu=kepler2Experiment.radiusAu,speedRatio=kepler2Experiment.speedRatio}={}){
  $('speed-control').max='100';
- kepler2Experiment={speedRatio:Number(speedRatio)};
- const state=buildKeplerInitialState({speedRatio:kepler2Experiment.speedRatio,flightPathAngleDeg:0});
+ kepler2Experiment={radiusAu:Number(radiusAu),speedRatio:Number(speedRatio)};
+ const state=buildKeplerInitialState({radiusAu:kepler2Experiment.radiusAu,speedRatio:kepler2Experiment.speedRatio,flightPathAngleDeg:0});
  setRunning(false);simulationEpoch=null;targetFollow.clear();camera3d.targetId=null;
  if(viewMode==='3d')deactivate3D();
  viewMode='2d';$('view-mode').textContent='切换 3D';
  activeScene='kepler2';system=new GravitySystem(state);initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;
  dt=1/2400;accumulator=0;trails.clear();selectedId='test-planet';lastBodyCount=system.bodies.length;
- camera={x:0,y:0,scale:Math.max(45,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.1))};bodySizeScale=1.35;
+ const apoapsisEstimate=kepler2Experiment.radiusAu*(2-kepler2Experiment.speedRatio**2)/(kepler2Experiment.speedRatio**2);
+ camera={x:0,y:0,scale:Math.max(8,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.42/apoapsisEstimate))};bodySizeScale=1.35;
  $('kepler-lab-panel').hidden=true;$('kepler-second-law-panel').hidden=false;
+ $('kepler2-radius').value=String(kepler2Experiment.radiusAu);$('kepler2-radius-value').textContent=kepler2Experiment.radiusAu.toFixed(2)+' AU';
  $('kepler2-speed').value=String(kepler2Experiment.speedRatio);$('kepler2-speed-value').textContent=kepler2Experiment.speedRatio.toFixed(3)+'×';
  $('g-control').disabled=true;$('soft-control').disabled=true;$('collision-control').disabled=true;
  $('g-control').value=state.G;$('g-value').textContent=state.G.toFixed(2);$('soft-control').value=0;$('soft-value').textContent='0';$('collision-control').checked=false;
@@ -156,10 +158,11 @@ function loadKeplerSecondLaw({speedRatio=kepler2Experiment.speedRatio}={}){
  renderSceneList();renderBodyList();renderInspector();updateMetrics();draw();
 }
 function applyKeplerSecondLawControls(){
- const speedRatio=Number($('kepler2-speed').value);
+ const radiusAu=Number($('kepler2-radius').value),speedRatio=Number($('kepler2-speed').value);
+ if(!(Number.isFinite(radiusAu)&&radiusAu>=.5&&radiusAu<=5)){toast('初始日心距离应在 0.5–5 AU 之间');return;}
  if(!(speedRatio>0&&speedRatio<1)){toast('第二定律实验需要小于圆轨道速度的初始切向速度');return;}
- loadKeplerSecondLaw({speedRatio});
- toast('已按新的椭圆轨道初始条件重建实验');
+ loadKeplerSecondLaw({radiusAu,speedRatio});
+ toast('已按新的轨道尺度与形状重建实验');
 }
 function renderSceneList(){const root=$('scene-list');root.innerHTML='';const icons={binary:'◉',solar:'☼',three:'△',cluster:'✧',kepler:'⌁',kepler2:'◌'};Object.entries(scenes).forEach(([key,s])=>{const b=document.createElement('button');b.className='scene-item'+(key===activeScene?' active':'');const count=key==='solar'?9:(key==='kepler'||key==='kepler2')?2:s.bodies.length;b.innerHTML='<span class="scene-symbol">'+icons[key]+'</span><span class="scene-copy"><b>'+s.name+'</b><small>'+count+' 个天体</small></span>';b.onclick=()=>loadScene(key);root.append(b);});}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
