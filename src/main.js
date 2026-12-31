@@ -24,7 +24,7 @@ function updateCameraMovement(elapsed){
  const length=Math.hypot(direction.x,direction.y,direction.z)||1;
  const fast=movementKeys.has('ShiftLeft')||movementKeys.has('ShiftRight');
  const slow=movementKeys.has('AltLeft')||movementKeys.has('AltRight');
- const speed=Math.max(.0005,camera3d.distance*.12)*(fast?3:slow?.25:1);
+ const speed=Math.max(.0005,camera3d.distance*.12)*(fast ? 3 : slow ? 0.25 : 1);
  const target=cameraTarget();camera3d.targetId=null;
  camera3d.target={x:target.x+direction.x/length*speed*elapsed,y:target.y+direction.y/length*speed*elapsed,z:target.z+direction.z/length*speed*elapsed};
 }
@@ -57,7 +57,7 @@ canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
 window.addEventListener('keydown',e=>{
  if(viewMode!=='3d'||!movementCodes.has(e.code))return;
- if(e.target?.closest?.('input,textarea,select,button,[contenteditable="true"]'))return;
+ if(e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
  movementKeys.add(e.code);
  if(['KeyW','KeyA','KeyS','KeyD','Space','KeyC'].includes(e.code))e.preventDefault();
 });
