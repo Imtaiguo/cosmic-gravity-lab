@@ -43,7 +43,7 @@ export class SolarSystemRenderer{
  }
  async loadTextures(){
   const entries=Object.entries(TEXTURES);const loaded=await Promise.all(entries.map(async([key,file])=>[key,await this.loadTexture(file)]));
-  this.textures=Object.fromEntries(loaded);
+  this.textures=Object.fromEntries(loaded);if(loaded.filter(([,texture])=>texture).length<7)throw new Error('Planet texture maps could not be loaded. Check access to the texture host.');
  }
  makeLabel(name,radius){
   const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
