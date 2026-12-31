@@ -51,6 +51,7 @@ test('solar playback advances one simulated day per 10 real seconds at 1x', asyn
   assert.equal(playbackAccumulatorDelta(10, 1, day, { solar: true }), day);
   assert.equal(playbackAccumulatorDelta(1, 1, day, { solar: true }), day / 10);
   assert.equal(playbackAccumulatorDelta(1, 10, day, { solar: true }), day);
+  assert.equal(playbackAccumulatorDelta(1, 100, day, { solar: true }), day * 10);
   assert.equal(playbackAccumulatorDelta(1, 1, day), 1);
 });
 test('playback accumulator rejects invalid rates and time steps', async () => {
@@ -62,12 +63,18 @@ test('playback accumulator rejects invalid rates and time steps', async () => {
 
 
 
-test('Solar playback uses enough internal steps for smooth motion', () => {
+test('Solar playback adapts physics substeps to speed while keeping about 6000 steps per second', () => {
   const dayStep = 1 / 365.25;
-  const solarStep = playbackStepSize(dayStep, { solar: true });
-  assert.equal(solarStep, dayStep / 6000);
+  const solarStepAtOneX = playbackStepSize(dayStep, { solar: true, speed: 1 });
+  const solarStepAtTenX = playbackStepSize(dayStep, { solar: true, speed: 10 });
+  const solarStepAtHundredX = playbackStepSize(dayStep, { solar: true, speed: 100 });
+  assert.equal(solarStepAtOneX, dayStep / 6000);
+  assert.equal(solarStepAtTenX, dayStep / 6000);
+  assert.equal(solarStepAtHundredX, dayStep / 600);
+  assert.equal(Math.round(playbackAccumulatorDelta(1, 1, dayStep, { solar: true }) / solarStepAtOneX), 600);
+  assert.equal(Math.round(playbackAccumulatorDelta(1, 10, dayStep, { solar: true }) / solarStepAtTenX), 6000);
+  assert.equal(Math.round(playbackAccumulatorDelta(1, 100, dayStep, { solar: true }) / solarStepAtHundredX), 6000);
   assert.equal(playbackStepSize(dayStep), dayStep);
-  const oneSecondAtOneX = playbackAccumulatorDelta(1, 1, dayStep, { solar: true });
-  assert.equal(Math.round(oneSecondAtOneX / solarStep), 600);
   assert.throws(() => playbackStepSize(0), RangeError);
+  assert.throws(() => playbackStepSize(dayStep, { solar: true, speed: 0 }), RangeError);
 });

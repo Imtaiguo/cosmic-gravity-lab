@@ -42,8 +42,9 @@ export function playbackAccumulatorDelta(elapsedSeconds, speed, stepSize, { sola
 }
 
 
-/** Use finer internal steps during Solar System playback while preserving the daily scene time scale. */
-export function playbackStepSize(sceneStepSize, { solar = false } = {}) {
+/** Adapt Solar System substeps to playback speed, capping the target near 6000 physics steps per real second. */
+export function playbackStepSize(sceneStepSize, { solar = false, speed = 1 } = {}) {
   if (!Number.isFinite(sceneStepSize) || sceneStepSize <= 0) throw new RangeError('scene step size must be positive and finite');
-  return solar ? sceneStepSize / 6000 : sceneStepSize;
+  if (!Number.isFinite(speed) || speed <= 0) throw new RangeError('playback speed must be positive and finite');
+  return solar ? sceneStepSize * Math.max(1, speed / 10) / 6000 : sceneStepSize;
 }
