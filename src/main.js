@@ -3,7 +3,7 @@ import { scenes } from './scenes.js';
 import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
-let dt=.008;const movementKeys=new Set();let pointerLockEstablished=false,fullscreenWasRunning=false;const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
+let dt=.008;const movementKeys=new Set();const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200);}
 async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!solarRendererPromise){solarRendererPromise=(async()=>{const {SolarSystemRenderer}=await import('./render/solar-system-3d.js');const renderer=new SolarSystemRenderer($('webgl-stage'),progress=>{const overlay=$('webgl-loading');if(!overlay)return;if(progress.completed<progress.total){overlay.textContent='正在后台加载行星纹理 '+progress.completed+'/'+progress.total+(progress.failed.length?' · '+progress.failed.length+' 张不可用':'');}else{overlay.textContent=progress.failed.length?'三维场景已就绪 · '+progress.failed.length+' 张纹理使用备用材质':'三维场景已就绪';}});solarRenderer=renderer;return renderer;})();}return solarRendererPromise;}
 function activate3D(){viewMode='3d';const wrap=$('canvas-wrap'),overlay=$('webgl-loading');wrap.classList.add('webgl-active');if(solarRenderer?.ready){wrap.classList.add('webgl-ready');overlay.classList.add('loaded');draw();return;}wrap.classList.remove('webgl-ready');overlay.classList.remove('loaded');overlay.textContent='正在启动三维场景…';ensureSolarRenderer().then(()=>{wrap.classList.add('webgl-ready');overlay.classList.add('loaded');draw();}).catch(error=>{solarRendererPromise=null;console.error(error);viewMode='2d';wrap.classList.remove('webgl-active','webgl-ready');$('view-mode').textContent='切换 3D';toast('3D 启动失败：'+(error?.message||'未知错误')+'；已退回二维视图');draw();});}
@@ -52,43 +52,19 @@ let lastBodyCount=0;
 function animate(now){requestAnimationFrame(animate);if(!lastFrame)lastFrame=now;const elapsed=Math.min((now-lastFrame)/1000,maxFrame);lastFrame=now;updateCameraMovement(elapsed);frameCount++;if(now-fpsStamp>1000){$('fps-value').textContent=frameCount+' FPS';frameCount=0;fpsStamp=now;}if(running){accumulator+=elapsed*Number($('speed-select').value);let steps=0;while(accumulator>=dt&&steps<100){system.step(dt);accumulator-=dt;steps++;}if(steps){recordTrails();updateMetrics();if(lastBodyCount!==system.bodies.length){lastBodyCount=system.bodies.length;renderBodyList();renderInspector();}}}draw();}
 function toggleRun(){running=!running;$('run-state').textContent=running?'模拟运行中':'模拟已暂停';$('play-btn').textContent=running?'Ⅱ':'▶';document.querySelector('.status-dot').classList.toggle('running',running);}
 function selectAt(px,py){let best=null,bestD=Infinity;for(const b of system.bodies){const p=worldToScreen(b.x,b.y,b.z),d=Math.hypot(px-p.x,py-p.y);if(d<Math.max(14,b.radius*camera.scale+7)*(devicePixelRatio||1)&&d<bestD){best=b;bestD=d;}}if(best){selectedId=best.id;renderBodyList();renderInspector();draw();return true;}return false;}
-async function enterSpaceflightFullscreen(){
- const wrap=$('canvas-wrap'),glCanvas=document.querySelector('#webgl-stage canvas');
- if(viewMode!=='3d'){toast('请先切换到 3D 太阳系');return;}
- if(document.fullscreenElement===wrap)return;
- fullscreenWasRunning=running;
- if(!running)toggleRun();
- let fullscreenRequest;
- try{fullscreenRequest=wrap.requestFullscreen();}catch(error){if(!fullscreenWasRunning&&running)toggleRun();fullscreenWasRunning=false;toast('无法进入全屏：'+(error?.message||'浏览器不支持'));return;}
- let pointerRequest;
- try{pointerRequest=glCanvas?.requestPointerLock?.();}catch(error){pointerRequest=Promise.reject(error);}
- const results=await Promise.allSettled([fullscreenRequest,Promise.resolve(pointerRequest)]);
- if(results[0].status==='rejected'){if(!fullscreenWasRunning&&running)toggleRun();fullscreenWasRunning=false;toast('全屏不可用：请检查浏览器权限');return;}
- if(results[1].status==='rejected')toast('鼠标锁定不可用：仍可使用鼠标拖动转向');
- toast('太空漫游已启动 · WASD 移动 · P 暂停/继续 · Esc 退出');
-}
-document.addEventListener('fullscreenchange',()=>{
- const wrap=$('canvas-wrap');
- if(document.fullscreenElement!==wrap){
-  if(document.pointerLockElement)document.exitPointerLock?.();
-  pointerLockEstablished=false;movementKeys.clear();drag=null;
-  if(!fullscreenWasRunning&&running)toggleRun();
-  fullscreenWasRunning=false;
- }
-});
 document.addEventListener('pointerlockchange',()=>{
- if(document.pointerLockElement){pointerLockEstablished=true;return;}
- if(pointerLockEstablished&&document.fullscreenElement===$('canvas-wrap')){
-  document.exitFullscreen?.().catch?.(()=>{});
-  movementKeys.clear();drag=null;
- }
+ const locked=document.pointerLockElement===document.querySelector('#webgl-stage canvas');
+ if(locked){movementKeys.clear();drag=null;toast('鼠标已接管视角 · WASD 漫游 · Esc 释放鼠标');}
+ else{movementKeys.clear();drag=null;}
 });
-$('canvas-wrap').addEventListener('pointerdown',e=>{if(viewMode==='3d'&&e.button===0&&document.fullscreenElement!==$('canvas-wrap')){enterSpaceflightFullscreen();drag=null;return;}if(viewMode==='3d'){if(!document.pointerLockElement)document.querySelector('#webgl-stage canvas')?.requestPointerLock?.();}else $('canvas-wrap').setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
+document.addEventListener('pointerlockerror',()=>{
+ toast('鼠标锁定失败：请检查浏览器权限，或使用鼠标拖动转向');
+});
+$('canvas-wrap').addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===0){selectAt(x,y);if(!document.pointerLockElement){const lockRequest=document.querySelector('#webgl-stage canvas')?.requestPointerLock?.();if(lockRequest&&typeof lockRequest.catch==='function')lockRequest.catch(()=>{});}drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}else if(e.button===2||e.shiftKey||e.button===1){drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};}}else{$('canvas-wrap').setPointerCapture(e.pointerId);const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
 window.addEventListener('keydown',e=>{
- if(e.code==='Escape'&&document.fullscreenElement===$('canvas-wrap')){e.preventDefault();if(document.pointerLockElement)document.exitPointerLock?.();if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});return;}
- if(e.code==='KeyP'&&document.fullscreenElement===$('canvas-wrap')){e.preventDefault();toggleRun();return;}
+ if(e.code==='KeyP'&&viewMode==='3d'){e.preventDefault();toggleRun();return;}
  if(viewMode!=='3d'||!movementCodes.has(e.code))return;
  if(e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
  movementKeys.add(e.code);
@@ -101,7 +77,7 @@ $('canvas-wrap').addEventListener('pointerup',()=>drag=null);$('canvas-wrap').ad
 $('canvas-wrap').addEventListener('wheel',e=>{e.preventDefault();if(viewMode==='3d')camera3d.distance=Math.max(.08,Math.min(500,camera3d.distance*(e.deltaY<0?.88:1.14)));else camera.scale=Math.max(.05,Math.min(5,camera.scale*(e.deltaY<0?1.12:.89)));draw();},{passive:false});
 $('view-mode').onclick=()=>{if(viewMode==='2d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';draw();toast('已切回二维视图');}};
 $('orbit-selected').onclick=()=>{if(!selectedId)return toast('请先选择一个天体');const b=system.bodies.find(x=>x.id===selectedId);camera3d.targetId=selectedId;camera3d.distance=Math.max(.12,({sun:.16,mercury:.018,venus:.026,earth:.028,mars:.021,jupiter:.105,saturn:.092,uranus:.046,neptune:.044}[b?.id]||.08)*8);activate3D();$('view-mode').textContent='切换 2D';toast('正在环绕观察：'+(b?.name||'目标天体'));};
-$('free-camera').onclick=()=>{camera3d.target={...cameraTarget()};camera3d.targetId=null;activate3D();$('view-mode').textContent='切换 2D';toast('自由漫游：WASD 移动，空格上升，C 下降；鼠标拖动转向');};
+$('free-camera').onclick=()=>{camera3d.target={...cameraTarget()};camera3d.targetId=null;activate3D();$('view-mode').textContent='切换 2D';toast('自由漫游：点击 3D 画面锁定鼠标，鼠标控制视角；WASD 移动，Esc 释放鼠标');};
 $('ephemeris-date').value=new Date().toISOString().slice(0,10);
 function loadOrbitalScene(date=$('ephemeris-date').value){
  try{
