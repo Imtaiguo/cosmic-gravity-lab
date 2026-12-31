@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSimulation, rebuildSimulationAtTime } from '../src/view/time-control.js';
+import { advanceSimulation, rebuildSimulationAtTime, interpolateBodyStates } from '../src/view/time-control.js';
 import { GravitySystem } from '../src/physics/system.js';
 const makeSystem = () => new GravitySystem({ bodies: [{ id: 'a', mass: 1, x: 0, y: 0, vx: 1, vy: 0 }], collision: false });
 test('time advance uses bounded positive physics substeps and updates system time', () => {
@@ -58,4 +58,20 @@ test('playback accumulator rejects invalid rates and time steps', async () => {
   assert.throws(() => playbackAccumulatorDelta(-1, 1, 0.01), RangeError);
   assert.throws(() => playbackAccumulatorDelta(1, -1, 0.01), RangeError);
   assert.throws(() => playbackAccumulatorDelta(1, 1, 0), RangeError);
+});
+
+
+test('Hermite render interpolation moves bodies smoothly between physics steps', () => {
+  const previous = [{ id: 'earth', x: 0, y: 0, z: 0, vx: 2, vy: 0, vz: 0 }];
+  const current = [{ id: 'earth', x: 2, y: 0, z: 0, vx: 2, vy: 0, vz: 0 }];
+  const middle = interpolateBodyStates(previous, current, 0.5, 1);
+  assert.ok(Math.abs(middle[0].x - 1) < 1e-12);
+  assert.ok(Math.abs(middle[0].vx - 2) < 1e-12);
+  assert.equal(interpolateBodyStates(previous, current, 0, 1)[0].x, 0);
+  assert.equal(interpolateBodyStates(previous, current, 1, 1)[0].x, 2);
+});
+
+test('Hermite render interpolation rejects invalid interpolation parameters', () => {
+  assert.throws(() => interpolateBodyStates([], [], 1.1, 1), RangeError);
+  assert.throws(() => interpolateBodyStates([], [], 0.5, 0), RangeError);
 });
