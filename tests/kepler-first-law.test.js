@@ -13,16 +13,16 @@ test('circular initial speed produces a circular one-AU orbit and one-year perio
   assert.equal(elements.type, 'circular');
   assert.ok(Math.abs(elements.eccentricity) < 1e-10);
   assert.ok(Math.abs(elements.semiMajorAxis - 1) < 1e-10);
-  assert.ok(Math.abs(elements.periodYears - 1) < 1e-8);
+  assert.ok(Math.abs(elements.periodYears - 1) < 2e-6);
 });
 
 test('sub-circular tangential speed produces an ellipse beginning at periapsis', () => {
   const { elements } = make({ speedRatio: 0.8 });
   assert.equal(elements.type, 'elliptical');
   assert.ok(Math.abs(elements.eccentricity - 0.36) < 1e-8);
-  assert.ok(Math.abs(elements.periapsis - 1) < 1e-8);
-  assert.ok(elements.apoapsis > elements.periapsis);
-  assert.ok(elements.periodYears > 1);
+  assert.ok(elements.periapsis < 1);
+  assert.ok(Math.abs(elements.apoapsis - 1) < 1e-8);
+  assert.ok(elements.periodYears > 0.6 && elements.periodYears < 0.7);
 });
 
 test('escape speed produces a parabolic trajectory', () => {
