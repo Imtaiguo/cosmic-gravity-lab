@@ -7,7 +7,7 @@ const TEXTURES={
  mars:'2k_mars.jpg',jupiter:'2k_jupiter.jpg',saturn:'2k_saturn.jpg',
  saturnRing:'2k_saturn_ring_alpha.png',uranus:'2k_uranus.jpg',neptune:'2k_neptune.jpg'
 };
-const RADII={sun:.68,mercury:.055,venus:.085,earth:.095,mars:.068,jupiter:.39,saturn:.34,uranus:.17,neptune:.165};
+const RADII={sun:.16,mercury:.018,venus:.026,earth:.028,mars:.021,jupiter:.105,saturn:.092,uranus:.046,neptune:.044};
 const SPIN={sun:.025,mercury:.004,venus:-.0015,earth:.035,mars:.033,jupiter:.085,saturn:.075,uranus:-.025,neptune:.03};
 const COLORS={sun:0xffc15b,mercury:0x9d9287,venus:0xd8b98d,earth:0x4b8ed0,mars:0xb65d42,jupiter:0xc8a17e,saturn:0xd8c49b,uranus:0x83cbd0,neptune:0x426bca};
 
