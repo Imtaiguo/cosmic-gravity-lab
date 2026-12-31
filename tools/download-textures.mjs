@@ -86,11 +86,11 @@ async function download(name) {
         const bytes = Buffer.from(await response.arrayBuffer());
         const contentType = response.headers.get('content-type') || 'unknown';
         if (bytes.length < 1024 || bytes.length > MAX_FILE_BYTES) {
-          const preview = bytes.subarray(0, 240).toString('utf8').replace(/\\s+/g, ' ').trim();
+          const preview = bytes.subarray(0, 240).toString('utf8').replace(/\s+/g, ' ').trim();
           throw new Error(`unexpected file size: ${bytes.length} bytes (HTTP ${response.status}, content-type: ${contentType}, body: ${preview})`);
         }
         if (!hasValidSignature(name, bytes)) {
-          const preview = bytes.subarray(0, 160).toString('utf8').replace(/\\s+/g, ' ').trim();
+          const preview = bytes.subarray(0, 160).toString('utf8').replace(/\s+/g, ' ').trim();
           throw new Error(`response is not a valid JPEG/PNG image (content-type: ${contentType}, body: ${preview})`);
         }
 
