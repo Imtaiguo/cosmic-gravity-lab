@@ -53,7 +53,7 @@ function animate(now){requestAnimationFrame(animate);if(!lastFrame)lastFrame=now
 function toggleRun(){running=!running;$('run-state').textContent=running?'模拟运行中':'模拟已暂停';$('play-btn').textContent=running?'Ⅱ':'▶';document.querySelector('.status-dot').classList.toggle('running',running);}
 function selectAt(px,py){let best=null,bestD=Infinity;for(const b of system.bodies){const p=worldToScreen(b.x,b.y,b.z),d=Math.hypot(px-p.x,py-p.y);if(d<Math.max(14,b.radius*camera.scale+7)*(devicePixelRatio||1)&&d<bestD){best=b;bestD=d;}}if(best){selectedId=best.id;renderBodyList();renderInspector();draw();return true;}return false;}
 async function enterSpaceflightFullscreen(){
- const wrap=$('canvas-wrap'),glCanvas=$('#webgl-stage canvas');
+ const wrap=$('canvas-wrap'),glCanvas=document.querySelector('#webgl-stage canvas');
  if(viewMode!=='3d'){toast('请先切换到 3D 太阳系');return;}
  if(document.fullscreenElement===wrap)return;
  let fullscreenRequest;
@@ -78,7 +78,7 @@ document.addEventListener('pointerlockchange',()=>{
   movementKeys.clear();drag=null;
  }
 });
-$('canvas-wrap').addEventListener('pointerdown',e=>{$('canvas-wrap').setPointerCapture(e.pointerId);if(viewMode==='3d'&&e.button===0&&document.fullscreenElement!==$('canvas-wrap')){enterSpaceflightFullscreen();drag=null;return;}if(viewMode==='3d'&&!document.pointerLockElement){$('#webgl-stage canvas')?.requestPointerLock?.();}const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
+$('canvas-wrap').addEventListener('pointerdown',e=>{if(viewMode==='3d'&&e.button===0&&document.fullscreenElement!==$('canvas-wrap')){enterSpaceflightFullscreen();drag=null;return;}if(viewMode==='3d'){if(!document.pointerLockElement)document.querySelector('#webgl-stage canvas')?.requestPointerLock?.();}else $('canvas-wrap').setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
 window.addEventListener('keydown',e=>{
