@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSimulation, rebuildSimulationAtTime, playbackStepSize } from '../src/view/time-control.js';
+import { advanceSimulation, rebuildSimulationAtTime, playbackAccumulatorDelta, playbackStepSize } from '../src/view/time-control.js';
 import { GravitySystem } from '../src/physics/system.js';
 const makeSystem = () => new GravitySystem({ bodies: [{ id: 'a', mass: 1, x: 0, y: 0, vx: 1, vy: 0 }], collision: false });
 test('time advance uses bounded positive physics substeps and updates system time', () => {
