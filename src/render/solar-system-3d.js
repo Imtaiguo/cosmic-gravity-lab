@@ -28,7 +28,11 @@ export class SolarSystemRenderer{
   this.starField=this.makeStarField();this.scene.add(this.starField);this.makeOrbitGuides();
   this.ready=false;this.readyPromise=this.loadTextures().then(()=>{this.ready=true;});
  }
- makeOrbitGuides(){\n  const radii=[.387,.723,1,1.524,5.203,9.537,19.19,30.07];\n  for(const radius of radii){const pts=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,0,Math.sin(a)*radius));}const geo=new THREE.BufferGeometry().setFromPoints(pts);const line=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:0x53708e,transparent:true,opacity:.18}));this.scene.add(line);}\n }\n makeStarField(){
+ makeOrbitGuides(){
+  const radii=[.387,.723,1,1.524,5.203,9.537,19.19,30.07];
+  for(const radius of radii){const pts=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,0,Math.sin(a)*radius));}const geo=new THREE.BufferGeometry().setFromPoints(pts);const line=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:0x53708e,transparent:true,opacity:.18}));this.scene.add(line);}
+ }
+ makeStarField(){
   const count=2600,positions=new Float32Array(count*3);
   for(let i=0;i<count;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=360+Math.random()*100;const q=Math.sqrt(1-u*u);positions[i*3]=r*q*Math.cos(a);positions[i*3+1]=r*u;positions[i*3+2]=r*q*Math.sin(a);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(positions,3));
