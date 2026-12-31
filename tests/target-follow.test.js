@@ -50,5 +50,6 @@ test('restores follow state across temporary scene changes',()=>{
   const restored=new TargetFollowController();
   restored.restore(original.snapshot());
   assert.equal(restored.activeTargetId,'earth');
-  assert.deepEqual(restored.update([body('earth',3,4,5)],0),{lost:false,target:original.update([body('earth',3,4,5)],0).target,distance:original.snapshot().currentDistance});
+  const expected=original.update([body('earth',3,4,5)],0);
+  assert.deepEqual(restored.update([body('earth',3,4,5)],0),expected);
 });
