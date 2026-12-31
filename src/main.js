@@ -73,7 +73,7 @@ function loadKeplerLab({speedRatio=keplerExperiment.speedRatio,flightPathAngleDe
  if(viewMode==='3d')deactivate3D();
  viewMode='2d';$('view-mode').textContent='切换 3D';
  activeScene='kepler';system=new GravitySystem(state);initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;
- dt=1/240;accumulator=0;trails.clear();selectedId='test-planet';lastBodyCount=system.bodies.length;
+ dt=1/2400;accumulator=0;trails.clear();selectedId='test-planet';lastBodyCount=system.bodies.length;
  camera={x:0,y:0,scale:Math.max(45,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.1))};bodySizeScale=1.35;
  $('kepler-lab-panel').hidden=false;$('kepler-speed').value=String(keplerExperiment.speedRatio);$('kepler-angle').value=String(keplerExperiment.flightPathAngleDeg);
  $('kepler-speed-value').textContent=keplerExperiment.speedRatio.toFixed(3)+'×';$('kepler-angle-value').textContent=keplerExperiment.flightPathAngleDeg.toFixed(0)+'°';
