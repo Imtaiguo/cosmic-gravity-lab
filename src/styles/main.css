@@ -24,3 +24,9 @@
 .planet-source{font-size:9px;line-height:1.6;color:#74869e;margin:10px 0 0}
 .planet-source a{color:#79c9d8;text-decoration:none}
 .planet-source a:hover{text-decoration:underline}
+
+
+/* Target lock and follow controls */
+.target-follow-status{font-size:10px;line-height:1.7;color:#8294ac;margin:2px 0 10px}
+.target-follow-status b{color:#dceaf7;font-weight:600}
+#target-follow-toggle:disabled{opacity:.5;cursor:not-allowed}
