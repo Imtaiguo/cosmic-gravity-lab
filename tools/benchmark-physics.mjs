@@ -84,7 +84,9 @@ const cases = [
     { count: 50, steps: 300 },
     { count: 100, steps: 100 },
     { count: 500, steps: 10 },
-    { count: 1000, steps: 3 }
+    { count: 1000, steps: 3 },
+    { count: 2000, steps: 2 },
+    { count: 3000, steps: 1 }
   ].map(({ count, steps }) => ({
     name: `Synthetic N-body (${count})`,
     bodies: makeSyntheticBodies(count),
