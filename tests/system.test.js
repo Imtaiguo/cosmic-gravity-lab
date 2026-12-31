@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import{GravitySystem}from'../src/physics/system.js';
+const sample=()=>new GravitySystem({bodies:[{id:'a',name:'A',mass:2,x:-5,y:0,vx:0,vy:0,radius:1,color:'#fff'},{id:'b',name:'B',mass:1,x:5,y:0,vx:0,vy:0,radius:1,color:'#fff'}],collision:false});
+test('system advances its clock',()=>{const s=sample();s.step(.01);assert.equal(s.time,.01);});
+test('snapshot round-trips system state',()=>{const s=sample();s.step(.02);const copy=GravitySystem.fromSnapshot(s.snapshot());assert.equal(copy.time,s.time);assert.deepEqual(copy.bodies,s.bodies);});
+test('colliding bodies merge with mass and momentum conserved',()=>{const s=new GravitySystem({bodies:[{id:'a',name:'A',mass:2,x:0,y:0,vx:2,vy:0,radius:3,color:'#fff'},{id:'b',name:'B',mass:1,x:1,y:0,vx:-1,vy:0,radius:3,color:'#f00'}]});s.mergeCollisions();assert.equal(s.bodies.length,1);assert.equal(s.bodies[0].mass,3);assert.equal(s.bodies[0].vx,1);});
