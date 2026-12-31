@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - run: npm run prepare:textures
       - run: npm test
+      - name: Run physics performance baseline
+        run: npm run benchmark:physics
       - name: Upload validated solar-system textures
         uses: actions/upload-artifact@v4
         with:
