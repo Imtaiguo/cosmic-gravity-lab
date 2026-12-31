@@ -1,0 +1,4 @@
+/** Newtonian N-body acceleration with Plummer softening. */
+export function accelerations(bodies,G=1,softening=.8){const out=bodies.map(()=>({x:0,y:0})),eps2=softening*softening;for(let i=0;i<bodies.length;i++)for(let j=i+1;j<bodies.length;j++){const a=bodies[i],b=bodies[j],dx=b.x-a.x,dy=b.y-a.y,r2=dx*dx+dy*dy+eps2,invR3=1/(r2*Math.sqrt(r2)),fA=G*b.mass*invR3,fB=G*a.mass*invR3;out[i].x+=dx*fA;out[i].y+=dy*fA;out[j].x-=dx*fB;out[j].y-=dy*fB;}return out;}
+export function totalEnergy(bodies,G=1,softening=.8){let kinetic=0,potential=0;for(let i=0;i<bodies.length;i++){const a=bodies[i];kinetic+=.5*a.mass*(a.vx*a.vx+a.vy*a.vy);for(let j=i+1;j<bodies.length;j++){const b=bodies[j],dx=b.x-a.x,dy=b.y-a.y;potential-=G*a.mass*b.mass/Math.sqrt(dx*dx+dy*dy+softening*softening);}}return{kinetic,potential,total:kinetic+potential};}
+export function momentum(bodies){return bodies.reduce((p,b)=>({x:p.x+b.mass*b.vx,y:p.y+b.mass*b.vy}),{x:0,y:0});}
