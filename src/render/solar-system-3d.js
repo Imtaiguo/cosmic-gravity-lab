@@ -8,7 +8,7 @@ try {
   throw new Error('Three.js 模块加载失败：jsDelivr 与 unpkg 均无法访问。请检查网络、浏览器扩展或内容安全策略。', {cause:fallbackError});
  }
 }
-const ROOT='https://spaceengine.solarsystemscope.com/textures/download/';
+const TEXTURE_ROOT = new URL('../../assets/textures/solar-system/', import.meta.url);
 const FILES={sun:'2k_sun.jpg',mercury:'2k_mercury.jpg',venus:'2k_venus_atmosphere.jpg',earth:'2k_earth_daymap.jpg',earthClouds:'2k_earth_clouds.jpg',mars:'2k_mars.jpg',jupiter:'2k_jupiter.jpg',saturn:'2k_saturn.jpg',saturnRing:'2k_saturn_ring_alpha.png',uranus:'2k_uranus.jpg',neptune:'2k_neptune.jpg'};
 const RADII={sun:.16,mercury:.018,venus:.026,earth:.028,mars:.021,jupiter:.105,saturn:.092,uranus:.046,neptune:.044};
 const SPIN={sun:.025,mercury:.004,venus:-.0015,earth:.035,mars:.033,jupiter:.085,saturn:.075,uranus:-.025,neptune:.03};
@@ -28,8 +28,34 @@ export class SolarSystemRenderer{
  }
  makeStars(){const n=2600,p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*Math.PI*2,r=360+Math.random()*100,q=Math.sqrt(1-u*u);p[i*3]=r*q*Math.cos(a);p[i*3+1]=r*u;p[i*3+2]=r*q*Math.sin(a);}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));return new THREE.Points(g,new THREE.PointsMaterial({color:0xb9d7ff,size:.42,sizeAttenuation:false,transparent:true,opacity:.78}));}
  makeOrbits(){for(const r of [.387,.723,1,1.524,5.203,9.537,19.19,30.07]){const p=[];for(let i=0;i<256;i++){const a=i/256*Math.PI*2;p.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r));}this.scene.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:0x53708e,transparent:true,opacity:.18})));}}
- loadOne(file){return new Promise(resolve=>{let done=false;const timer=setTimeout(()=>{done=true;resolve(null);},12000);this.loader.load(ROOT+file,t=>{if(done){t.dispose();return;}done=true;clearTimeout(timer);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());resolve(t);},undefined,()=>{if(!done){done=true;clearTimeout(timer);resolve(null);}});});}
- async loadTextures(){const entries=Object.entries(FILES);let complete=0,failed=[];this.onProgress({completed:0,total:entries.length,failed:[]});await Promise.all(entries.map(async([key,file])=>{const tex=await this.loadOne(file);complete++;if(tex&&!this.disposed){this.textures[key]=tex;this.applyTexture(key,tex);}else failed.push(file);this.onProgress({completed:complete,total:entries.length,failed:[...failed]});}));return{loaded:Object.keys(this.textures).length,failed};}
+ loadOne(file){
+  const url=new URL(file,TEXTURE_ROOT).href;
+  return new Promise(resolve=>{
+   let done=false;
+   const finish=(result)=>{if(done)return;done=true;clearTimeout(timer);resolve(result);};
+   const timer=setTimeout(()=>finish({texture:null,error:{file,url,reason:'timeout',message:'本地纹理加载超过 12 秒'}}),12000);
+   this.loader.load(url,texture=>{
+    if(done){texture.dispose();return;}
+    texture.colorSpace=THREE.SRGBColorSpace;
+    texture.anisotropy=Math.min(8,this.renderer.capabilities.getMaxAnisotropy());
+    finish({texture,error:null});
+   },undefined,event=>{
+    const detail=event?.type||'image-load-error';
+    finish({texture:null,error:{file,url,reason:'image-load-error',message:`浏览器图片加载失败（${detail}）`}});
+   });
+  });
+ }
+ async loadTextures(){
+  const entries=Object.entries(FILES);let complete=0,failed=[],errors=[];
+  this.onProgress({completed:0,total:entries.length,failed:[],errors:[]});
+  await Promise.all(entries.map(async([key,file])=>{
+   const result=await this.loadOne(file);complete++;
+   if(result.texture){if(!this.disposed){this.textures[key]=result.texture;this.applyTexture(key,result.texture);}else result.texture.dispose();}
+   else{failed.push(file);if(result.error){errors.push(result.error);console.warn('[SolarSystemRenderer] Texture failed:',result.error);}}
+   this.onProgress({completed:complete,total:entries.length,failed:[...failed],errors:[...errors]});
+  }));
+  return{loaded:Object.keys(this.textures).length,failed,errors};
+ }
  applyTexture(key,tex){if(key==='earthClouds'){const o=this.bodies.get('earth');if(o?.clouds){o.clouds.material.alphaMap=tex;o.clouds.material.needsUpdate=true;}return;}if(key==='saturnRing'){const o=this.bodies.get('saturn');if(o?.ring){o.ring.material.map=tex;o.ring.material.needsUpdate=true;}return;}const o=this.bodies.get(key);if(o){o.sphere.material.map=tex;o.sphere.material.color.set(0xffffff);o.sphere.material.needsUpdate=true;}}
  makeLabel(name,r){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.font='600 48px Arial,sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=9;x.strokeStyle='rgba(3,8,18,.92)';x.strokeText(name,256,64);x.fillStyle='#e5efff';x.fillText(name,256,64);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.scale.set(r*5.6,r*1.4,1);return sprite;}
  createBody(body){const id=body.id,r=RADII[id]||.1,isSun=id==='sun',tex=this.textures[id]||null;const mat=isSun?new THREE.MeshBasicMaterial({map:tex,color:tex?0xffffff:(COLORS[id]||0xffffff)}):new THREE.MeshStandardMaterial({map:tex,color:tex?0xffffff:(COLORS[id]||0xffffff),roughness:.92});const sphere=new THREE.Mesh(new THREE.SphereGeometry(r,72,56),mat);sphere.userData.spin=SPIN[id]||.02;this.scene.add(sphere);const o={sphere,radius:r,label:this.makeLabel(body.name,r),clouds:null,ring:null};this.scene.add(o.label);

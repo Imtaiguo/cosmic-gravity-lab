@@ -17,7 +17,11 @@
 
 三维太阳系通过 Three.js/WebGL 绘制球体，并加载各行星的经纬度纹理贴图。行星尺寸会进行视觉夸张和最小屏幕尺寸补偿，避免在太阳系总览中完全不可见；轨道位置仍以 AU 为单位。放大观察时可以看到更完整的表面纹理。
 
-纹理来自 [Solar System Scope Textures](https://www.solarsystemscope.com/textures/)，按其页面标注采用 **CC BY 4.0** 许可。该纹理包基于 NASA 地形与影像数据，但部分颜色经过增强，部分未测绘区域存在推测填补；气态巨行星的外观也属于代表性贴图，不是实时大气影像。纹理自动在线加载，不需要手动下载。Three.js 通过 jsDelivr CDN 加载，因此三维视图需要网络连接。
+纹理来自 [Solar System Scope Textures](https://www.solarsystemscope.com/textures/)，按其页面标注采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 许可。分发时保留来源署名和许可证链接。该纹理包基于 NASA 地形与影像数据，但部分颜色经过增强，部分未测绘区域存在推测填补；气态巨行星的外观也属于代表性贴图，不是实时大气影像。
+
+部署时，GitHub Actions 从 Solar System Scope 官方纹理主机下载所需的 11 张 2K 贴图，并将其作为 GitHub Pages 的同源静态资源发布；浏览器不再直接跨域请求第三方纹理服务器。首次本地运行 `npm run serve` 时也会自动准备这些文件（需要 Node.js 网络访问权限）。纹理文件保存在 `assets/textures/solar-system/`，该目录由下载脚本生成，不提交二进制副本。Three.js 本身仍通过 jsDelivr / unpkg 加载。
+
+纹理署名：Planet and space textures by Solar System Scope (https://www.solarsystemscope.com/textures/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 ## 太阳系轨道数据边界
 

@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm run prepare:textures
       - run: npm test
   deploy:
     if: github.event_name != 'pull_request'
@@ -31,6 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Prepare same-origin solar-system textures
+        run: npm run prepare:textures
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
