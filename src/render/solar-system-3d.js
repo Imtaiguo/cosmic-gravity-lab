@@ -26,7 +26,7 @@ export class SolarSystemRenderer{
   this.loader=new THREE.TextureLoader();this.loader.setCrossOrigin('anonymous');
   this.textures={};this.bodies=new Map();this.trailLines=new Map();this.selectedHalo=null;
   this.starField=this.makeStarField();this.scene.add(this.starField);
-  this.readyPromise=this.loadTextures();
+  this.ready=false;this.readyPromise=this.loadTextures().then(()=>{this.ready=true;});
  }
  makeStarField(){
   const count=2600,positions=new Float32Array(count*3);
@@ -57,7 +57,7 @@ export class SolarSystemRenderer{
   const entry={sphere,radius:r,label:this.makeLabel(body.name,r),clouds:null,ring:null};
   this.scene.add(entry.label);
   if(id==='earth'&&this.textures.earthClouds){
-   const cloudMat=new THREE.MeshStandardMaterial({map:this.textures.earthClouds,transparent:true,opacity:.52,depthWrite:false,roughness:1});
+   const cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,alphaMap:this.textures.earthClouds,transparent:true,opacity:.64,depthWrite:false,roughness:1});
    entry.clouds=new THREE.Mesh(new THREE.SphereGeometry(r*1.012,72,56),cloudMat);this.scene.add(entry.clouds);
   }
   if(id==='earth'||id==='venus'){
@@ -93,7 +93,7 @@ export class SolarSystemRenderer{
   const targetBody=cameraState.targetId?bodies.find(b=>b.id===cameraState.targetId):null;
   const target=targetBody?new THREE.Vector3(targetBody.x,targetBody.z||0,targetBody.y):new THREE.Vector3(cameraState.target.x,cameraState.target.z||0,cameraState.target.y);
   const distance=Math.max(.025,cameraState.distance),yaw=orbitState.yaw,pitch=orbitState.pitch,cp=Math.cos(pitch);
-  this.camera.position.set(target.x+distance*cp*Math.sin(yaw),target.y+distance*Math.sin(pitch),target.z+distance*cp*Math.cos(yaw));
+  this.camera.position.set(target.x+distance*cp*Math.sin(yaw),target.y+distance*Math.sin(pitch),target.z-distance*cp*Math.cos(yaw));
   this.camera.lookAt(target);this.sunLight.position.set(0,0,0);
   const selected=this.bodies.get(selectedId);if(selected){if(!this.selectedHalo){this.selectedHalo=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),new THREE.MeshBasicMaterial({color:0xe7f3ff,wireframe:true,transparent:true,opacity:.36}));this.scene.add(this.selectedHalo);}this.selectedHalo.visible=true;this.selectedHalo.position.copy(selected.sphere.position);this.selectedHalo.scale.setScalar(selected.radius*1.16);}else if(this.selectedHalo)this.selectedHalo.visible=false;
   const w=this.container.clientWidth,h=this.container.clientHeight;if(w&&h){this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);}
