@@ -15,8 +15,8 @@ function updateCameraMovement(elapsed){
  const basis=cameraBasis();let forward=0,strafe=0,vertical=0;
  if(movementKeys.has('KeyW'))forward++;
  if(movementKeys.has('KeyS'))forward--;
- if(movementKeys.has('KeyD'))strafe--;
- if(movementKeys.has('KeyA'))strafe++;
+ if(movementKeys.has('KeyD'))strafe++;
+ if(movementKeys.has('KeyA'))strafe--;
  if(movementKeys.has('Space'))vertical++;
  if(movementKeys.has('KeyC'))vertical--;
  if(!forward&&!strafe&&!vertical)return;
