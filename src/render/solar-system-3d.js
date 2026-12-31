@@ -50,8 +50,8 @@ export class SolarSystemRenderer{
   this.onProgress({completed:0,total:entries.length,failed:[],errors:[]});
   await Promise.all(entries.map(async([key,file])=>{
    const result=await this.loadOne(file);complete++;
-   if(result.texture&&!this.disposed){this.textures[key]=result.texture;this.applyTexture(key,result.texture);}
-   else{failed.push(file);if(result.error)errors.push(result.error);}
+   if(result.texture){if(!this.disposed){this.textures[key]=result.texture;this.applyTexture(key,result.texture);}else result.texture.dispose();}
+   else{failed.push(file);if(result.error){errors.push(result.error);console.warn('[SolarSystemRenderer] Texture failed:',result.error);}}
    this.onProgress({completed:complete,total:entries.length,failed:[...failed],errors:[...errors]});
   }));
   return{loaded:Object.keys(this.textures).length,failed,errors};
