@@ -1,5 +1,5 @@
 export const MIN_2D_ZOOM = 0.02;
-export const MAX_2D_ZOOM = 50;
+export const MAX_2D_ZOOM = 100;
 const ZOOM_FACTOR = 1.2;
 
 export function zoom2DScale(scale, deltaY) {
