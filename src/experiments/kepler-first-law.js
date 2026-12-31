@@ -1,0 +1,109 @@
+/**
+ * Two-body Kepler experiment helpers.
+ * Units: AU, Julian years, solar masses; G = 4π².
+ * The state is integrated by the same Newtonian Velocity-Verlet engine as the main lab.
+ */
+const TAU = 2 * Math.PI;
+const DEFAULT_G = TAU * TAU;
+
+export function buildKeplerInitialState({
+  centralMass = 1,
+  satelliteMass = 3e-6,
+  radiusAu = 1,
+  speedRatio = 1,
+  flightPathAngleDeg = 0,
+  G = DEFAULT_G
+} = {}) {
+  const values = [centralMass, satelliteMass, radiusAu, speedRatio, flightPathAngleDeg, G];
+  if (!values.every(Number.isFinite) || centralMass <= 0 || satelliteMass <= 0 || radiusAu <= 0 || speedRatio <= 0 || G <= 0) {
+    throw new RangeError('Kepler experiment parameters must be finite and masses, radius, speed ratio and G must be positive');
+  }
+  if (Math.abs(flightPathAngleDeg) >= 89) throw new RangeError('Flight-path angle must be between -89° and 89°');
+
+  const totalMass = centralMass + satelliteMass;
+  const mu = G * totalMass;
+  const circularSpeed = Math.sqrt(mu / radiusAu);
+  const speed = circularSpeed * speedRatio;
+  const angle = flightPathAngleDeg * Math.PI / 180;
+  const radialVelocity = speed * Math.sin(angle);
+  const tangentialVelocity = speed * Math.cos(angle);
+  const centralFraction = centralMass / totalMass;
+  const satelliteFraction = satelliteMass / totalMass;
+
+  return {
+    G,
+    softening: 0,
+    collision: false,
+    time: 0,
+    bodies: [
+      {
+        id: 'central-star', name: '中心恒星', type: 'star', mass: centralMass,
+        x: -satelliteFraction * radiusAu, y: 0, z: 0,
+        vx: -satelliteFraction * radialVelocity, vy: -satelliteFraction * tangentialVelocity, vz: 0,
+        radius: 5, color: '#ffd166'
+      },
+      {
+        id: 'test-planet', name: '实验行星', type: 'planet', mass: satelliteMass,
+        x: centralFraction * radiusAu, y: 0, z: 0,
+        vx: centralFraction * radialVelocity, vy: centralFraction * tangentialVelocity, vz: 0,
+        radius: 2.6, color: '#72c9f4'
+      }
+    ],
+    units: 'AU / year / solar mass',
+    circularSpeed,
+    escapeSpeed: Math.SQRT2 * circularSpeed
+  };
+}
+
+export function calculateKeplerElements(bodies, G = DEFAULT_G) {
+  const central = bodies?.find(body => body.id === 'central-star');
+  const satellite = bodies?.find(body => body.id === 'test-planet');
+  if (!central || !satellite || !Number.isFinite(G) || G <= 0) {
+    throw new TypeError('A Kepler experiment requires a central-star and test-planet with positive G');
+  }
+  const rx = satellite.x - central.x;
+  const ry = satellite.y - central.y;
+  const rz = (satellite.z || 0) - (central.z || 0);
+  const vx = satellite.vx - central.vx;
+  const vy = satellite.vy - central.vy;
+  const vz = (satellite.vz || 0) - (central.vz || 0);
+  const radius = Math.hypot(rx, ry, rz);
+  if (!(radius > 0)) throw new RangeError('Relative orbital distance must be positive');
+
+  const mu = G * (central.mass + satellite.mass);
+  const speedSquared = vx * vx + vy * vy + vz * vz;
+  const specificEnergy = speedSquared / 2 - mu / radius;
+  const hx = ry * vz - rz * vy;
+  const hy = rz * vx - rx * vz;
+  const hz = rx * vy - ry * vx;
+  const angularMomentum = Math.hypot(hx, hy, hz);
+  const eVectorX = (vy * hz - vz * hy) / mu - rx / radius;
+  const eVectorY = (vz * hx - vx * hz) / mu - ry / radius;
+  const eVectorZ = (vx * hy - vy * hx) / mu - rz / radius;
+  const eccentricity = Math.hypot(eVectorX, eVectorY, eVectorZ);
+  const energyTolerance = 1e-10 * mu / radius;
+  const parabolic = Math.abs(specificEnergy) <= energyTolerance;
+  const type = parabolic ? 'parabolic' : specificEnergy < 0 ? (eccentricity < 1e-5 ? 'circular' : 'elliptical') : 'hyperbolic';
+  const semiMajorAxis = parabolic ? null : -mu / (2 * specificEnergy);
+  const periapsis = angularMomentum ** 2 / (mu * (1 + eccentricity));
+  const apoapsis = type === 'circular' || type === 'elliptical'
+    ? semiMajorAxis * (1 + eccentricity)
+    : null;
+  const periodYears = type === 'circular' || type === 'elliptical'
+    ? TAU * Math.sqrt(semiMajorAxis ** 3 / mu)
+    : null;
+
+  return {
+    type, eccentricity, semiMajorAxis, periapsis, apoapsis, periodYears,
+    specificEnergy, angularMomentum, radius, speed: Math.sqrt(speedSquared), mu,
+    circularSpeed: Math.sqrt(mu / radius), escapeSpeed: Math.sqrt(2 * mu / radius),
+    eccentricityVector: { x: eVectorX, y: eVectorY, z: eVectorZ }
+  };
+}
+
+export const KEPLER_ORBIT_LABELS = Object.freeze({
+  circular: '圆形轨道',
+  elliptical: '椭圆轨道',
+  parabolic: '抛物线轨道',
+  hyperbolic: '双曲线轨道'
+});

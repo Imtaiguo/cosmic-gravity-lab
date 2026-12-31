@@ -33,3 +33,11 @@
 
 /* Simulation time and observation controls */
 .time-observation{display:flex;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 13px}.time-observation-readout{display:grid;gap:4px;min-width:0}.time-observation-readout strong{font:14px var(--mono);color:#e4f0fc}.time-observation-readout small{font-size:9px;color:#8291a8}.time-target-controls{display:flex;align-items:end;gap:8px;flex-wrap:wrap;justify-content:flex-end}.time-target-field{display:grid;gap:5px;color:#9aacc2;font-size:9px}.time-target-field input{width:170px;max-width:100%;background:#0b1422;border:1px solid #293950;border-radius:7px;color:#e1edf9;padding:8px 9px;font:11px var(--mono);color-scheme:dark}.time-jump{border:1px solid #2b4059;border-radius:7px;background:#101d2d;color:#b9d2e5;padding:9px 12px;font:10px var(--sans);cursor:pointer;white-space:nowrap}.time-jump:hover{border-color:#5b829c;color:#effaff}.time-target-field[hidden],.time-jump[hidden]{display:none}@media(max-width:760px){.time-observation{align-items:flex-start;flex-direction:column}.time-target-controls{justify-content:flex-start;width:100%}.time-target-field{flex:1;min-width:150px}.time-target-field input{width:100%}.time-jump{flex:0 0 auto}}
+
+/* Kepler's first-law experiment */
+#kepler-lab-panel[hidden]{display:none}
+#kepler-lab-panel .field{grid-template-columns:1fr 150px}
+#kepler-lab-panel .field select{background:#0b1422;border:1px solid #293950;border-radius:6px;color:#dce7f5;padding:7px;font:10px var(--sans)}
+#kepler-lab-panel .wide-btn{width:100%;margin-top:3px}
+#kepler-lab-panel .planet-fact b{font-size:10px}
+#kepler-lab-panel .microcopy{margin-top:12px}
