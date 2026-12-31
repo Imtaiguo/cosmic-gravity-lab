@@ -1,6 +1,6 @@
 # Cosmic Gravity Lab · 宇宙引力实验室
 
-一个可交互的二维 / 三维牛顿引力 N 体模拟器，支持从 NASA/JPL Horizons 获取太阳和八大行星的三维状态向量。使用原生 JavaScript、Canvas 2D 和 Velocity Verlet 积分器构建，无需前端框架或运行时依赖。
+一个可交互的二维 / 三维牛顿引力 N 体模拟器，支持从 NASA/JPL Horizons 获取太阳和八大行星的三维状态向量。物理引擎使用原生 JavaScript 与 Velocity Verlet 积分器；二维视图使用 Canvas 2D，真实纹理三维太阳系使用 Three.js/WebGL。Three.js 与行星纹理通过 CDN 自动加载。
 
 ## 功能
 
