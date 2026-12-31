@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: npm run prepare:textures
       - run: npm test
   deploy:
     if: github.event_name != 'pull_request'
