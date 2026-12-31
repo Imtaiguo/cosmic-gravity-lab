@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test",
     "check": "node --test",
-    "serve": "node tools/serve.mjs"
+    "prepare:textures": "node tools/download-textures.mjs",
+    "serve": "node tools/download-textures.mjs && node tools/serve.mjs"
   },
   "engines": {
     "node": ">=20"
