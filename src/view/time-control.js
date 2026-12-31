@@ -34,3 +34,9 @@ export function rebuildSimulationAtTime(snapshot, targetTime, maxStep, { setting
   const result = duration > 0 ? advanceSimulation(candidate, duration, maxStep, { maxSteps }) : { steps: 0, advanced: 0 };
   return { system: candidate, ...result };
 }
+
+/** Convert wall-clock elapsed time into simulation-time accumulation. Solar dt is one day, so 1x advances one day per real second. */
+export function playbackAccumulatorDelta(elapsedSeconds, speed, stepSize, { solar = false } = {}) {
+  if (![elapsedSeconds, speed, stepSize].every(Number.isFinite) || elapsedSeconds < 0 || speed < 0 || stepSize <= 0) throw new RangeError('elapsed time, speed, and step size must be finite and non-negative (step size positive)');
+  return elapsedSeconds * speed * (solar ? stepSize : 1);
+}
