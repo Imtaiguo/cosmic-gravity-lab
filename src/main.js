@@ -64,7 +64,7 @@ function renderBodyInfo(){
   row('平均密度',number(info.densityGcm3,3),'g/cm³'),
   row('表面重力',number(info.gravityMs2,2),'m/s²'),
   row('逃逸速度',number(info.escapeVelocityKms,2),'km/s'),
-  row('恒星自转周期',number(info.rotationDays,3),'天')
+  row('自转周期（负值表示逆行）',number(info.rotationDays,3),'天')
  ].join('');
  const orbital=info.orbitalPeriodDays===undefined
   ?'<div class="planet-orbit-note">太阳是太阳系中心恒星，不适用行星公转参数。</div>'
@@ -72,7 +72,7 @@ function renderBodyInfo(){
    row('公转周期',number(info.orbitalPeriodDays,2),'天'),
    row('轨道半长轴',number(info.semiMajorAxisAu,4),'AU'),
    row('轨道偏心率',number(info.eccentricity,4)),
-   row('轨道倾角',number(info.inclinationDeg,4),'°'),
+   row('轨道倾角（相对黄道）',number(info.inclinationDeg,4),'°'),
    row('当前日心距离',live),
    row('当前日心速度',speed)
   ].join('');
