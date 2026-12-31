@@ -45,11 +45,12 @@ test('rebuild rejects targets before the initial time and leaves the source snap
   assert.equal(initial.time, 0);
 });
 
-test('solar playback advances one simulated day per real second at 1x', async () => {
+test('solar playback advances one simulated day per 10 real seconds at 1x', async () => {
   const { playbackAccumulatorDelta } = await import('../src/view/time-control.js');
   const day = 1 / 365.25;
-  assert.equal(playbackAccumulatorDelta(1, 1, day, { solar: true }), day);
-  assert.equal(playbackAccumulatorDelta(1, 10, day, { solar: true }), day * 10);
+  assert.equal(playbackAccumulatorDelta(10, 1, day, { solar: true }), day);
+  assert.equal(playbackAccumulatorDelta(1, 1, day, { solar: true }), day / 10);
+  assert.equal(playbackAccumulatorDelta(1, 10, day, { solar: true }), day);
   assert.equal(playbackAccumulatorDelta(1, 1, day), 1);
 });
 test('playback accumulator rejects invalid rates and time steps', async () => {
