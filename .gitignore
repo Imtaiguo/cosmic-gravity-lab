@@ -1,0 +1,3 @@
+# Generated Solar System Scope texture assets (downloaded by tools/download-textures.mjs)
+assets/textures/solar-system/*
+!assets/textures/solar-system/.gitkeep
