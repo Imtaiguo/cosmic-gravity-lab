@@ -22,6 +22,13 @@ jobs:
           node-version: 22
       - run: npm run prepare:textures
       - run: npm test
+      - name: Upload validated solar-system textures
+        uses: actions/upload-artifact@v4
+        with:
+          name: solar-system-textures
+          path: assets/textures/solar-system/
+          if-no-files-found: error
+          retention-days: 1
   deploy:
     if: github.event_name != 'pull_request'
     needs: test
@@ -32,8 +39,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Prepare same-origin solar-system textures
-        run: npm run prepare:textures
+      - name: Download validated solar-system textures
+        uses: actions/download-artifact@v4
+        with:
+          name: solar-system-textures
+          path: assets/textures/solar-system/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: '.'
