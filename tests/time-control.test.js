@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSimulation, rebuildSimulationAtTime } from '../src/view/time-control.js';
+import { advanceSimulation, rebuildSimulationAtTime, playbackAccumulatorDelta, playbackStepSize } from '../src/view/time-control.js';
 import { GravitySystem } from '../src/physics/system.js';
 const makeSystem = () => new GravitySystem({ bodies: [{ id: 'a', mass: 1, x: 0, y: 0, vx: 1, vy: 0 }], collision: false });
 test('time advance uses bounded positive physics substeps and updates system time', () => {
@@ -58,4 +58,16 @@ test('playback accumulator rejects invalid rates and time steps', async () => {
   assert.throws(() => playbackAccumulatorDelta(-1, 1, 0.01), RangeError);
   assert.throws(() => playbackAccumulatorDelta(1, -1, 0.01), RangeError);
   assert.throws(() => playbackAccumulatorDelta(1, 1, 0), RangeError);
+});
+
+
+
+test('Solar playback uses enough internal steps for smooth motion', () => {
+  const dayStep = 1 / 365.25;
+  const solarStep = playbackStepSize(dayStep, { solar: true });
+  assert.equal(solarStep, dayStep / 6000);
+  assert.equal(playbackStepSize(dayStep), dayStep);
+  const oneSecondAtOneX = playbackAccumulatorDelta(1, 1, dayStep, { solar: true });
+  assert.equal(Math.round(oneSecondAtOneX / solarStep), 600);
+  assert.throws(() => playbackStepSize(0), RangeError);
 });

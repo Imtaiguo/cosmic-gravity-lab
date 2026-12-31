@@ -40,3 +40,10 @@ export function playbackAccumulatorDelta(elapsedSeconds, speed, stepSize, { sola
   if (![elapsedSeconds, speed, stepSize].every(Number.isFinite) || elapsedSeconds < 0 || speed < 0 || stepSize <= 0) throw new RangeError('elapsed time, speed, and step size must be finite and non-negative (step size positive)');
   return elapsedSeconds * speed * (solar ? stepSize / 10 : 1);
 }
+
+
+/** Use finer internal steps during Solar System playback while preserving the daily scene time scale. */
+export function playbackStepSize(sceneStepSize, { solar = false } = {}) {
+  if (!Number.isFinite(sceneStepSize) || sceneStepSize <= 0) throw new RangeError('scene step size must be positive and finite');
+  return solar ? sceneStepSize / 6000 : sceneStepSize;
+}
