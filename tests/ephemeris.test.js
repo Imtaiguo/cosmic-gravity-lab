@@ -1,4 +1,11 @@
-import test from 'node:test';import assert from 'node:assert/strict';import{parseHorizonsVector}from'../src/ephemeris/jpl-horizons.js';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseHorizonsVector,parseHorizonsExport,buildSolarSystemFromHorizonsExports} from '../src/ephemeris/jpl-horizons.js';
+const sample=(id,units='AU-D',values='1.25, -2.5, 3.75, 0.01, -0.02, 0.03')=>`Target body name: Earth (${id})\nOutput units : ${units}\n$$SOE\n2461133.0, A.D. 2026-Dec-31 00:00:00.0000, ${values},\n$$EOE`;
 test('parses a JPL CSV state vector between SOE and EOE markers',()=>{const text='header\n$$SOE\n2461133.0, A.D. 2026-Dec-31 00:00:00.0000, 1.25, -2.5, 3.75, 0.01, -0.02, 0.03,\n$$EOE\nfooter';assert.deepEqual(parseHorizonsVector(text),{jd:2461133,x:1.25,y:-2.5,z:3.75,vx:.01,vy:-.02,vz:.03});});
 test('parses Horizons scientific notation with D exponents',()=>{const text='$$SOE\n2461133, date, 1.0D+00, 2.0D+00, 3.0D+00, 4.0D-02, 5.0D-02, 6.0D-02\n$$EOE';assert.equal(parseHorizonsVector(text).vz,.06);});
 test('rejects a response without a vector data block',()=>assert.throws(()=>parseHorizonsVector('no data'),/没有找到状态向量/));
+test('identifies the body and converts AU/day velocities to AU/year',()=>{const body=parseHorizonsExport(sample('399'));assert.equal(body.id,'earth');assert.equal(body.vx,.01*365.25);assert.equal(body.z,3.75);});
+test('converts KM-S position and velocity to AU and AU/year',()=>{const body=parseHorizonsExport(sample('399','KM-S','149597870.7, 0, 0, 4.7404704635, 0, 0'));assert.ok(Math.abs(body.x-1)<1e-10);assert.ok(Math.abs(body.vx-1)<1e-5);});
+test('rejects an unrecognized target body',()=>assert.throws(()=>parseHorizonsExport(sample('301')),/不在太阳和八大行星范围内/));
+test('requires all nine solar-system bodies before constructing a scene',()=>assert.throws(()=>buildSolarSystemFromHorizonsExports({earth:parseHorizonsExport(sample('399'))},'2026-12-31'),/还缺少/));
