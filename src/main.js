@@ -3,7 +3,7 @@ import { scenes } from './scenes.js';
 import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
-let dt=.008;const movementKeys=new Set();const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
+let dt=.008;const movementKeys=new Set();let pointerLockEstablished=false;const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200);}
 async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!solarRendererPromise){solarRendererPromise=(async()=>{const {SolarSystemRenderer}=await import('./render/solar-system-3d.js');const renderer=new SolarSystemRenderer($('webgl-stage'),progress=>{const overlay=$('webgl-loading');if(!overlay)return;if(progress.completed<progress.total){overlay.textContent='正在加载行星纹理 '+progress.completed+'/'+progress.total+(progress.failed.length?' · '+progress.failed.length+' 张不可用':'');}else{overlay.textContent=progress.failed.length?'三维场景已就绪 · '+progress.failed.length+' 张纹理使用备用材质':'三维场景已就绪';setTimeout(()=>overlay.classList.add('loaded'),1800);}});solarRenderer=renderer;return renderer;})();}return solarRendererPromise;}
 function activate3D(){viewMode='3d';$('webgl-loading').classList.remove('loaded');$('webgl-loading').textContent='正在启动三维场景…';$('canvas-wrap').classList.add('webgl-active');ensureSolarRenderer().then(()=>{$('canvas-wrap').classList.add('webgl-ready');draw();}).catch(error=>{solarRendererPromise=null;console.error(error);viewMode='2d';$('canvas-wrap').classList.remove('webgl-active','webgl-ready');$('view-mode').textContent='切换 3D';toast('3D 启动失败：'+(error?.message||'未知错误')+'；已退回二维视图');draw();});}
@@ -68,16 +68,17 @@ document.addEventListener('fullscreenchange',()=>{
  const wrap=$('canvas-wrap');
  if(document.fullscreenElement!==wrap){
   if(document.pointerLockElement)document.exitPointerLock?.();
-  movementKeys.clear();drag=null;
+  pointerLockEstablished=false;movementKeys.clear();drag=null;
  }
 });
 document.addEventListener('pointerlockchange',()=>{
- if(!document.pointerLockElement&&document.fullscreenElement===$('canvas-wrap')){
+ if(document.pointerLockElement){pointerLockEstablished=true;return;}
+ if(pointerLockEstablished&&document.fullscreenElement===$('canvas-wrap')){
   document.exitFullscreen?.().catch?.(()=>{});
   movementKeys.clear();drag=null;
  }
 });
-$('canvas-wrap').addEventListener('pointerdown',e=>{$('canvas-wrap').setPointerCapture(e.pointerId);if(viewMode==='3d'&&document.fullscreenElement!==$('canvas-wrap')){enterSpaceflightFullscreen();drag=null;return;}if(viewMode==='3d'&&!document.pointerLockElement){$('#webgl-stage canvas')?.requestPointerLock?.();}const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
+$('canvas-wrap').addEventListener('pointerdown',e=>{$('canvas-wrap').setPointerCapture(e.pointerId);if(viewMode==='3d'&&e.button===0&&document.fullscreenElement!==$('canvas-wrap')){enterSpaceflightFullscreen();drag=null;return;}if(viewMode==='3d'&&!document.pointerLockElement){$('#webgl-stage canvas')?.requestPointerLock?.();}const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
 window.addEventListener('keydown',e=>{
