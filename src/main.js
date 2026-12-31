@@ -15,7 +15,7 @@ import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './ex
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},bodySizeScale=1.35,camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
 let dt=.008,stressRestore=null,simulationEpoch=null,keplerExperiment={speedRatio:1,flightPathAngleDeg:0};
-let kepler2SweepHistory=[],kepler2SweepStartTime=0,kepler2SectorDuration=0,kepler2TheoreticalArealVelocity=0,kepler2Experiment={speedRatio:.8};
+let kepler2SweepHistory=[],kepler2SweepStartTime=0,kepler2SectorDuration=0,kepler2TheoreticalArealVelocity=0,kepler2Experiment={radiusAu:1,speedRatio:.8};
 const movementKeys=new Set();const targetFollow=new TargetFollowController();const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200);}
 async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!solarRendererPromise){solarRendererPromise=(async()=>{const {SolarSystemRenderer}=await import('./render/solar-system-3d.js');const renderer=new SolarSystemRenderer($('webgl-stage'),progress=>{const overlay=$('webgl-loading');if(!overlay)return;if(progress.completed<progress.total){overlay.textContent='正在后台加载行星纹理 '+progress.completed+'/'+progress.total+(progress.failed.length?' · '+progress.failed.length+' 张不可用':'');}else{overlay.textContent=progress.failed.length?'三维场景已就绪 · '+progress.failed.length+' 张纹理使用备用材质':'三维场景已就绪';}});solarRenderer=renderer;return renderer;})();}return solarRendererPromise;}
@@ -93,6 +93,10 @@ function currentKeplerRelativePoint(){
  if(!central||!satellite)return null;
  return{time:system.time,x:satellite.x-central.x,y:satellite.y-central.y};
 }
+function keplerSecondLawViewScale(){
+ const apoapsisEstimate=kepler2Experiment.radiusAu*(2-kepler2Experiment.speedRatio**2)/(kepler2Experiment.speedRatio**2);
+ return Math.max(8,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.42/apoapsisEstimate));
+}
 function resetKeplerSweepHistory(startTime=system.time){
  const point=currentKeplerRelativePoint();
  if(!point){kepler2SweepHistory=[];kepler2SectorDuration=0;return;}
@@ -136,17 +140,18 @@ function renderKeplerSecondLawReadout(){
  $('kepler2-sector-count').textContent=sectors.length+' / 8';
  $('kepler2-sector-list').innerHTML=sectors.length?sectors.map(sector=>'<div class="kepler-sector-row"><span>区间 '+sector.index+' · 扫掠面积</span><b>'+number(sector.area,7)+' AU²</b><small>T '+number(sector.startTime,4)+'–'+number(sector.endTime,4)+' 年 · 面积速度 '+number(sector.arealVelocity,7)+' AU²/年</small></div>').join(''):'<p class="microcopy">开始播放模拟。每经过 '+number(kepler2SectorDuration,4)+' 年的相同时间间隔，就会生成一个扫掠面积区间。</p>';
 }
-function loadKeplerSecondLaw({speedRatio=kepler2Experiment.speedRatio}={}){
+function loadKeplerSecondLaw({radiusAu=kepler2Experiment.radiusAu,speedRatio=kepler2Experiment.speedRatio}={}){
  $('speed-control').max='100';
- kepler2Experiment={speedRatio:Number(speedRatio)};
- const state=buildKeplerInitialState({speedRatio:kepler2Experiment.speedRatio,flightPathAngleDeg:0});
+ kepler2Experiment={radiusAu:Number(radiusAu),speedRatio:Number(speedRatio)};
+ const state=buildKeplerInitialState({radiusAu:kepler2Experiment.radiusAu,speedRatio:kepler2Experiment.speedRatio,flightPathAngleDeg:0});
  setRunning(false);simulationEpoch=null;targetFollow.clear();camera3d.targetId=null;
  if(viewMode==='3d')deactivate3D();
  viewMode='2d';$('view-mode').textContent='切换 3D';
  activeScene='kepler2';system=new GravitySystem(state);initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;
  dt=1/2400;accumulator=0;trails.clear();selectedId='test-planet';lastBodyCount=system.bodies.length;
- camera={x:0,y:0,scale:Math.max(45,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.1))};bodySizeScale=1.35;
+ camera={x:0,y:0,scale:keplerSecondLawViewScale()};bodySizeScale=1.35;
  $('kepler-lab-panel').hidden=true;$('kepler-second-law-panel').hidden=false;
+ $('kepler2-radius').value=String(kepler2Experiment.radiusAu);$('kepler2-radius-value').textContent=kepler2Experiment.radiusAu.toFixed(2)+' AU';
  $('kepler2-speed').value=String(kepler2Experiment.speedRatio);$('kepler2-speed-value').textContent=kepler2Experiment.speedRatio.toFixed(3)+'×';
  $('g-control').disabled=true;$('soft-control').disabled=true;$('collision-control').disabled=true;
  $('g-control').value=state.G;$('g-value').textContent=state.G.toFixed(2);$('soft-control').value=0;$('soft-value').textContent='0';$('collision-control').checked=false;
@@ -156,10 +161,11 @@ function loadKeplerSecondLaw({speedRatio=kepler2Experiment.speedRatio}={}){
  renderSceneList();renderBodyList();renderInspector();updateMetrics();draw();
 }
 function applyKeplerSecondLawControls(){
- const speedRatio=Number($('kepler2-speed').value);
+ const radiusAu=Number($('kepler2-radius').value),speedRatio=Number($('kepler2-speed').value);
+ if(!(Number.isFinite(radiusAu)&&radiusAu>=.5&&radiusAu<=5)){toast('初始日心距离应在 0.5–5 AU 之间');return;}
  if(!(speedRatio>0&&speedRatio<1)){toast('第二定律实验需要小于圆轨道速度的初始切向速度');return;}
- loadKeplerSecondLaw({speedRatio});
- toast('已按新的椭圆轨道初始条件重建实验');
+ loadKeplerSecondLaw({radiusAu,speedRatio});
+ toast('已按新的轨道尺度与形状重建实验');
 }
 function renderSceneList(){const root=$('scene-list');root.innerHTML='';const icons={binary:'◉',solar:'☼',three:'△',cluster:'✧',kepler:'⌁',kepler2:'◌'};Object.entries(scenes).forEach(([key,s])=>{const b=document.createElement('button');b.className='scene-item'+(key===activeScene?' active':'');const count=key==='solar'?9:(key==='kepler'||key==='kepler2')?2:s.bodies.length;b.innerHTML='<span class="scene-symbol">'+icons[key]+'</span><span class="scene-copy"><b>'+s.name+'</b><small>'+count+' 个天体</small></span>';b.onclick=()=>loadScene(key);root.append(b);});}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -297,7 +303,7 @@ function loadOrbitalScene(date=$('ephemeris-date').value){
  }catch(error){toast('太阳系加载失败：'+(error?.message||'日期或轨道参数无效'));console.error(error);}
 }
 $('load-ephemeris').textContent='加载太阳系';$('load-ephemeris').onclick=()=>loadOrbitalScene();$('ephemeris-date').onchange=()=>loadOrbitalScene();
-$('kepler2-speed').oninput=e=>$('kepler2-speed-value').textContent=Number(e.target.value).toFixed(3)+'×';$('kepler2-apply').onclick=applyKeplerSecondLawControls;$('kepler-speed').oninput=e=>{$('kepler-speed-value').textContent=Number(e.target.value).toFixed(3)+'×';$('kepler-preset').value='custom';};$('kepler-angle').oninput=e=>{$('kepler-angle-value').textContent=Number(e.target.value).toFixed(0)+'°';$('kepler-preset').value='custom';};$('kepler-apply').onclick=applyKeplerControls;$('kepler-preset').onchange=e=>{if(e.target.value==='custom')return;$('kepler-speed').value=e.target.value;$('kepler-angle').value='0';applyKeplerControls();};$('stress-start').onclick=startStressTest;$('stress-restore').onclick=restoreStressTest;$('play-btn').onclick=toggleRun;$('step-btn').onclick=()=>{setRunning(false);system.step(dt);recordKeplerSweepPoint();recordTrails();updateMetrics();renderBodyList();draw();};$('jump-time').onclick=()=>jumpToTargetTime(false);$('jump-date').onclick=()=>jumpToTargetTime(true);$('restart-btn').onclick=resetToInitial;$('reset-scene').onclick=resetToInitial;$('center-view').onclick=()=>{if(viewMode==='3d'){unlockTargetFollow({message:false});camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}else camera={x:0,y:0,scale:(activeScene==='kepler'||activeScene==='kepler2')?Math.max(45,Math.min(140,Math.min(canvas.width,canvas.height)*.1)):(activeScene==='jpl'||activeScene==='solar')?15:1.35};draw();};$('clear-trails').onclick=()=>{trails.clear();draw();};$('add-body').onclick=()=>addBodyAt();$('g-control').oninput=e=>{system.G=Number(e.target.value);$('g-value').textContent=system.G.toFixed(2);updateMetrics();};$('soft-control').oninput=e=>{system.softening=Number(e.target.value);$('soft-value').textContent=system.softening.toFixed(1);updateMetrics();};$('collision-control').onchange=e=>system.collision=e.target.checked;$('trail-length').oninput=e=>$('trail-value').textContent=e.target.value;$('speed-control').oninput=e=>{$('speed-value').textContent=Number(e.target.value).toFixed(1)+'×';updatePlaybackRateLabel();};['trail-control','vector-control','gravity-control','labels-control'].forEach(id=>$(id).onchange=draw);
+$('kepler2-radius').oninput=e=>$('kepler2-radius-value').textContent=Number(e.target.value).toFixed(2)+' AU';$('kepler2-speed').oninput=e=>$('kepler2-speed-value').textContent=Number(e.target.value).toFixed(3)+'×';$('kepler2-apply').onclick=applyKeplerSecondLawControls;$('kepler-speed').oninput=e=>{$('kepler-speed-value').textContent=Number(e.target.value).toFixed(3)+'×';$('kepler-preset').value='custom';};$('kepler-angle').oninput=e=>{$('kepler-angle-value').textContent=Number(e.target.value).toFixed(0)+'°';$('kepler-preset').value='custom';};$('kepler-apply').onclick=applyKeplerControls;$('kepler-preset').onchange=e=>{if(e.target.value==='custom')return;$('kepler-speed').value=e.target.value;$('kepler-angle').value='0';applyKeplerControls();};$('stress-start').onclick=startStressTest;$('stress-restore').onclick=restoreStressTest;$('play-btn').onclick=toggleRun;$('step-btn').onclick=()=>{setRunning(false);system.step(dt);recordKeplerSweepPoint();recordTrails();updateMetrics();renderBodyList();draw();};$('jump-time').onclick=()=>jumpToTargetTime(false);$('jump-date').onclick=()=>jumpToTargetTime(true);$('restart-btn').onclick=resetToInitial;$('reset-scene').onclick=resetToInitial;$('center-view').onclick=()=>{if(viewMode==='3d'){unlockTargetFollow({message:false});camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}else camera={x:0,y:0,scale:activeScene==='kepler2'?keplerSecondLawViewScale():activeScene==='kepler'?Math.max(45,Math.min(140,Math.min(canvas.width,canvas.height)*.1)):(activeScene==='jpl'||activeScene==='solar')?15:1.35};draw();};$('clear-trails').onclick=()=>{trails.clear();draw();};$('add-body').onclick=()=>addBodyAt();$('g-control').oninput=e=>{system.G=Number(e.target.value);$('g-value').textContent=system.G.toFixed(2);updateMetrics();};$('soft-control').oninput=e=>{system.softening=Number(e.target.value);$('soft-value').textContent=system.softening.toFixed(1);updateMetrics();};$('collision-control').onchange=e=>system.collision=e.target.checked;$('trail-length').oninput=e=>$('trail-value').textContent=e.target.value;$('speed-control').oninput=e=>{$('speed-value').textContent=Number(e.target.value).toFixed(1)+'×';updatePlaybackRateLabel();};['trail-control','vector-control','gravity-control','labels-control'].forEach(id=>$(id).onchange=draw);
 $('save-scene').onclick=()=>{if(stressRestore)return toast('压力测试场景不会保存为启动场景；请先恢复原场景');try{localStorage.setItem('cosmic-gravity-lab-scene',JSON.stringify({version:2,sceneKey:activeScene,snapshot:system.snapshot()}));toast('场景已保存到本地浏览器');}catch{toast('保存失败：浏览器存储不可用');}};
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
 $('export-scene').onclick=()=>download(system.snapshot(),'cosmic-gravity-scene.json');$('import-scene').onclick=()=>$('file-input').click();$('file-input').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(stressRestore){toast('请先恢复原场景，再导入其他场景');e.target.value='';return;}try{const data=JSON.parse(await f.text());if(!Array.isArray(data.bodies)||!data.bodies.length||data.bodies.some(b=>![b.mass,b.x,b.y,b.vx,b.vy].every(Number.isFinite)||b.mass<=0))throw Error('invalid');if(stressRestore){stressRestore=null;$('stress-start').disabled=false;$('stress-restore').disabled=true;$('stress-status').textContent='已退出压力测试。';}targetFollow.clear();camera3d.targetId=null;simulationEpoch=null;system=GravitySystem.fromSnapshot(data);initialSnapshot=system.snapshot();$('target-time').value=String(system.time);initialEnergy=system.diagnostics().total;trails.clear();selectedId=system.bodies[0].id;running=false;$('g-control').value=system.G;$('soft-control').value=system.softening;$('g-value').textContent=system.G.toFixed(2);$('soft-value').textContent=system.softening.toFixed(1);$('collision-control').checked=system.collision;renderBodyList();renderInspector();updateMetrics();draw();toast('场景导入成功');}catch{toast('文件格式无效或天体参数不正确');}e.target.value='';};

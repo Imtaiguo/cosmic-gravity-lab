@@ -26,6 +26,19 @@ test('the swept-area helper calculates a triangle about the focus', () => {
   ]), 3);
 });
 
+
+test('changing the initial radius scales the orbit while preserving its shape at a fixed speed ratio', () => {
+  const inner = new GravitySystem(buildKeplerInitialState({ radiusAu: 0.5, speedRatio: 0.8 }));
+  const outer = new GravitySystem(buildKeplerInitialState({ radiusAu: 2, speedRatio: 0.8 }));
+  const innerElements = calculateKeplerElements(inner.bodies, inner.G);
+  const outerElements = calculateKeplerElements(outer.bodies, outer.G);
+
+  assert.ok(Math.abs(innerElements.eccentricity - outerElements.eccentricity) < 1e-12);
+  assert.ok(Math.abs(outerElements.semiMajorAxis / innerElements.semiMajorAxis - 4) < 1e-10);
+  assert.ok(Math.abs(outerElements.periodYears / innerElements.periodYears - 8) < 1e-10);
+  assert.ok(Math.abs(outerElements.angularMomentum / innerElements.angularMomentum - 2) < 1e-10);
+});
+
 test('instantaneous areal velocity is half the relative specific angular momentum', () => {
   const state = buildKeplerInitialState({ speedRatio: 0.8 });
   const system = new GravitySystem(state);
