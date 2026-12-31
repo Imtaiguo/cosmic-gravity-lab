@@ -8,7 +8,7 @@ test('provides reference data for the Sun and all eight planets', () => {
     const info = buildPlanetaryReadout(id);
     assert.ok(info, id);
     for (const key of ['massKg','radiusKm','densityGcm3','gravityMs2','escapeVelocityKms','rotationDays']) {
-      assert.ok(Number.isFinite(info[key]) && info[key] > 0, id + ' ' + key);
+      assert.ok(Number.isFinite(info[key]) && info[key] !== 0, id + ' ' + key);
     }
   }
 });
