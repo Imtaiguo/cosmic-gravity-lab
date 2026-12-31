@@ -1,0 +1,14 @@
+{
+  "name": "cosmic-gravity-lab",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --test",
+    "serve": "node tools/serve.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
