@@ -87,7 +87,7 @@ function loadOrbitalScene(date=$('ephemeris-date').value){
  try{
   const data=buildSolarSystemFromOrbitalElements(date);
   system=new GravitySystem({bodies:data.bodies,G:data.G,softening:data.softening,collision:false});
-  initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;selectedId='earth';activeScene='solar';dt=1/365.25;running=false;trails.clear();viewMode='3d';orbit={yaw:.45,pitch:.28};camera={x:0,y:0,scale:15};bodySizeScale=15;camera3d={targetId:'earth',target:{x:0,y:0,z:0},distance:55};$('canvas-wrap').classList.add('webgl-active');
+  initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;selectedId='earth';activeScene='solar';dt=1/365.25;running=false;trails.clear();viewMode='3d';orbit={yaw:.45,pitch:.28};camera={x:0,y:0,scale:15};bodySizeScale=15;camera3d={targetId:'sun',target:{x:0,y:0,z:0},distance:55};$('canvas-wrap').classList.add('webgl-active');
   $('view-mode').textContent='切换 2D';$('g-control').min='0.1';$('g-control').max='50';$('g-control').step='0.1';$('g-control').value=data.G;$('g-value').textContent=data.G.toFixed(2);$('soft-control').min='0.00001';$('soft-control').max='0.1';$('soft-control').step='0.00001';$('soft-control').value=data.softening;$('soft-value').textContent=data.softening.toFixed(5);$('collision-control').checked=false;
   $('scene-description').textContent='太阳系 · 开普勒轨道根数近似 · '+date+' · AU / year';$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');
   renderSceneList();renderBodyList();renderInspector();updateMetrics();activate3D();draw();toast('已加载太阳和八大行星的轨道状态');
