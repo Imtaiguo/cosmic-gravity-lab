@@ -3,3 +3,5 @@
 /* 3D / ephemeris controls */
 .date-input{max-width:142px;min-width:118px;background:#0f1827;border:1px solid var(--line);border-radius:7px;padding:7px 8px;color:#a9b8ca;font:10px var(--mono);color-scheme:dark}
 @media(max-width:900px){.view-actions{flex-wrap:wrap}.date-input{flex:1;max-width:none}}
+
+.canvas-wrap.webgl-active .webgl-loading:not(.loaded){display:block}
