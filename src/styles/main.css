@@ -8,3 +8,19 @@
 
 
 .body-list-note{display:block;padding:7px 8px;color:#8291a8;font-size:9px;line-height:1.5}
+
+/* Planetary information panel */
+.body-info-empty{font-size:10px;line-height:1.8;color:#8291a8;padding:8px 2px}
+.planet-heading{display:flex;align-items:center;justify-content:space-between;margin:2px 0 12px}
+.planet-heading b{font-size:16px;color:#e7f1ff}
+.planet-heading span{font-size:9px;color:#83cddd;border:1px solid #29445a;border-radius:20px;padding:4px 8px}
+.planet-fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.planet-fact{min-width:0;background:#101b2b;border:1px solid #1d3046;border-radius:7px;padding:8px}
+.planet-fact>span{display:block;color:#8294ac;font-size:9px;margin-bottom:5px}
+.planet-fact>b{display:block;color:#e1edf9;font:11px var(--mono);overflow-wrap:anywhere}
+.planet-fact small{font:9px var(--sans);color:#91a6bd}
+.planet-subhead{font-size:10px;font-weight:700;color:#a9c1d8;margin:14px 0 8px}
+.planet-orbit-note{grid-column:1/-1;color:#8294ac;font-size:9px;line-height:1.7;padding:8px}
+.planet-source{font-size:9px;line-height:1.6;color:#74869e;margin:10px 0 0}
+.planet-source a{color:#79c9d8;text-decoration:none}
+.planet-source a:hover{text-decoration:underline}
