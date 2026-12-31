@@ -92,6 +92,7 @@ export class SolarSystemRenderer{
   }
  }
  render(bodies,cameraState,orbitState,selectedId,trails,showTrails=true,showLabels=true){
+  if(!this.ready)return;
   this.syncBodies(bodies);this.syncTrails(trails,showTrails);
   for(const [id,o] of this.bodies)o.label.visible=showLabels;
   const targetBody=cameraState.targetId?bodies.find(b=>b.id===cameraState.targetId):null;
