@@ -52,10 +52,36 @@ let lastBodyCount=0;
 function animate(now){requestAnimationFrame(animate);if(!lastFrame)lastFrame=now;const elapsed=Math.min((now-lastFrame)/1000,maxFrame);lastFrame=now;updateCameraMovement(elapsed);frameCount++;if(now-fpsStamp>1000){$('fps-value').textContent=frameCount+' FPS';frameCount=0;fpsStamp=now;}if(running){accumulator+=elapsed*Number($('speed-select').value);let steps=0;while(accumulator>=dt&&steps<100){system.step(dt);accumulator-=dt;steps++;}if(steps){recordTrails();updateMetrics();if(lastBodyCount!==system.bodies.length){lastBodyCount=system.bodies.length;renderBodyList();renderInspector();}}}draw();}
 function toggleRun(){running=!running;$('run-state').textContent=running?'模拟运行中':'模拟已暂停';$('play-btn').textContent=running?'Ⅱ':'▶';document.querySelector('.status-dot').classList.toggle('running',running);}
 function selectAt(px,py){let best=null,bestD=Infinity;for(const b of system.bodies){const p=worldToScreen(b.x,b.y,b.z),d=Math.hypot(px-p.x,py-p.y);if(d<Math.max(14,b.radius*camera.scale+7)*(devicePixelRatio||1)&&d<bestD){best=b;bestD=d;}}if(best){selectedId=best.id;renderBodyList();renderInspector();draw();return true;}return false;}
-$('canvas-wrap').addEventListener('pointerdown',e=>{$('canvas-wrap').setPointerCapture(e.pointerId);const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
+async function enterSpaceflightFullscreen(){
+ const wrap=$('canvas-wrap'),glCanvas=$('#webgl-stage canvas');
+ if(viewMode!=='3d'){toast('请先切换到 3D 太阳系');return;}
+ if(document.fullscreenElement===wrap)return;
+ let fullscreenRequest;
+ try{fullscreenRequest=wrap.requestFullscreen();}catch(error){toast('无法进入全屏：'+(error?.message||'浏览器不支持'));return;}
+ let pointerRequest;
+ try{pointerRequest=glCanvas?.requestPointerLock?.();}catch(error){pointerRequest=Promise.reject(error);}
+ const results=await Promise.allSettled([fullscreenRequest,Promise.resolve(pointerRequest)]);
+ if(results[0].status==='rejected'){toast('全屏不可用：请检查浏览器权限');return;}
+ if(results[1].status==='rejected')toast('鼠标锁定不可用：仍可使用鼠标拖动转向');
+}
+document.addEventListener('fullscreenchange',()=>{
+ const wrap=$('canvas-wrap');
+ if(document.fullscreenElement!==wrap){
+  if(document.pointerLockElement)document.exitPointerLock?.();
+  movementKeys.clear();drag=null;
+ }
+});
+document.addEventListener('pointerlockchange',()=>{
+ if(!document.pointerLockElement&&document.fullscreenElement===$('canvas-wrap')){
+  document.exitFullscreen?.().catch?.(()=>{});
+  movementKeys.clear();drag=null;
+ }
+});
+$('canvas-wrap').addEventListener('pointerdown',e=>{$('canvas-wrap').setPointerCapture(e.pointerId);if(viewMode==='3d'&&document.fullscreenElement!==$('canvas-wrap')){enterSpaceflightFullscreen();drag=null;return;}if(viewMode==='3d'&&!document.pointerLockElement){$('#webgl-stage canvas')?.requestPointerLock?.();}const r=canvas.getBoundingClientRect(),d=devicePixelRatio||1,x=(e.clientX-r.left)*d,y=(e.clientY-r.top)*d;if(viewMode==='3d'){if(e.button===2||e.shiftKey||e.button===1)drag={mode:'camera-pan',x:e.clientX,y:e.clientY,target:{...cameraTarget()},distance:camera3d.distance};else{selectAt(x,y);drag={mode:'rotate',x:e.clientX,y:e.clientY,yaw:orbit.yaw,pitch:orbit.pitch};}}else{const hit=selectAt(x,y);drag=hit?{mode:'body',x:e.clientX,y:e.clientY}:{mode:'pan',x:e.clientX,y:e.clientY,cx:camera.x,cy:camera.y};}});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 const movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
 window.addEventListener('keydown',e=>{
+ if(e.code==='Escape'&&document.fullscreenElement===$('canvas-wrap')){e.preventDefault();if(document.pointerLockElement)document.exitPointerLock?.();if(document.fullscreenElement)document.exitFullscreen?.().catch?.(()=>{});return;}
  if(viewMode!=='3d'||!movementCodes.has(e.code))return;
  if(e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
  movementKeys.add(e.code);
@@ -63,7 +89,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>movementKeys.delete(e.code));
 window.addEventListener('blur',()=>movementKeys.clear());
-$('canvas-wrap').addEventListener('pointermove',e=>{if(!drag)return;if(drag.mode==='rotate'){orbit.yaw=drag.yaw-(e.clientX-drag.x)*.008;orbit.pitch=Math.max(-1.52,Math.min(1.52,drag.pitch-(e.clientY-drag.y)*.008));draw();return;}if(drag.mode==='camera-pan'){camera3d.targetId=null;const b=cameraBasis(),f=Math.min(canvas.width,canvas.height)*.92,dx=(e.clientX-drag.x)*(devicePixelRatio||1)*drag.distance/f,dy=(e.clientY-drag.y)*(devicePixelRatio||1)*drag.distance/f;camera3d.target={x:drag.target.x-b.right.x*dx+b.up.x*dy,y:drag.target.y-b.right.y*dx+b.up.y*dy,z:drag.target.z-b.right.z*dx+b.up.z*dy};draw();return;}if(drag.mode==='pan'){camera.x=drag.cx-(e.clientX-drag.x)/(camera.scale*(devicePixelRatio||1));camera.y=drag.cy-(e.clientY-drag.y)/(camera.scale*(devicePixelRatio||1));draw();}});
+$('canvas-wrap').addEventListener('pointermove',e=>{if(viewMode==='3d'&&document.pointerLockElement){orbit.yaw-=e.movementX*.0025;orbit.pitch=Math.max(-1.52,Math.min(1.52,orbit.pitch-e.movementY*.0025));draw();return;}if(!drag)return;if(drag.mode==='rotate'){orbit.yaw=drag.yaw-(e.clientX-drag.x)*.008;orbit.pitch=Math.max(-1.52,Math.min(1.52,drag.pitch-(e.clientY-drag.y)*.008));draw();return;}if(drag.mode==='camera-pan'){camera3d.targetId=null;const b=cameraBasis(),f=Math.min(canvas.width,canvas.height)*.92,dx=(e.clientX-drag.x)*(devicePixelRatio||1)*drag.distance/f,dy=(e.clientY-drag.y)*(devicePixelRatio||1)*drag.distance/f;camera3d.target={x:drag.target.x-b.right.x*dx+b.up.x*dy,y:drag.target.y-b.right.y*dx+b.up.y*dy,z:drag.target.z-b.right.z*dx+b.up.z*dy};draw();return;}if(drag.mode==='pan'){camera.x=drag.cx-(e.clientX-drag.x)/(camera.scale*(devicePixelRatio||1));camera.y=drag.cy-(e.clientY-drag.y)/(camera.scale*(devicePixelRatio||1));draw();}});
 $('canvas-wrap').addEventListener('pointerup',()=>drag=null);$('canvas-wrap').addEventListener('pointercancel',()=>drag=null);$('canvas-wrap').addEventListener('contextmenu',e=>e.preventDefault());
 $('canvas-wrap').addEventListener('wheel',e=>{e.preventDefault();if(viewMode==='3d')camera3d.distance=Math.max(.08,Math.min(500,camera3d.distance*(e.deltaY<0?.88:1.14)));else camera.scale=Math.max(.05,Math.min(5,camera.scale*(e.deltaY<0?1.12:.89)));draw();},{passive:false});
 $('view-mode').onclick=()=>{if(viewMode==='2d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';draw();toast('已切回二维视图');}};
