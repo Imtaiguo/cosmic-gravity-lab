@@ -37,3 +37,13 @@ test("history timeline filters retain all required controls and accessible state
   }
   assert.match(landing, /id="filter-empty"/);
 });
+
+
+test("people gallery includes six historically sourced portraits with attribution", () => {
+  assert.equal((landing.match(/class="person-portrait-card"/g) || []).length, 6);
+  assert.equal((landing.match(/<img src="https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//g) || []).length, 6);
+  assert.equal((landing.match(/肖像来源 ↗/g) || []).length, 6);
+  assert.match(landing, /非本人时代画像/);
+  assert.match(styles, /\.people-portrait-grid/);
+  assert.match(styles, /\.person-portrait-card:hover/);
+});
