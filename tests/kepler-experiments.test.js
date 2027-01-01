@@ -92,3 +92,23 @@ test('Kepler second-law measurements reject malformed orbital histories', () => 
   }), RangeError);
   assert.throws(() => calculateInstantaneousArealVelocity([]), TypeError);
 });
+
+
+test('Kepler conic guide is focus-centred and follows current orbital elements', async () => {
+ const { calculateKeplerConicGuide } = await import('../src/experiments/kepler-first-law.js');
+ const state=buildKeplerInitialState({speedRatio:0.8});const elements=calculateKeplerElements(state.bodies,state.G);const guide=calculateKeplerConicGuide(elements);
+ assert.equal(guide.type,'elliptical');assert.equal(guide.points.length,241);
+ closeTo(guide.secondFocus.x,-2*elements.semiMajorAxis*elements.eccentricityVector.x,1e-12);
+ closeTo(guide.secondFocus.y,-2*elements.semiMajorAxis*elements.eccentricityVector.y,1e-12);
+ const peri=guide.points.reduce((best,p)=>Math.hypot(p.x,p.y)<Math.hypot(best.x,best.y)?p:best);
+ closeTo(Math.hypot(peri.x,peri.y),elements.periapsis,1e-8);
+});
+
+test('Kepler conic guide supports circular, parabolic and hyperbolic branches', async () => {
+ const { calculateKeplerConicGuide } = await import('../src/experiments/kepler-first-law.js');
+ for(const [speedRatio,type] of [[1,'circular'],[Math.SQRT2,'parabolic'],[1.6,'hyperbolic']]){
+  const state=buildKeplerInitialState({speedRatio});const guide=calculateKeplerConicGuide(calculateKeplerElements(state.bodies,state.G));
+  assert.equal(guide.type,type);assert.ok(guide.points.length>24);assert.ok(guide.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+  if(type==='hyperbolic')assert.equal(guide.secondFocus,null);
+ }
+});

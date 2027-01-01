@@ -107,3 +107,32 @@ export const KEPLER_ORBIT_LABELS = Object.freeze({
   parabolic: '抛物线轨道',
   hyperbolic: '双曲线轨道'
 });
+
+
+/** Focus-centred conic reference derived from the current relative two-body state.
+ * Returned points are relative to the central body in the simulation's inertial XY plane.
+ * This guide is geometric only; the planet itself remains numerically integrated.
+ */
+export function calculateKeplerConicGuide(elements, { samples = 240 } = {}) {
+  if (!elements || !Number.isFinite(elements.eccentricity) || !Number.isFinite(elements.angularMomentum)
+    || !Number.isFinite(elements.mu) || elements.mu <= 0 || elements.angularMomentum <= 0
+    || !Number.isInteger(samples) || samples < 24) throw new RangeError('A valid Kepler orbit and at least 24 guide samples are required');
+  const e = elements.eccentricity, vector = elements.eccentricityVector;
+  if (!vector || !Number.isFinite(vector.x) || !Number.isFinite(vector.y)) throw new TypeError('The eccentricity vector must have finite XY components');
+  const p = elements.angularMomentum ** 2 / elements.mu;
+  const periapsisAngle = e > 1e-10 ? Math.atan2(vector.y, vector.x) : 0;
+  let startAnomaly = -Math.PI, endAnomaly = Math.PI;
+  if (Math.abs(e - 1) <= 1e-5) { startAnomaly = -Math.PI + 0.035; endAnomaly = Math.PI - 0.035; }
+  else if (e > 1) { const asymptote = Math.acos(-1 / e) - 0.01; startAnomaly = -asymptote; endAnomaly = asymptote; }
+  const points = [];
+  for (let index = 0; index <= samples; index += 1) {
+    const anomaly = startAnomaly + (endAnomaly - startAnomaly) * index / samples;
+    const denominator = 1 + e * Math.cos(anomaly);
+    if (denominator <= 1e-8) continue;
+    const radius = p / denominator, angle = periapsisAngle + anomaly;
+    points.push({ x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
+  }
+  const secondFocus = e < 1 && Number.isFinite(elements.semiMajorAxis)
+    ? { x: -2 * elements.semiMajorAxis * vector.x, y: -2 * elements.semiMajorAxis * vector.y } : null;
+  return { type: elements.type, eccentricity: e, semiLatusRectum: p, points, secondFocus };
+}
