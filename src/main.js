@@ -16,6 +16,7 @@ import { createPlaybackState } from './state/playback-state.js';
 import { createSceneRuntimeState } from './state/scene-runtime-state.js';
 import { createInitialSceneState } from './state/initial-scene-state.js';
 import { createSimulationTimeState, cloneSimulationTimeState, restoreSimulationTimeState, simulationDateAtTime, simulationTimeAtDate } from './state/simulation-time-state.js';
+import { createKeplerExperimentState } from './state/kepler-experiment-state.js';
 import { buildStressScene } from './performance/stress-scene.js';
 import { buildPlanetaryReadout } from './data/planetary-data.js';
 import { TargetFollowController } from './view/target-follow.js';
@@ -34,9 +35,8 @@ const sceneRuntime=createSceneRuntimeState();
 const initialSceneState=createInitialSceneState();
 let system,selectedId=null,trails=new Map(),lastFrame=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},bodySizeScale=1.35,camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
 const simulationTime=createSimulationTimeState();
-let dt=.008,stressRestore=null,keplerExperiment={semiMajorAxisAu:1,eccentricity:0,orientationDeg:0,periapsisAu:1},keplerTrailSampleInterval=1/365.25/500;
-let kepler2SweepHistory=[],kepler2SweepStartTime=0,kepler2SectorDuration=0,kepler2TheoreticalArealVelocity=0,kepler2Experiment={radiusAu:1,speedRatio:.8};
-let keplerPreviewGuide=null;
+let dt=.008,stressRestore=null;
+const keplerState=createKeplerExperimentState();
 const movementKeys=new Set();const targetFollow=new TargetFollowController();const maxFrame=.05,palette=['#7ec8ff','#ffd166','#e6a3ff','#ff9478','#78dfbd'],format=n=>Number.isFinite(n)?n.toExponential(3):'—';
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2200);}
 async function ensureSolarRenderer(){if(solarRenderer)return solarRenderer;if(!solarRendererPromise){solarRendererPromise=(async()=>{const {SolarSystemRenderer}=await import('./render/solar-system-3d.js');const renderer=new SolarSystemRenderer($('webgl-stage'),progress=>{const overlay=$('webgl-loading');if(!overlay)return;if(progress.completed<progress.total){overlay.textContent='正在后台加载行星纹理 '+progress.completed+'/'+progress.total+(progress.failed.length?' · '+progress.failed.length+' 张不可用':'');}else{overlay.textContent=progress.failed.length?'三维场景已就绪 · '+progress.failed.length+' 张纹理使用备用材质':'三维场景已就绪';}});solarRenderer=renderer;return renderer;})();}return solarRendererPromise;}
@@ -90,11 +90,11 @@ function renderKeplerReadout(){
  $('kepler-current-speed').textContent=number(elements.speed,4)+' AU/年';
  $('kepler-energy').textContent=number(elements.specificEnergy,6)+' AU²/年²';
 }
-function loadKeplerLab({semiMajorAxisAu=keplerExperiment.semiMajorAxisAu,eccentricity=keplerExperiment.eccentricity,orientationDeg=keplerExperiment.orientationDeg,periapsisAu=keplerExperiment.periapsisAu}={}){
+function loadKeplerLab({semiMajorAxisAu=keplerState.firstLaw.semiMajorAxisAu,eccentricity=keplerState.firstLaw.eccentricity,orientationDeg=keplerState.firstLaw.orientationDeg,periapsisAu=keplerState.firstLaw.periapsisAu}={}){
  $('speed-control').max='100';
- keplerExperiment={semiMajorAxisAu:Number(semiMajorAxisAu),eccentricity:Number(eccentricity),orientationDeg:Number(orientationDeg),periapsisAu:Number(periapsisAu)};
- keplerPreviewGuide=null;const previewStatus=$('kepler-preview-status');if(previewStatus){previewStatus.hidden=true;previewStatus.textContent='';}
- const state=buildKeplerStateFromElements(keplerExperiment);
+ keplerState.firstLaw={semiMajorAxisAu:Number(semiMajorAxisAu),eccentricity:Number(eccentricity),orientationDeg:Number(orientationDeg),periapsisAu:Number(periapsisAu)};
+ keplerState.previewGuide=null;const previewStatus=$('kepler-preview-status');if(previewStatus){previewStatus.hidden=true;previewStatus.textContent='';}
+ const state=buildKeplerStateFromElements(keplerState.firstLaw);
  setRunning(false);simulationTime.epoch=null;targetFollow.clear();camera3d.targetId=null;
  if(viewMode==='3d')deactivate3D();
  viewMode='2d';$('view-mode').textContent='切换 3D';
@@ -102,8 +102,8 @@ function loadKeplerLab({semiMajorAxisAu=keplerExperiment.semiMajorAxisAu,eccentr
  dt=1/2400;playbackState.accumulator=0;trails.clear();$('trail-control').checked=true;configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});selectedId='test-planet';lastBodyCount=system.bodies.length;
  camera={x:0,y:0,scale:1};bodySizeScale=1.35;fitKeplerFirstLawView();
  $('kepler-lab-panel').hidden=false;$('kepler-second-law-panel').hidden=true;
- $('kepler-semi-major-input').value=Math.abs(keplerExperiment.eccentricity-1)<1e-8?'':keplerExperiment.semiMajorAxisAu;$('kepler-semi-major-input').placeholder=Math.abs(keplerExperiment.eccentricity-1)<1e-8?'∞（抛物线轨道）':'AU';$('kepler-eccentricity-input').value=keplerExperiment.eccentricity;$('kepler-orientation-input').value=keplerExperiment.orientationDeg;$('kepler-periapsis-input').value=keplerExperiment.periapsisAu;
- $('kepler-semi-major-input').disabled=Math.abs(keplerExperiment.eccentricity-1)<1e-8;$('kepler-periapsis-field').hidden=Math.abs(keplerExperiment.eccentricity-1)>=1e-8;
+ $('kepler-semi-major-input').value=Math.abs(keplerState.firstLaw.eccentricity-1)<1e-8?'':keplerState.firstLaw.semiMajorAxisAu;$('kepler-semi-major-input').placeholder=Math.abs(keplerState.firstLaw.eccentricity-1)<1e-8?'∞（抛物线轨道）':'AU';$('kepler-eccentricity-input').value=keplerState.firstLaw.eccentricity;$('kepler-orientation-input').value=keplerState.firstLaw.orientationDeg;$('kepler-periapsis-input').value=keplerState.firstLaw.periapsisAu;
+ $('kepler-semi-major-input').disabled=Math.abs(keplerState.firstLaw.eccentricity-1)<1e-8;$('kepler-periapsis-field').hidden=Math.abs(keplerState.firstLaw.eccentricity-1)>=1e-8;
  $('g-control').disabled=true;$('soft-control').disabled=true;$('collision-control').disabled=true;
  $('g-control').value=state.G;$('g-value').textContent=state.G.toFixed(2);$('soft-control').value=0;$('soft-value').textContent='0';$('collision-control').checked=false;
  $('scene-description').textContent='开普勒第一定律实验 · 双体牛顿引力 · AU / 年 / 太阳质量';
@@ -120,12 +120,12 @@ function refreshKeplerPreview(){
  try{
   const previewState=buildKeplerStateFromElements(parameters);
   const elements=calculateKeplerElements(previewState.bodies,previewState.G);
-  keplerPreviewGuide=calculateKeplerConicGuide(elements);
+  keplerState.previewGuide=calculateKeplerConicGuide(elements);
   const central=system.bodies.find(body=>body.id==='central-star');
   if(central&&canvas.width&&canvas.height)camera=calculateKeplerViewTransform(elements,central,canvas.width,canvas.height);
   if(status){status.hidden=false;status.dataset.state='valid';status.textContent='轨道预览已更新 · 当前模拟尚未改变';}
  }catch(error){
-  keplerPreviewGuide=null;
+  keplerState.previewGuide=null;
   if(status){status.hidden=false;status.dataset.state='invalid';status.textContent='暂时无法预览：'+(error?.message||'请检查轨道参数');}
  }
  draw();
@@ -142,27 +142,27 @@ function currentKeplerRelativePoint(){
 function keplerSecondLawViewScale(){
  // The experiment starts at apoapsis: its tangential speed is below the
  // local circular speed, so the initial radius is the orbit's maximum radius.
- const maximumOrbitRadius=kepler2Experiment.radiusAu;
+ const maximumOrbitRadius=keplerState.secondLaw.experiment.radiusAu;
  return Math.max(8,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.42/maximumOrbitRadius));
 }
 function resetKeplerSweepHistory(startTime=system.time){
  const point=currentKeplerRelativePoint();
- if(!point){kepler2SweepHistory=[];kepler2SectorDuration=0;return;}
+ if(!point){keplerState.secondLaw.sweepHistory=[];keplerState.secondLaw.sectorDuration=0;return;}
  const elements=calculateKeplerElements(system.bodies,system.G);
- kepler2SweepStartTime=startTime;
- kepler2SectorDuration=elements.periodYears?elements.periodYears/8:0;
- kepler2TheoreticalArealVelocity=calculateInstantaneousArealVelocity(system.bodies);
- kepler2SweepHistory=[point];
+ keplerState.secondLaw.sweepStartTime=startTime;
+ keplerState.secondLaw.sectorDuration=elements.periodYears?elements.periodYears/8:0;
+ keplerState.secondLaw.theoreticalArealVelocity=calculateInstantaneousArealVelocity(system.bodies);
+ keplerState.secondLaw.sweepHistory=[point];
 }
 function recordKeplerSweepPoint(){
  if(sceneRuntime.activeScene!=='kepler2')return;
  const point=currentKeplerRelativePoint();
  if(!point)return;
- const previous=kepler2SweepHistory[kepler2SweepHistory.length-1];
+ const previous=keplerState.secondLaw.sweepHistory[keplerState.secondLaw.sweepHistory.length-1];
  if(previous&&point.time<=previous.time+1e-14)return;
- kepler2SweepHistory.push(point);
- const cutoff=system.time-kepler2SectorDuration*9.25;
- while(kepler2SweepHistory.length>2&&kepler2SweepHistory[1].time<cutoff)kepler2SweepHistory.shift();
+ keplerState.secondLaw.sweepHistory.push(point);
+ const cutoff=system.time-keplerState.secondLaw.sectorDuration*9.25;
+ while(keplerState.secondLaw.sweepHistory.length>2&&keplerState.secondLaw.sweepHistory[1].time<cutoff)keplerState.secondLaw.sweepHistory.shift();
 }
 function renderKeplerSecondLawReadout(){
  const panel=$('kepler-second-law-panel');if(!panel)return;
@@ -173,12 +173,12 @@ function renderKeplerSecondLawReadout(){
  if(!central||!satellite){['kepler2-distance','kepler2-speed','kepler2-current-rate','kepler2-theory-rate','kepler2-spread','kepler2-sector-count'].forEach(id=>$(id).textContent='—');$('kepler2-sector-list').innerHTML='<p class="microcopy">双体实验天体不可用。</p>';return;}
  const elements=calculateKeplerElements(system.bodies,system.G);
  const currentRate=calculateInstantaneousArealVelocity(system.bodies);
- const sectors=kepler2SectorDuration?buildEqualTimeSectors(kepler2SweepHistory,{startTime:kepler2SweepStartTime,endTime:system.time,sectorDuration:kepler2SectorDuration,maxSectors:8}):[];
+ const sectors=keplerState.secondLaw.sectorDuration?buildEqualTimeSectors(keplerState.secondLaw.sweepHistory,{startTime:keplerState.secondLaw.sweepStartTime,endTime:system.time,sectorDuration:keplerState.secondLaw.sectorDuration,maxSectors:8}):[];
  const number=(value,digits=6)=>Number.isFinite(value)?value.toFixed(digits):'—';
  $('kepler2-distance').textContent=number(elements.radius,4)+' AU';
  $('kepler2-current-speed').textContent=number(elements.speed,4)+' AU/年';
  $('kepler2-current-rate').textContent=number(currentRate,7)+' AU²/年';
- $('kepler2-theory-rate').textContent=number(kepler2TheoreticalArealVelocity,7)+' AU²/年';
+ $('kepler2-theory-rate').textContent=number(keplerState.secondLaw.theoreticalArealVelocity,7)+' AU²/年';
  const rates=sectors.map(sector=>sector.arealVelocity);
  if(rates.length>1){
   const average=rates.reduce((sum,value)=>sum+value,0)/rates.length;
@@ -186,12 +186,12 @@ function renderKeplerSecondLawReadout(){
   $('kepler2-spread').textContent=number(spread,4)+'%';
  }else $('kepler2-spread').textContent='需要更多区间';
  $('kepler2-sector-count').textContent=sectors.length+' / 8';
- $('kepler2-sector-list').innerHTML=sectors.length?sectors.map(sector=>'<div class="kepler-sector-row"><span>区间 '+sector.index+' · 扫掠面积</span><b>'+number(sector.area,7)+' AU²</b><small>T '+number(sector.startTime,4)+'–'+number(sector.endTime,4)+' 年 · 面积速度 '+number(sector.arealVelocity,7)+' AU²/年</small></div>').join(''):'<p class="microcopy">开始播放模拟。每经过 '+number(kepler2SectorDuration,4)+' 年的相同时间间隔，就会生成一个扫掠面积区间。</p>';
+ $('kepler2-sector-list').innerHTML=sectors.length?sectors.map(sector=>'<div class="kepler-sector-row"><span>区间 '+sector.index+' · 扫掠面积</span><b>'+number(sector.area,7)+' AU²</b><small>T '+number(sector.startTime,4)+'–'+number(sector.endTime,4)+' 年 · 面积速度 '+number(sector.arealVelocity,7)+' AU²/年</small></div>').join(''):'<p class="microcopy">开始播放模拟。每经过 '+number(keplerState.secondLaw.sectorDuration,4)+' 年的相同时间间隔，就会生成一个扫掠面积区间。</p>';
 }
-function loadKeplerSecondLaw({radiusAu=kepler2Experiment.radiusAu,speedRatio=kepler2Experiment.speedRatio}={}){
+function loadKeplerSecondLaw({radiusAu=keplerState.secondLaw.experiment.radiusAu,speedRatio=keplerState.secondLaw.experiment.speedRatio}={}){
  $('speed-control').max='100';
- kepler2Experiment={radiusAu:Number(radiusAu),speedRatio:Number(speedRatio)};
- const state=buildKeplerInitialState({radiusAu:kepler2Experiment.radiusAu,speedRatio:kepler2Experiment.speedRatio,flightPathAngleDeg:0});
+ keplerState.secondLaw.experiment={radiusAu:Number(radiusAu),speedRatio:Number(speedRatio)};
+ const state=buildKeplerInitialState({radiusAu:keplerState.secondLaw.experiment.radiusAu,speedRatio:keplerState.secondLaw.experiment.speedRatio,flightPathAngleDeg:0});
  setRunning(false);simulationTime.epoch=null;targetFollow.clear();camera3d.targetId=null;
  if(viewMode==='3d')deactivate3D();
  viewMode='2d';$('view-mode').textContent='切换 3D';
@@ -199,8 +199,8 @@ function loadKeplerSecondLaw({radiusAu=kepler2Experiment.radiusAu,speedRatio=kep
  dt=1/2400;playbackState.accumulator=0;trails.clear();$('trail-control').checked=true;configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});selectedId='test-planet';lastBodyCount=system.bodies.length;
  camera={x:0,y:0,scale:keplerSecondLawViewScale()};bodySizeScale=1.35;
  $('kepler-lab-panel').hidden=true;$('kepler-second-law-panel').hidden=false;
- $('kepler2-radius').value=String(kepler2Experiment.radiusAu);$('kepler2-radius-value').textContent=kepler2Experiment.radiusAu.toFixed(2)+' AU';
- $('kepler2-speed').value=String(kepler2Experiment.speedRatio);$('kepler2-speed-value').textContent=kepler2Experiment.speedRatio.toFixed(3)+'×';
+ $('kepler2-radius').value=String(keplerState.secondLaw.experiment.radiusAu);$('kepler2-radius-value').textContent=keplerState.secondLaw.experiment.radiusAu.toFixed(2)+' AU';
+ $('kepler2-speed').value=String(keplerState.secondLaw.experiment.speedRatio);$('kepler2-speed-value').textContent=keplerState.secondLaw.experiment.speedRatio.toFixed(3)+'×';
  $('g-control').disabled=true;$('soft-control').disabled=true;$('collision-control').disabled=true;
  $('g-control').value=state.G;$('g-value').textContent=state.G.toFixed(2);$('soft-control').value=0;$('soft-value').textContent='0';$('collision-control').checked=false;
  $('scene-description').textContent='开普勒第二定律实验 · 等时间间隔扫掠面积 · AU / 年 / 太阳质量';
@@ -300,9 +300,9 @@ function drawKeplerConicGuide(){
  ctx.restore();
 }
 function drawKeplerPreviewGuide(){
- if(sceneRuntime.activeScene!=='kepler'||viewMode!=='2d'||!keplerPreviewGuide||keplerPreviewGuide.points.length<2)return;
+ if(sceneRuntime.activeScene!=='kepler'||viewMode!=='2d'||!keplerState.previewGuide||keplerState.previewGuide.points.length<2)return;
  const central=system.bodies.find(body=>body.id==='central-star');if(!central)return;
- const guide=keplerPreviewGuide,dpr=devicePixelRatio||1;
+ const guide=keplerState.previewGuide,dpr=devicePixelRatio||1;
  ctx.save();ctx.beginPath();guide.points.forEach((point,index)=>{const p=worldToScreen(central.x+point.x,central.y+point.y,central.z||0);if(index===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
  ctx.strokeStyle='#ffb86b';ctx.lineWidth=2.1*dpr;ctx.setLineDash([4*dpr,4*dpr]);ctx.stroke();ctx.setLineDash([]);
  const focus=worldToScreen(central.x,central.y,central.z||0);ctx.fillStyle='#ffb86b';ctx.beginPath();ctx.arc(focus.x,focus.y,5*dpr,0,Math.PI*2);ctx.fill();
@@ -310,10 +310,10 @@ function drawKeplerPreviewGuide(){
  ctx.font=(10*dpr)+'px Manrope,sans-serif';ctx.fillStyle='#ffd3a6';ctx.fillText('参数预览 · 尚未应用',focus.x+9*dpr,focus.y+17*dpr);ctx.restore();
 }
 function drawKeplerSectors(){
- if(sceneRuntime.activeScene!=='kepler2'||viewMode!=='2d'||!kepler2SectorDuration)return;
+ if(sceneRuntime.activeScene!=='kepler2'||viewMode!=='2d'||!keplerState.secondLaw.sectorDuration)return;
  const central=system.bodies.find(body=>body.id==='central-star');
  if(!central)return;
- const sectors=buildEqualTimeSectors(kepler2SweepHistory,{startTime:kepler2SweepStartTime,endTime:system.time,sectorDuration:kepler2SectorDuration,maxSectors:8});
+ const sectors=buildEqualTimeSectors(keplerState.secondLaw.sweepHistory,{startTime:keplerState.secondLaw.sweepStartTime,endTime:system.time,sectorDuration:keplerState.secondLaw.sectorDuration,maxSectors:8});
  const origin=worldToScreen(central.x,central.y,central.z||0);
  const fills=['rgba(92,190,224,.15)','rgba(112,157,220,.13)','rgba(92,190,224,.11)','rgba(112,157,220,.10)'];
  sectors.forEach((sector,index)=>{
@@ -335,13 +335,13 @@ function configureKeplerTrailSampling(){
  const radius=central&&satellite?Math.hypot(satellite.x-central.x,satellite.y-central.y):1;
  const speed=central&&satellite?Math.hypot(satellite.vx-central.vx,satellite.vy-central.vy):1;
  const characteristicTime=elements.periodYears||Math.max(radius/(speed||1),1e-4);
- keplerTrailSampleInterval=Math.max(1e-9,characteristicTime/max);
+ keplerState.trailSampleInterval=Math.max(1e-9,characteristicTime/max);
 }
 function recordTrails(bodies=system.bodies,time=system.time,{force=false,target=trails}={}){
  const max=Math.max(2,Number($('trail-length').value)||500);
  for(const b of bodies){
   const arr=target.get(b.id)||[],last=arr[arr.length-1];
-  if(!force&&['kepler','kepler2'].includes(sceneRuntime.activeScene)&&last&&time-last.time<keplerTrailSampleInterval*(1-1e-8))continue;
+  if(!force&&['kepler','kepler2'].includes(sceneRuntime.activeScene)&&last&&time-last.time<keplerState.trailSampleInterval*(1-1e-8))continue;
   arr.push({x:b.x,y:b.y,z:b.z||0,time});
   if(arr.length>max)arr.splice(0,arr.length-max);
   target.set(b.id,arr);
@@ -351,7 +351,7 @@ let lastBodyCount=0;
 function animate(now){requestAnimationFrame(animate);if(!lastFrame)lastFrame=now;const elapsed=Math.min((now-lastFrame)/1000,maxFrame);lastFrame=now;updateCameraMovement(elapsed);frameMetrics.add(now);if(now-fpsStamp>1000){const metrics=frameMetrics.summary(),rendererStats=viewMode==='3d'?solarRenderer?.getPerformanceStats():null;$('fps-value').textContent=Math.round(metrics.fps)+' FPS · P95 '+metrics.p95FrameMs.toFixed(1)+' ms';$('fps-value').title=rendererStats?'WebGL render CPU '+rendererStats.renderCpuMs.toFixed(2)+' ms · Draw calls '+rendererStats.calls+' · Triangles '+rendererStats.triangles+' · Geometries '+rendererStats.geometries+' · Textures '+rendererStats.textures:'帧率与帧时间来自最近约 120 帧';frameCount=0;fpsStamp=now;renderBodyInfo();}if(playbackState.running){const speed=Number($('speed-control').value);const solarPaced=Boolean(simulationTime.epoch)||sceneRuntime.activeScene==='kepler'||sceneRuntime.activeScene==='kepler2';const playbackBaseStep=solarPaced?1/365.25:dt;playbackState.accumulator+=playbackAccumulatorDelta(elapsed,speed,playbackBaseStep,{solar:solarPaced});const playbackStep=playbackStepSize(playbackBaseStep,{solar:solarPaced,speed});const playback=consumePlaybackSteps(playbackState.accumulator,playbackStep,500);for(let step=0;step<playback;step++){system.step(playbackStep);recordKeplerSweepPoint();if(sceneRuntime.activeScene==='kepler'||sceneRuntime.activeScene==='kepler2')recordTrails();playbackState.accumulator-=playbackStep;}const steps=playback;if(steps){if(sceneRuntime.activeScene!=='kepler'&&sceneRuntime.activeScene!=='kepler2')recordTrails();updateMetrics();if(lastBodyCount!==system.bodies.length){lastBodyCount=system.bodies.length;renderBodyList();renderInspector();}}}updateClockReadout(system.time+(playbackState.running?playbackState.accumulator:0));updateTargetFollow(elapsed);draw();}
 function setRunning(value){playbackState.running=Boolean(value);if(!playbackState.running)playbackState.accumulator=0;$('run-state').textContent=playbackState.running?'模拟运行中':'模拟已暂停';$('play-btn').textContent=playbackState.running?'Ⅱ':'▶';document.querySelector('.status-dot').classList.toggle('running',playbackState.running);}
 function toggleRun(){setRunning(!playbackState.running);}
-function jumpToTargetTime(useDate=false){if(stressRestore)return toast('压力测试期间不能跳转时间');const raw=useDate?$('target-date').value:$('target-time').value;if(!String(raw).trim())return toast(useDate?'请选择目标日期':'请输入目标时间 T');const targetTimeFromDate=useDate?simulationTimeAtDate(simulationTime.epoch,raw):null;if(useDate&&!Number.isFinite(targetTimeFromDate))return toast('请输入有效的目标日期');let targetTime=useDate?targetTimeFromDate:Number(raw);if(!Number.isFinite(targetTime))return toast('请输入有效的目标时间');if(useDate&&targetTime<0)return toast('目标日期不能早于当前场景的初始日期');if(targetTime<(initialSceneState.snapshot?.time||0))return toast('目标时间不能早于模拟起点');setRunning(false);const pairCount=Math.max(1,system.bodies.length*(system.bodies.length-1)/2),maxSteps=Math.max(1,Math.min(100000,Math.floor(50000000/pairCount)));let result,baselineEnergy;const replayHistory=sceneRuntime.activeScene==='kepler2'?(()=>{const central=initialSceneState.snapshot.bodies.find(body=>body.id==='central-star'),satellite=initialSceneState.snapshot.bodies.find(body=>body.id==='test-planet');return central&&satellite?[{time:initialSceneState.snapshot.time||0,x:satellite.x-central.x,y:satellite.y-central.y}]:[];})():null;const replayTrails=['kepler','kepler2'].includes(sceneRuntime.activeScene)?new Map():null;if(replayTrails)recordTrails(initialSceneState.snapshot.bodies,initialSceneState.snapshot.time||0,{force:true,target:replayTrails});try{const settings={G:system.G,softening:system.softening,collision:system.collision};const replayOptions={settings,maxSteps,onStep:candidate=>{if(replayTrails)recordTrails(candidate.bodies,candidate.time,{target:replayTrails});if(replayHistory){const central=candidate.bodies.find(body=>body.id==='central-star'),satellite=candidate.bodies.find(body=>body.id==='test-planet');if(central&&satellite)replayHistory.push({time:candidate.time,x:satellite.x-central.x,y:satellite.y-central.y});}}};result=rebuildSimulationAtTime(initialSceneState.snapshot,targetTime,dt,replayOptions);const reference=GravitySystem.fromSnapshot(initialSceneState.snapshot);reference.G=settings.G;reference.softening=settings.softening;reference.collision=settings.collision;baselineEnergy=reference.diagnostics().total;}catch(error){toast('时间跳转失败：'+(error?.message||'积分步数超出安全上限'));return;}system=result.system;initialSceneState.energy=baselineEnergy;playbackState.accumulator=0;if(replayHistory){const initialElements=calculateKeplerElements(initialSceneState.snapshot.bodies,initialSceneState.snapshot.G);kepler2SweepHistory=replayHistory;kepler2SweepStartTime=initialSceneState.snapshot.time||0;kepler2SectorDuration=initialElements.periodYears?initialElements.periodYears/8:0;kepler2TheoreticalArealVelocity=calculateInstantaneousArealVelocity(initialSceneState.snapshot.bodies);const cutoff=system.time-kepler2SectorDuration*9.25;while(kepler2SweepHistory.length>2&&kepler2SweepHistory[1].time<cutoff)kepler2SweepHistory.shift();}trails=replayTrails||new Map();renderBodyList();renderInspector();updateMetrics();draw();toast('已从初始状态重新计算至 '+(simulationTime.epoch?$('simulation-date').textContent:'T + '+targetTime.toFixed(3))+' · '+result.steps+' 个积分步');}
+function jumpToTargetTime(useDate=false){if(stressRestore)return toast('压力测试期间不能跳转时间');const raw=useDate?$('target-date').value:$('target-time').value;if(!String(raw).trim())return toast(useDate?'请选择目标日期':'请输入目标时间 T');const targetTimeFromDate=useDate?simulationTimeAtDate(simulationTime.epoch,raw):null;if(useDate&&!Number.isFinite(targetTimeFromDate))return toast('请输入有效的目标日期');let targetTime=useDate?targetTimeFromDate:Number(raw);if(!Number.isFinite(targetTime))return toast('请输入有效的目标时间');if(useDate&&targetTime<0)return toast('目标日期不能早于当前场景的初始日期');if(targetTime<(initialSceneState.snapshot?.time||0))return toast('目标时间不能早于模拟起点');setRunning(false);const pairCount=Math.max(1,system.bodies.length*(system.bodies.length-1)/2),maxSteps=Math.max(1,Math.min(100000,Math.floor(50000000/pairCount)));let result,baselineEnergy;const replayHistory=sceneRuntime.activeScene==='kepler2'?(()=>{const central=initialSceneState.snapshot.bodies.find(body=>body.id==='central-star'),satellite=initialSceneState.snapshot.bodies.find(body=>body.id==='test-planet');return central&&satellite?[{time:initialSceneState.snapshot.time||0,x:satellite.x-central.x,y:satellite.y-central.y}]:[];})():null;const replayTrails=['kepler','kepler2'].includes(sceneRuntime.activeScene)?new Map():null;if(replayTrails)recordTrails(initialSceneState.snapshot.bodies,initialSceneState.snapshot.time||0,{force:true,target:replayTrails});try{const settings={G:system.G,softening:system.softening,collision:system.collision};const replayOptions={settings,maxSteps,onStep:candidate=>{if(replayTrails)recordTrails(candidate.bodies,candidate.time,{target:replayTrails});if(replayHistory){const central=candidate.bodies.find(body=>body.id==='central-star'),satellite=candidate.bodies.find(body=>body.id==='test-planet');if(central&&satellite)replayHistory.push({time:candidate.time,x:satellite.x-central.x,y:satellite.y-central.y});}}};result=rebuildSimulationAtTime(initialSceneState.snapshot,targetTime,dt,replayOptions);const reference=GravitySystem.fromSnapshot(initialSceneState.snapshot);reference.G=settings.G;reference.softening=settings.softening;reference.collision=settings.collision;baselineEnergy=reference.diagnostics().total;}catch(error){toast('时间跳转失败：'+(error?.message||'积分步数超出安全上限'));return;}system=result.system;initialSceneState.energy=baselineEnergy;playbackState.accumulator=0;if(replayHistory){const initialElements=calculateKeplerElements(initialSceneState.snapshot.bodies,initialSceneState.snapshot.G);keplerState.secondLaw.sweepHistory=replayHistory;keplerState.secondLaw.sweepStartTime=initialSceneState.snapshot.time||0;keplerState.secondLaw.sectorDuration=initialElements.periodYears?initialElements.periodYears/8:0;keplerState.secondLaw.theoreticalArealVelocity=calculateInstantaneousArealVelocity(initialSceneState.snapshot.bodies);const cutoff=system.time-keplerState.secondLaw.sectorDuration*9.25;while(keplerState.secondLaw.sweepHistory.length>2&&keplerState.secondLaw.sweepHistory[1].time<cutoff)keplerState.secondLaw.sweepHistory.shift();}trails=replayTrails||new Map();renderBodyList();renderInspector();updateMetrics();draw();toast('已从初始状态重新计算至 '+(simulationTime.epoch?$('simulation-date').textContent:'T + '+targetTime.toFixed(3))+' · '+result.steps+' 个积分步');}
 function selectAt(px,py){let best=null,bestD=Infinity;for(const b of sortBodiesByDepth(system.bodies)){const p=worldToScreen(b.x,b.y,b.z),d=Math.hypot(px-p.x,py-p.y),hit=d<Math.max(14,b.radius*bodySizeScale+7)*(devicePixelRatio||1),depth=b.z??0,bestDepth=best?.z??-Infinity;if(hit&&(depth>bestDepth||(depth===bestDepth&&d<bestD))){best=b;bestD=d;}}if(best){selectedId=best.id;renderBodyList();renderInspector();draw();return true;}return false;}
 document.addEventListener('pointerlockchange',()=>{
  const locked=document.pointerLockElement===document.querySelector('#webgl-stage canvas');
@@ -395,7 +395,7 @@ function loadOrbitalScene(date=$('ephemeris-date').value){
 }
 
 if(workspaceMode==='solar-system') initSolarSystemWorkspace({ $, loadOrbitalScene });
-if(workspaceMode==='kepler') initKeplerWorkspace({ $, refreshKeplerPreview, applyKeplerControls, applyKeplerSecondLawControls, defaultSemiMajorAxisAu: keplerExperiment.semiMajorAxisAu });
+if(workspaceMode==='kepler') initKeplerWorkspace({ $, refreshKeplerPreview, applyKeplerControls, applyKeplerSecondLawControls, defaultSemiMajorAxisAu: keplerState.firstLaw.semiMajorAxisAu });
 if(workspaceMode==='free-exploration') initFreeExplorationWorkspace({ $, startStressTest, restoreStressTest, addBodyAt });$('play-btn').onclick=toggleRun;$('step-btn').onclick=()=>{setRunning(false);system.step(dt);recordKeplerSweepPoint();recordTrails();updateMetrics();renderBodyList();draw();};$('jump-time').onclick=()=>jumpToTargetTime(false);$('jump-date').onclick=()=>jumpToTargetTime(true);$('restart-btn').onclick=resetToInitial;$('reset-scene').onclick=resetToInitial;$('center-view').onclick=()=>{if(viewMode==='3d'){unlockTargetFollow({message:false});camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}else if(sceneRuntime.activeScene==='kepler'){fitKeplerFirstLawView();}else camera={x:0,y:0,scale:sceneRuntime.activeScene==='kepler2'?keplerSecondLawViewScale():(sceneRuntime.activeScene==='jpl'||sceneRuntime.activeScene==='solar')?15:1.35};draw();};$('clear-trails').onclick=()=>{trails.clear();draw();};$('g-control').oninput=e=>{system.G=Number(e.target.value);$('g-value').textContent=system.G.toFixed(2);updateMetrics();};$('soft-control').oninput=e=>{system.softening=Number(e.target.value);$('soft-value').textContent=system.softening.toFixed(1);updateMetrics();};$('collision-control').onchange=e=>system.collision=e.target.checked;$('trail-length').oninput=e=>{$('trail-value').textContent=e.target.value;if(sceneRuntime.activeScene==='kepler'||sceneRuntime.activeScene==='kepler2')configureKeplerTrailSampling();};$('speed-control').oninput=e=>{$('speed-value').textContent=Number(e.target.value).toFixed(1)+'×';updatePlaybackRateLabel();};['trail-control','vector-control','gravity-control','labels-control'].forEach(id=>$(id).onchange=draw);
 $('save-scene').onclick=()=>{if(stressRestore)return toast('压力测试场景不会保存为启动场景；请先恢复原场景');try{localStorage.setItem('cosmic-gravity-lab-scene',JSON.stringify({version:2,sceneKey:sceneRuntime.activeScene,snapshot:system.snapshot()}));toast('场景已保存到本地浏览器');}catch{toast('保存失败：浏览器存储不可用');}};
 function download(data,name){const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
