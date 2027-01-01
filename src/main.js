@@ -440,7 +440,7 @@ if(workspaceMode==='free-exploration') initFreeExplorationWorkspace({ $, startSt
   jumpToTime:()=>jumpToTargetTime(false),
   jumpToDate:()=>jumpToTargetTime(true),
   reset:resetToInitial,
-  centerView:()=>{if(viewMode==='3d'){unlockTargetFollow({message:false});camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}else if(sceneRuntime.activeScene==='kepler'){fitKeplerFirstLawView();}else if(sceneRuntime.activeScene==='solar'){resetSolar2DView();}else camera={x:0,y:0,scale:sceneRuntime.activeScene==='kepler2'?keplerSecondLawViewScale():(sceneRuntime.activeScene==='jpl')?15:1.35};draw();},
+  centerView:()=>{if(viewMode==='3d'){unlockTargetFollow({message:false});camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}else if(['kepler','kepler3'].includes(sceneRuntime.activeScene)){fitKeplerFirstLawView();}else if(sceneRuntime.activeScene==='solar'){resetSolar2DView();}else camera={x:0,y:0,scale:sceneRuntime.activeScene==='kepler2'?keplerSecondLawViewScale():(sceneRuntime.activeScene==='jpl')?15:1.35};draw();},
   clearTrails:()=>{trails.clear();draw();},
   gravityInput:e=>{system.G=Number(e.target.value);$('g-value').textContent=system.G.toFixed(2);updateMetrics();},
   softeningInput:e=>{system.softening=Number(e.target.value);$('soft-value').textContent=system.softening.toFixed(1);updateMetrics();},
