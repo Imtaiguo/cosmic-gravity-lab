@@ -16,12 +16,14 @@ test('homepage presents all three independent workspaces with valid entry links'
   }
 });
 
-test('homepage explains a simple exploration workflow', () => {
+test('homepage introduces two open exploration paths without imposing a three-step sequence', () => {
   const html = read('../index.html');
   assert.match(html, /id="journey-title"/);
-  assert.match(html, /选择探索空间/);
-  assert.match(html, /操作与观察/);
-  assert.match(html, /发现运动规律/);
+  assert.match(html, /TWO PATHS · ONE UNIVERSE/);
+  assert.match(html, /两条路径，走近宇宙/);
+  assert.match(html, /没有固定的起点/);
+  assert.doesNotMatch(html, /<ol class="journey-steps">/);
+  assert.doesNotMatch(html, /操作与观察|发现运动规律/);
 });
 
 test('homepage describes platform capabilities without fabricated usage metrics', () => {
