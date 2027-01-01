@@ -29,7 +29,10 @@ test("only the three simulation workspaces appear as peer cards with local numbe
 });
 
 test("history is a standalone feature section, not a fourth workspace card", () => {
-  assert.match(html, /class="history-path-action" href="astronomy-history\/"/);
+  assert.ok(html.includes('<a class="history-path" href="astronomy-history/" aria-labelledby="history-path-title">'));
+  assert.ok(html.includes('<span class="history-path-action">走进天文学发展史'));
+  assert.match(html, /<span class="history-path-action">走进天文学发展史/);
+  assert.doesNotMatch(html, /<a class="history-path-action"/);
   assert.doesNotMatch(html, /class="system-card history-system-card"/);
   assert.match(css, /\.history-path\s*\{/);
   assert.match(css, /\.system-grid\s*\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
