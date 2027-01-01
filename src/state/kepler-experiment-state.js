@@ -15,6 +15,7 @@ export function createKeplerExperimentState() {
       theoreticalArealVelocity: 0,
       experiment: { radiusAu: 1, speedRatio: 0.8 }
     },
+    thirdLaw: { semiMajorAxisAu: 1, eccentricity: 0.2, centralMass: 1, satelliteMass: 3e-6, measurement: null },
     previewGuide: null
   };
 }

@@ -54,7 +54,7 @@ export function renderCanvas2D({
 
   if (showTrails) {
     for (const body of bodies) {
-      if (sceneKey === 'kepler' && body.id !== 'test-planet') continue;
+      if (['kepler', 'kepler3'].includes(sceneKey) && body.id !== 'test-planet') continue;
       const points = trails.get(body.id) || [];
       if (points.length < 1) continue;
       ctx.beginPath();
@@ -69,10 +69,10 @@ export function renderCanvas2D({
         ctx.lineTo(current.x, current.y);
       }
       ctx.strokeStyle = body.color;
-      ctx.lineWidth = (sceneKey === 'kepler' ? 1.7 : 1.1) * pixelRatio;
+      ctx.lineWidth = (['kepler', 'kepler3'].includes(sceneKey) ? 1.7 : 1.1) * pixelRatio;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      if (sceneKey === 'kepler') {
+      if (['kepler', 'kepler3'].includes(sceneKey)) {
         ctx.save();
         ctx.shadowColor = body.color;
         ctx.shadowBlur = 5 * pixelRatio;

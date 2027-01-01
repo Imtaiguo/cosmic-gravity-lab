@@ -16,3 +16,6 @@
 /* Live orbital-element preview: visually distinct from the active physical orbit. */
 .kepler-preview-status{margin:8px 0;padding:8px 10px;border:1px solid #8b6039;border-radius:7px;background:rgba(255,184,107,.09);color:#ffd3a6;font-size:11px;line-height:1.5}
 .kepler-preview-status[data-state="invalid"]{border-color:#8d4b58;background:rgba(220,90,105,.09);color:#ffb9c0}
+
+#kepler-third-law-panel[hidden]{display:none}#kepler-third-law-panel .wide-btn{width:100%;margin-top:3px}#kepler-third-law-panel .planet-fact b{font-size:10px}
+.kepler3-table{width:100%;border-collapse:collapse;margin-top:8px;font:9px var(--mono);color:#b7c9dc}.kepler3-table th,.kepler3-table td{padding:7px 4px;border-bottom:1px solid #20334a;text-align:right;white-space:nowrap}.kepler3-table th:first-child,.kepler3-table td:first-child{text-align:left}.kepler3-table th{color:#8298b1;font-weight:500}.kepler3-table tr.current td{color:#ffe0a1;background:rgba(255,190,100,.06)}

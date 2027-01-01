@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveSceneTransitionCleanup } from '../src/workspaces/scene-transition-cleanup.js';
 
-const workspaceTypes = ['free-exploration', 'solar-system', 'kepler-first-law', 'kepler-second-law'];
+const workspaceTypes = ['free-exploration', 'solar-system', 'kepler-first-law', 'kepler-second-law', 'kepler-third-law'];
 
 test('every workspace transition pauses playback and clears transient camera and follow state', () => {
   for (const nextType of workspaceTypes) {
@@ -23,7 +23,7 @@ test('solar-system transitions preserve the solar calendar epoch and keep 3D act
 });
 
 test('non-solar workspaces clear the solar calendar epoch and leave 3D mode', () => {
-  for (const nextType of ['free-exploration', 'kepler-first-law', 'kepler-second-law']) {
+  for (const nextType of ['free-exploration', 'kepler-first-law', 'kepler-second-law', 'kepler-third-law']) {
     const plan = resolveSceneTransitionCleanup({ nextType });
     assert.equal(plan.clearSimulationEpoch, true, nextType);
     assert.equal(plan.deactivate3D, true, nextType);
@@ -49,6 +49,7 @@ test('application entry point applies the cleanup plan in all workspace loaders'
   assert.match(source, /prepareSceneTransition\('solar-system'\)/);
   assert.match(source, /prepareSceneTransition\('kepler-first-law'\)/);
   assert.match(source, /prepareSceneTransition\('kepler-second-law'\)/);
+  assert.match(source, /prepareSceneTransition\('kepler-third-law'\)/);
   for (const effect of ['pausePlayback', 'resetPlaybackAccumulator', 'clearSimulationEpoch', 'clearTargetFollow', 'clearCameraTarget', 'exitStressTest', 'deactivate3D']) {
     assert.match(source, new RegExp('plan\\.' + effect));
   }

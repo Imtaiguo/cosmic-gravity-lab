@@ -2,7 +2,8 @@ const WORKSPACE_TYPES = new Set([
   'free-exploration',
   'solar-system',
   'kepler-first-law',
-  'kepler-second-law'
+  'kepler-second-law',
+  'kepler-third-law'
 ]);
 
 /** Describe transient state that must be cleared when entering a workspace. */
