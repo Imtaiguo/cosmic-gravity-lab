@@ -24,11 +24,14 @@ test('solar system entry opens the existing solar simulation directly', () => {
   assert.match(page, /\.\.\/explore\/\?scene=solar/);
 });
 
-test('Kepler laboratory exposes first and second law experiments separately', () => {
+test('Kepler laboratory landing page has one entry action, with law switching inside the lab', () => {
   const page = read('kepler/index.html');
+  assert.match(page, /ENTER THE LABORATORY/);
+  assert.match(page, /进入实验室/);
   assert.match(page, /\.\.\/explore\/\?scene=kepler/);
-  assert.match(page, /\.\.\/explore\/\?scene=kepler2/);
-  assert.match(page, /KEPLER III/);
+  assert.doesNotMatch(page, /选择一条定律/);
+  assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler2/);
+  assert.match(page, /第三定律正在规划中/);
 });
 
 test('exploration startup honors explicit scene links and ignores incompatible saved workspaces', () => {
