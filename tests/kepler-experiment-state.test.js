@@ -11,6 +11,7 @@ test('Kepler experiment state provides the existing first-law defaults', () => {
     periapsisAu: 1
   });
   assert.equal(state.trailSampleInterval, 1 / 365.25 / 500);
+  assert.deepEqual(state.thirdLaw, { semiMajorAxisAu: 1, eccentricity: 0.2, centralMass: 1, satelliteMass: 3e-6 });
   assert.equal(state.previewGuide, null);
 });
 
