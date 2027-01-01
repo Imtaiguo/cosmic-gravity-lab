@@ -1,11 +1,17 @@
+import { drawSolarSystem2D } from './solar-system-2d.js';
 /** Draw the shared 2D canvas scene without owning application state. */
 export function renderCanvas2D({
   canvas, ctx, bodies, stars, viewMode, worldToScreen, bodySizeScale, selectedId,
   sortBodiesByDepth, sceneKey, trails, pixelRatio = 1,
   showGravity = false, showTrails = false, showVectors = false, showLabels = false,
+  hoveredBodyId = null, solar2DZoom = 1,
   drawKeplerConicGuide = () => {}, drawKeplerPreviewGuide = () => {}, drawKeplerSectors = () => {}
 }) {
   if (!canvas?.width || !canvas?.height) return;
+  if (sceneKey === 'solar' && viewMode === '2d') {
+    drawSolarSystem2D({ canvas, ctx, bodies, stars, worldToScreen, selectedId, hoveredBodyId, trails, showTrails, showLabels, pixelRatio, zoom: solar2DZoom });
+    return;
+  }
   const w = canvas.width;
   const h = canvas.height;
   const sun = bodies.find(body => body.id === 'sun' || body.type === 'star');
