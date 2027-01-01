@@ -14,7 +14,7 @@ test('the portal and all workspaces load the shared component stylesheet last', 
   for (const [path, href] of pages) {
     const html = read(path);
     assert.ok(html.includes(href), `${path} does not load shared component styles`);
-    const styles = [...html.matchAll(/href="([^"]+\\.css)"/g)].map((match) => match[1]);
+    const styles = [...html.matchAll(/href="([^"]+\.css)"/g)].map((match) => match[1]);
     assert.equal(styles.at(-1), href, `${path} should load shared component styles after page styles`);
   }
 });
