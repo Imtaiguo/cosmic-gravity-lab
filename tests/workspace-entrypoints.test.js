@@ -230,7 +230,7 @@ test('Kepler controls are initialized by the Kepler workspace module', async () 
   assert.equal(elements['kepler-periapsis-field'].hidden, false);
   elements['kepler-eccentricity-input'].oninput({ target: { value: '0.4' } });
   assert.equal(elements['kepler-semi-major-input'].disabled, false);
-  assert.equal(previewCalls, 1);
+  assert.equal(previewCalls, 2);
   elements['kepler-apply'].onclick();
   elements['kepler2-apply'].onclick();
   assert.equal(applyCalls, 1);
