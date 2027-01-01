@@ -223,3 +223,50 @@
   .hero::before{opacity:.82}
   .hero::after{opacity:.34}
 }
+
+
+/* Continuous observatory sky: the star field belongs to the page, not just the hero. */
+body{background:#040507;color:var(--text)}
+.portal{position:relative;isolation:isolate;min-height:100vh;background:transparent}
+.deep-space-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.portal::before{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;background:
+  linear-gradient(148deg,transparent 24%,rgba(139,157,171,.018) 34%,rgba(154,166,174,.045) 42%,rgba(173,163,145,.052) 46%,rgba(105,121,135,.025) 51%,transparent 61%),
+  linear-gradient(151deg,transparent 38%,rgba(2,4,7,.22) 42%,rgba(3,5,8,.3) 45%,transparent 49%),
+  linear-gradient(145deg,transparent 48%,rgba(2,4,7,.18) 51%,transparent 55%),
+  radial-gradient(ellipse at 70% 12%,rgba(149,164,175,.025),transparent 32%);
+  filter:blur(22px);opacity:1}
+.celestial-grid{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.055;background:
+  repeating-radial-gradient(ellipse at 2% 108%,transparent 0 104px,rgba(171,188,199,.7) 105px,transparent 106px 142px),
+  repeating-radial-gradient(ellipse at 102% -8%,transparent 0 132px,rgba(171,188,199,.55) 133px,transparent 134px 178px);
+  mask-image:linear-gradient(90deg,#000 0%,transparent 24%,transparent 76%,#000 100%)}
+.portal-nav,.portal main,.portal footer{position:relative;z-index:1}
+.portal-nav{background:rgba(4,5,7,.18);border-bottom-color:rgba(185,195,202,.1)}
+.hero{position:relative;display:block;isolation:isolate;overflow:visible;min-height:470px;padding:76px 0 66px;background:transparent;border-bottom-color:rgba(205,190,166,.13)}
+.hero-copy{position:relative;z-index:2;max-width:650px;padding:22px 0}
+.hero-gravity-art{position:absolute;z-index:1;top:-28px;left:50%;width:100vw;height:calc(100% + 56px);margin:0;transform:translateX(-50%);overflow:visible;pointer-events:none;opacity:.9}
+.gravity-field{width:100%;height:100%;preserveAspectRatio:xMidYMid slice}
+.hero::before,.hero::after{display:none}
+.hero-copy>p{max-width:490px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.journey{border-bottom-color:rgba(185,195,202,.1)}
+.history-path{background:linear-gradient(112deg,rgba(13,15,17,.48),rgba(9,12,16,.26));border:0;border-top:1px solid rgba(214,198,169,.26);border-radius:2px;box-shadow:none;backdrop-filter:blur(5px)}
+.history-path:hover{border-top-color:rgba(214,183,125,.55);box-shadow:0 12px 35px rgba(0,0,0,.12)}
+.history-path-art:before{display:none}
+.history-orbit,.history-star{display:none}
+.history-scale-arc{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 8px rgba(188,199,207,.08))}
+.history-art-caption{color:rgba(196,205,210,.44)}
+.system-card,.system-card.featured{background:linear-gradient(155deg,rgba(16,19,22,.48),rgba(8,10,13,.28));border:0;border-top:1px solid rgba(177,190,199,.2);border-radius:2px;box-shadow:none;backdrop-filter:blur(4px)}
+.system-card:hover{transform:translateY(-3px);border-top-color:rgba(190,205,215,.48);background:linear-gradient(155deg,rgba(23,27,31,.56),rgba(9,12,15,.34))}
+.system-card.featured{border-top-color:rgba(214,183,125,.34)}
+.card-action{border-top-color:rgba(177,190,199,.14)}
+.platform-principles,.platform-note{border-color:rgba(177,190,199,.12)}
+.portal footer{background:transparent}
+@media(max-width:760px){
+  .hero{display:flex;flex-direction:column;min-height:0;padding:22px 0 42px}
+  .hero-gravity-art{position:relative;top:auto;left:auto;order:0;transform:none;width:100vw;height:235px;margin:0 -22px -8px;opacity:.78}
+  .hero-copy{order:1;width:100%;padding:0}
+  .hero h1{white-space:normal}
+  .history-path{background:rgba(11,14,17,.38);backdrop-filter:blur(4px)}
+  .system-card,.system-card.featured{background:rgba(10,13,16,.38)}
+}
+@media(prefers-reduced-motion:reduce){.deep-space-canvas{display:none}.system-card,.history-path{transition:none}}
