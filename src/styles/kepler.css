@@ -1,0 +1,14 @@
+/* Kepler Laboratory workspace: keep orbital-law experiments visible while
+   removing controls that belong only to free exploration or the Solar System. */
+.workspace-home-link{color:#9fc5df;text-decoration:none;font-size:11px;padding:6px 9px;border:1px solid #263a52;border-radius:7px;background:#101a2a}
+.workspace-home-link:hover{color:#e7f4ff;border-color:#54718f}
+.solar-system-only,.stress-panel,.left-panel>.panel-section.compact{display:none!important}
+#view-mode,#orbit-selected,#free-camera,#ephemeris-date,#load-ephemeris{display:none!important}
+#webgl-stage,.webgl-loading{display:none!important}
+.canvas-wrap #universe{opacity:1!important}
+.canvas-hint{font-size:0}
+.canvas-hint::after{content:"开普勒轨道实验 · 调整右侧初始条件，观察轨道形状与面积速度";font-size:9px}
+[data-solar-target]{display:none!important}
+#add-body{display:none!important}
+#inspector{font-size:11px}
+@media(max-width:760px){.left-panel{display:block}.left-panel>.panel-section{border-right:0}}
