@@ -1,5 +1,6 @@
 import { bindCoreControls } from './ui/core-controls.js';
 import { bindSceneFileControls } from './ui/scene-file-controls.js';
+import { bindViewModeControls } from './ui/view-mode-controls.js';
 import { createSceneRuntime, restoreSceneRuntime, restoreSceneForReset, captureSceneBaseline } from './workspaces/scene-lifecycle.js';
 import { scenes } from './scenes.js';
 import { FREE_EXPLORATION_SCENE_KEYS, getFreeExplorationScenes, getWorkspaceScenes, resolveStartupScene } from './workspaces/scene-policy.js';
@@ -359,9 +360,11 @@ function selectAt(px,py){let best=null,bestD=Infinity;for(const b of sortBodiesB
 const canvasInteractions=bindCanvasInteractions({
  canvas,wrap:$('canvas-wrap'),webglStage:$('webgl-stage'),$,getViewMode:()=>viewMode,getCamera:()=>camera,getCamera3d:()=>camera3d,getOrbit:()=>orbit,getBodySizeScale:()=>bodySizeScale,setBodySizeScale:value=>bodySizeScale=value,getSolarRenderer:()=>solarRendererLifecycle.getRenderer(),cameraTarget,cameraBasis:()=>{const yaw=orbit.yaw,pitch=orbit.pitch,sp=Math.sin(pitch),cp=Math.cos(pitch),sy=Math.sin(yaw),cy=Math.cos(yaw);return{right:{x:-cy,y:-sy,z:0},forward:{x:-sy*cp,y:cy*cp,z:-sp},up:{x:-sy*sp,y:cy*sp,z:cp}};},selectAt,unlockTargetFollow,setTargetFollowDistance:distance=>{if(targetFollow.activeTargetId)targetFollow.setDistance(distance)},draw,toggleRun,toast
 });
-$('view-mode').onclick=()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验使用二维轨道平面显示扫掠面积');viewMode=nextViewMode(viewMode);if(viewMode==='3d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';draw();toast('已切回二维视图');}};
-$('orbit-selected').onclick=()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');lockTarget(selectedId);};
-$('free-camera').onclick=()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');unlockTargetFollow({message:false});camera3d.target={...cameraTarget()};camera3d.targetId=null;activate3D();$('view-mode').textContent='切换 2D';toast('自由漫游：点击 3D 画面锁定鼠标，鼠标控制视角；WASD 移动，Esc 释放鼠标');};
+bindViewModeControls({ $, actions: {
+ toggleViewMode:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验使用二维轨道平面显示扫掠面积');viewMode=nextViewMode(viewMode);if(viewMode==='3d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';draw();toast('已切回二维视图');}},
+ orbitSelected:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');lockTarget(selectedId);},
+ enterFreeCamera:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');unlockTargetFollow({message:false});camera3d.target={...cameraTarget()};camera3d.targetId=null;activate3D();$('view-mode').textContent='切换 2D';toast('自由漫游：点击 3D 画面锁定鼠标，鼠标控制视角；WASD 移动，Esc 释放鼠标');}
+}});
 function loadOrbitalScene(date=$('ephemeris-date').value){
  try{
   const data=buildSolarSystemFromOrbitalElements(date);prepareSceneTransition('solar-system');
