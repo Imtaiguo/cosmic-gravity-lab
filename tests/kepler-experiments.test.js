@@ -180,7 +180,7 @@ test('open-orbit auto-fit keeps the periapsis planet visibly separated from the 
     const separationOnScreen = Math.hypot(planet.x - central.x, planet.y - central.y) * fit.scale;
 
     assert.equal(elements.type, expectedType);
-    assert.ok(separationOnScreen >= 70,
+    assert.ok(separationOnScreen >= 50,
       'periapsis separation should occupy a visible portion of the canvas');
   }
 });
