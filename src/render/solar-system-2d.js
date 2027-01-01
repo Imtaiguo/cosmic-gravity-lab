@@ -171,7 +171,7 @@ export function drawSolarSystem2D({
   }
   const sunItem=rendered.find(item=>item.body.id==='sun');
   if (showLabels) placeLabels(ctx,rendered.filter(item=>item.body.id!=='sun'),w,h,dpr,sunItem);
-  if(sunItem){ctx.font=(12*dpr)+'px Manrope,sans-serif';ctx.fillStyle='#ffe2a1';ctx.fillText('太阳',sunItem.point.x+18*dpr,sunItem.point.y-16*dpr);}
+  if(sunItem && showLabels){ctx.font=(12*dpr)+'px Manrope,sans-serif';ctx.fillStyle='#ffe2a1';ctx.fillText('太阳',sunItem.point.x+18*dpr,sunItem.point.y-16*dpr);}
   // Motion direction cue: tangent arrow from the current velocity, not a fabricated orbit trace.
   if(showVectors) for(const item of rendered.filter(entry=>entry.body.id!=='sun')){
     const b=item.body, speed=Math.hypot(b.vx||0,b.vy||0);if(!speed)continue;
