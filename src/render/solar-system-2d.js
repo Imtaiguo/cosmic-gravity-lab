@@ -88,8 +88,9 @@ function drawPlanet(ctx, body, point, radius, dpr, hovered) {
     ctx.beginPath(); ctx.arc(point.x, point.y, radius + 7 * dpr, 0, Math.PI * 2); ctx.stroke();
   }
 }
-function placeLabels(ctx, items, width, height, dpr) {
+function placeLabels(ctx, items, width, height, dpr, sunItem = null) {
   const occupied = [];
+  if (sunItem) { ctx.font = (12*dpr)+'px Manrope, sans-serif'; const sw=ctx.measureText('太阳').width; occupied.push({left:sunItem.point.x+15*dpr,right:sunItem.point.x+18*dpr+sw,top:sunItem.point.y-28*dpr,bottom:sunItem.point.y-10*dpr}); }
   const offsets = [[14,-16],[14,18],[-14,-16],[-14,18],[0,-25],[0,27],[25,0],[-25,0],[28,-18],[-28,18]];
   ctx.font = (11 * dpr) + 'px Manrope, sans-serif';
   for (const item of items) {
@@ -168,8 +169,8 @@ export function drawSolarSystem2D({
     if (body.id===selectedId) { ctx.strokeStyle='#f4fbff';ctx.lineWidth=1.4*dpr;ctx.setLineDash([3*dpr,3*dpr]);ctx.beginPath();ctx.arc(point.x,point.y,radius+11*dpr,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]); }
     rendered.push({body,point,radius});
   }
-  if (showLabels) placeLabels(ctx,rendered.filter(item=>item.body.id!=='sun'),w,h,dpr);
   const sunItem=rendered.find(item=>item.body.id==='sun');
+  if (showLabels) placeLabels(ctx,rendered.filter(item=>item.body.id!=='sun'),w,h,dpr,sunItem);
   if(sunItem){ctx.font=(12*dpr)+'px Manrope,sans-serif';ctx.fillStyle='#ffe2a1';ctx.fillText('太阳',sunItem.point.x+18*dpr,sunItem.point.y-16*dpr);}
   // Motion direction cue: tangent arrow from the current velocity, not a fabricated orbit trace.
   if(showVectors) for(const item of rendered.filter(entry=>entry.body.id!=='sun')){
