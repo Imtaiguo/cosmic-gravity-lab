@@ -379,6 +379,21 @@ function selectAt(px,py){let best=null,bestD=Infinity;for(const b of sortBodiesB
 const canvasInteractions=bindCanvasInteractions({
  canvas,wrap:$('canvas-wrap'),webglStage:$('webgl-stage'),$,getViewMode:()=>viewMode,getCamera:()=>camera,getCamera3d:()=>camera3d,getOrbit:()=>orbit,getBodySizeScale:()=>bodySizeScale,setBodySizeScale:value=>bodySizeScale=value,getSolarRenderer:()=>solarRendererLifecycle.getRenderer(),isSolarSystem2D:()=>sceneRuntime.activeScene==='solar'&&viewMode==='2d',zoomSolar2D:deltaY=>{solar2DZoom=Math.max(.2,Math.min(8,zoom2DScale(solar2DZoom,deltaY)));camera.scale=solar2DBaseScale()*solar2DZoom;},cameraTarget,cameraBasis:()=>calculateCameraBasis(orbit),selectAt,unlockTargetFollow,setTargetFollowDistance:distance=>{if(targetFollow.activeTargetId)targetFollow.setDistance(distance)},draw,toggleRun,toast
 });
+function updateSolarHover(event){
+ if(sceneRuntime.activeScene!=='solar'||viewMode!=='2d')return;
+ const rect=canvas.getBoundingClientRect(),ratio=canvas.width/Math.max(1,rect.width);
+ const px=(event.clientX-rect.left)*ratio,py=(event.clientY-rect.top)*ratio;
+ let nearest=null,best=Infinity;
+ for(const body of system.bodies){
+  const point=worldToScreen(body.x,body.y,body.z||0),radius=(SOLAR_BODY_STYLES[body.id]?.radius||5)*ratio+9*ratio;
+  const distance=Math.hypot(px-point.x,py-point.y);
+  if(distance<radius&&distance<best){nearest=body.id;best=distance;}
+ }
+ if(nearest!==hoveredSolarBodyId){hoveredSolarBodyId=nearest;draw();}
+}
+canvas.addEventListener('pointermove',updateSolarHover);
+canvas.addEventListener('pointerleave',()=>{if(hoveredSolarBodyId){hoveredSolarBodyId=null;draw();}});
+
 bindViewModeControls({ $, actions: {
  toggleViewMode:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验使用二维轨道平面显示扫掠面积');viewMode=nextViewMode(viewMode);if(viewMode==='3d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';if(sceneRuntime.activeScene==='solar')resetSolar2DView();draw();toast('已切回二维视图 · 距离压缩显示');}},
  orbitSelected:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');lockTarget(selectedId);},
