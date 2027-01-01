@@ -79,7 +79,7 @@ export function advanceKeplerPeriodMeasurement(measurement, { time, x, y } = {})
   else if (delta > Math.PI) delta -= TAU;
   const accumulatedAngle = measurement.accumulatedAngle + delta;
   let measuredPeriodYears = null;
-  if (accumulatedAngle >= TAU && delta > 0) {
+  if (accumulatedAngle >= TAU - 1e-12 && delta > 0) {
     const fraction = Math.max(0, Math.min(1, (TAU - measurement.accumulatedAngle) / delta));
     measuredPeriodYears = measurement.previousTime - measurement.startTime
       + (time - measurement.previousTime) * fraction;
