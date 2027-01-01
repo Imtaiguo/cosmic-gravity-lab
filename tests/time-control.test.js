@@ -73,9 +73,12 @@ test('Solar playback adapts physics substeps to speed while keeping about 6000 s
   const solarStepAtOneX = playbackStepSize(dayStep, { solar: true, speed: 1 });
   const solarStepAtTenX = playbackStepSize(dayStep, { solar: true, speed: 10 });
   const solarStepAtHundredX = playbackStepSize(dayStep, { solar: true, speed: 100 });
+  const solarStepAtThousandX = playbackStepSize(dayStep, { solar: true, speed: 1000 });
   assert.equal(solarStepAtOneX, dayStep / 6000);
   assert.equal(solarStepAtTenX, dayStep / 6000);
   assert.equal(solarStepAtHundredX, dayStep / 600);
+  assert.equal(solarStepAtThousandX, dayStep / 60);
+  assert.equal(Math.round(playbackAccumulatorDelta(1, 1000, dayStep, { solar: true }) / solarStepAtThousandX), 6000);
   assert.equal(Math.round(playbackAccumulatorDelta(1, 1, dayStep, { solar: true }) / solarStepAtOneX), 600);
   assert.equal(Math.round(playbackAccumulatorDelta(1, 10, dayStep, { solar: true }) / solarStepAtTenX), 6000);
   assert.equal(Math.round(playbackAccumulatorDelta(1, 100, dayStep, { solar: true }) / solarStepAtHundredX), 6000);
