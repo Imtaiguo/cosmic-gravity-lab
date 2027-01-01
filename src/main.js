@@ -56,6 +56,7 @@ const solarRendererLifecycle=createSolarRendererLifecycle({
  onDeactivate:()=>{$('canvas-wrap').classList.remove('webgl-active','webgl-ready');}
 });
 function ensureSolarRenderer(){return solarRendererLifecycle.ensure();}
+window.addEventListener('pagehide',event=>{if(!event.persisted)solarRendererLifecycle.dispose();});
 function activate3D(){viewMode='3d';$('canvas-wrap').classList.add('webgl-active');if(solarRendererLifecycle.getRenderer()?.ready){$('canvas-wrap').classList.add('webgl-ready');$('webgl-loading').classList.add('loaded');draw();return;}solarRendererLifecycle.activate();}
 function deactivate3D(){if(targetFollow.activeTargetId)unlockTargetFollow({message:false});viewMode='2d';solarRendererLifecycle.deactivate();}
 function cameraTarget(){if(camera3d.targetId){const b=system?.bodies.find(x=>x.id===camera3d.targetId);if(b)return{x:b.x,y:b.y,z:b.z||0};}return camera3d.target;}
