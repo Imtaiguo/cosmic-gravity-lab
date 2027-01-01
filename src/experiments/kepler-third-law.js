@@ -51,3 +51,44 @@ export function buildKeplerThirdLawTable({
     semiMajorAxisAu, centralMass, satelliteMass, G
   }));
 }
+
+/** Start a numerical period measurement at a known orbital position. */
+export function createKeplerPeriodMeasurement({ startTime = 0, x = 1, y = 0 } = {}) {
+  if (![startTime, x, y].every(Number.isFinite) || Math.hypot(x, y) <= 0) {
+    throw new RangeError('A period measurement needs a finite time and non-zero relative position');
+  }
+  return {
+    startTime,
+    previousTime: startTime,
+    previousAngle: Math.atan2(y, x),
+    accumulatedAngle: 0,
+    measuredPeriodYears: null
+  };
+}
+
+/** Advance the unwrapped orbital angle and measure the first full revolution. */
+export function advanceKeplerPeriodMeasurement(measurement, { time, x, y } = {}) {
+  if (!measurement || ![measurement.startTime, measurement.previousTime, measurement.previousAngle,
+    measurement.accumulatedAngle, time, x, y].every(Number.isFinite) || Math.hypot(x, y) <= 0) {
+    throw new TypeError('A valid period tracker and finite orbital sample are required');
+  }
+  if (measurement.measuredPeriodYears !== null || time <= measurement.previousTime) return measurement;
+  const angle = Math.atan2(y, x);
+  let delta = angle - measurement.previousAngle;
+  if (delta < -Math.PI) delta += TAU;
+  else if (delta > Math.PI) delta -= TAU;
+  const accumulatedAngle = measurement.accumulatedAngle + delta;
+  let measuredPeriodYears = null;
+  if (accumulatedAngle >= TAU && delta > 0) {
+    const fraction = Math.max(0, Math.min(1, (TAU - measurement.accumulatedAngle) / delta));
+    measuredPeriodYears = measurement.previousTime - measurement.startTime
+      + (time - measurement.previousTime) * fraction;
+  }
+  return {
+    ...measurement,
+    previousTime: time,
+    previousAngle: angle,
+    accumulatedAngle,
+    measuredPeriodYears
+  };
+}
