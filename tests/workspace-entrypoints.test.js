@@ -124,7 +124,7 @@ test('solar-system WebGL renderer uses the repository-local Three.js module', as
   const vendor = read('src/three/three.module.min.js');
   const core = read('src/three/three.core.min.js');
   assert.match(renderer, /from ['"]\.\.\/three\/three\.module\.min\.js['"]/);
-  assert.match(vendor, /from ['"]\.\/three\.core\.min\.js['"]/);
+  assert.match(vendor, /from\s*['"]\.\/three\.core\.min\.js['"]/);
   assert.match(core, /const t="180"/);
   assert.doesNotMatch(renderer, /cdn\.jsdelivr\.net\/npm\/three|unpkg\.com\/three/);
   assert.match(vendor, /Three\.js Authors/);
