@@ -270,3 +270,19 @@ body{background:#040507;color:var(--text)}
   .system-card,.system-card.featured{background:rgba(10,13,16,.38)}
 }
 @media(prefers-reduced-motion:reduce){.system-card,.history-path{transition:none}}
+
+
+/* Keep the hero copy legible when the bright orbit crosses its visual field. */
+.hero-copy{isolation:isolate}
+.hero-copy::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-42px -72px -38px -34px;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 42% 48%,rgba(4,5,6,.5) 0%,rgba(4,5,6,.36) 43%,rgba(4,5,6,.14) 64%,transparent 80%);
+  filter:blur(12px);
+}
+@media(max-width:760px){
+  .hero-copy::before{inset:-24px -22px -28px -18px;background:radial-gradient(ellipse at 38% 46%,rgba(4,5,6,.48),rgba(4,5,6,.28) 55%,transparent 82%)}
+}
