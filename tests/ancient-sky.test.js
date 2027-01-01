@@ -19,6 +19,7 @@ test("interactive model has controls, reduced-motion support and explanatory cav
   assert.match(script, /prefers-reduced-motion/);
   assert.match(script, /pointAt/);
   assert.match(script, /setRunning/);
+  assert.match(script, /const shouldStart = value && !running/);
   assert.match(script, /model-reset/);
   assert.match(page, /简化几何模型/);
   assert.match(styles, /@media\(max-width:620px\)/);
