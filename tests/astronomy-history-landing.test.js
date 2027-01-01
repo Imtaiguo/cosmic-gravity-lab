@@ -82,3 +82,22 @@ test("the four modern eras have individual exhibition destinations", () => {
   }
   assert.match(landing, /data-filter="modern"/);
 });
+
+
+test("the four modern era cards display real, attributed images", () => {
+  const modernStart = landing.indexOf('<article class="era-card era-modern"');
+  const modernCards = landing.slice(modernStart, landing.indexOf("</section>", modernStart));
+  const imageSources = [
+    "fraunhofer2.jpg",
+    "hubble-lrg3757-potw1151a-med.jpg",
+    "hubble-space-telescope-hst.jpg",
+    "NSIllustration-01_0.jpg"
+  ];
+  for (const source of imageSources) {
+    assert.ok(modernCards.includes(source), "missing modern-era image " + source);
+  }
+  assert.equal((modernCards.match(/class="era-art era-image-art"/g) || []).length, 4);
+  assert.equal((modernCards.match(/<figcaption>/g) || []).length, 4);
+  assert.equal((modernCards.match(/loading="lazy"/g) || []).length, 4);
+  assert.match(styles, /\.era-image-art img\{display:block;width:100%;height:100%;object-fit:cover/);
+});
