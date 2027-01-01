@@ -27,6 +27,9 @@
   let reported = false;
   function reportStartupFailure(detail) {
     if (reported) return;
+    const scenes = document.getElementById('scene-list');
+    const bodies = document.getElementById('body-list');
+    if (scenes?.childElementCount && bodies?.childElementCount) return;
     reported = true;
     const message = document.createElement('p');
     message.className = 'microcopy startup-error';
