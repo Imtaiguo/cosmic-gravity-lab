@@ -147,3 +147,59 @@ test('Kepler-only form handlers are guarded on shared non-Kepler pages', () => {
   assert.doesNotMatch(solar, /id="kepler-eccentricity-input"/);
   assert.match(source, /const keplerEccentricityInput=\$\('kepler-eccentricity-input'\);\s*if\(keplerEccentricityInput\)\{/);
 });
+
+
+test('workspace context resolves explicit scene overrides without coupling workspace pages', async () => {
+  const { resolveWorkspaceContext } = await import('../src/workspaces/context.js');
+
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: 'solar',
+    declaredWorkspace: 'free-exploration'
+  }), {
+    workspaceMode: 'solar-system',
+    requestedScene: 'solar'
+  });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: 'kepler2',
+    declaredWorkspace: 'solar-system'
+  }), {
+    workspaceMode: 'kepler',
+    requestedScene: 'kepler2'
+  });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: null,
+    declaredWorkspace: 'solar-system'
+  }), {
+    workspaceMode: 'solar-system',
+    requestedScene: null
+  });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: null,
+    declaredWorkspace: null
+  }), {
+    workspaceMode: 'free-exploration',
+    requestedScene: null
+  });
+});
+
+
+test('workspace context resolves explicit scene overrides without coupling workspace pages', async () => {
+  const { resolveWorkspaceContext } = await import('../src/workspaces/context.js');
+
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: 'solar',
+    declaredWorkspace: 'free-exploration'
+  }), { workspaceMode: 'solar-system', requestedScene: 'solar' });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: 'kepler2',
+    declaredWorkspace: 'solar-system'
+  }), { workspaceMode: 'kepler', requestedScene: 'kepler2' });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: null,
+    declaredWorkspace: 'solar-system'
+  }), { workspaceMode: 'solar-system', requestedScene: null });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: null,
+    declaredWorkspace: null
+  }), { workspaceMode: 'free-exploration', requestedScene: null });
+});
