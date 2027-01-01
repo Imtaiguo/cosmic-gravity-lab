@@ -45,6 +45,7 @@ test('Kepler laboratory opens its own interactive workspace with both law panels
   assert.match(page, /id="kepler-semi-major-input"/);
   assert.match(page, /id="kepler-eccentricity-input"/);
   assert.match(page, /id="kepler-orientation-input"/);
+  assert.match(page, /id="kepler-preview-status"/);
   assert.match(page, /id="kepler2-radius"/);
   assert.match(page, /src="\.\.\/src\/main\.js"/);
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
@@ -55,6 +56,10 @@ test('Kepler simulation inspector remains visible and reports selected-body prop
   assert.match(source, /root\.className='inspector-readonly'/);
   assert.match(source, /properties=\[\['质量',b\.mass\]/);
   assert.match(source, /请通过上方实验面板调整轨道参数/);
+  assert.match(source, /function refreshKeplerPreview\(\)/);
+  assert.match(source, /drawKeplerPreviewGuide\(\)/);
+  assert.match(source, /当前模拟尚未改变/);
+  assert.match(source, /kepler-semi-major-input','kepler-orientation-input','kepler-periapsis-input/);
   assert.match(source, /activeScene==='kepler'\|\|activeScene==='kepler2'/);
 });
 
