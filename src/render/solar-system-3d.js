@@ -73,5 +73,23 @@ export class SolarSystemRenderer{
  syncTrails(trails,enabled){const activeIds=new Set(enabled?[...trails].filter(([,points])=>points.length>=2).map(([id])=>id):[]);for(const[id,line]of this.trailLines){if(!activeIds.has(id)){this.scene.remove(line);line.geometry.dispose();line.material.dispose();this.trailLines.delete(id);}}if(!enabled)return;for(const[id,points]of trails){if(points.length<2)continue;const old=this.trailLines.get(id);if(old?.userData.count===points.length)continue;if(old){this.scene.remove(old);old.geometry.dispose();}const geo=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(p.x,p.z||0,p.y)));const line=new THREE.Line(geo,new THREE.LineBasicMaterial({color:COLORS[id]||0x83bce8,transparent:true,opacity:.52}));line.userData.count=points.length;this.scene.add(line);this.trailLines.set(id,line);}}
  render(bodies,cameraState,orbitState,selectedId,trails,showTrails=true,showLabels=true){if(!this.ready||this.disposed)return;const b=cameraState.targetId?bodies.find(x=>x.id===cameraState.targetId):null,t=b?new THREE.Vector3(b.x,b.z||0,b.y):new THREE.Vector3(cameraState.target.x,cameraState.target.z||0,cameraState.target.y),d=Math.max(.025,cameraState.distance),yaw=orbitState.yaw,pitch=orbitState.pitch,cp=Math.cos(pitch);this.camera.position.set(t.x+d*cp*Math.sin(yaw),t.y+d*Math.sin(pitch),t.z-d*cp*Math.cos(yaw));this.camera.lookAt(t);this.syncBodies(bodies);this.syncTrails(trails,showTrails);for(const[id,o]of this.bodies)o.label.visible=showLabels;this.sunLight.position.set(0,0,0);const selected=this.bodies.get(selectedId);if(selected){if(!this.selectedHalo){this.selectedHalo=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),new THREE.MeshBasicMaterial({color:0xe7f3ff,wireframe:true,transparent:true,opacity:.36}));this.scene.add(this.selectedHalo);}this.selectedHalo.visible=true;this.selectedHalo.position.copy(selected.sphere.position);this.selectedHalo.scale.setScalar(selected.radius*1.16*(selected.displayScale||1));}else if(this.selectedHalo)this.selectedHalo.visible=false;const w=this.container.clientWidth,h=this.container.clientHeight;if(w&&h&&(w!==this.lastWidth||h!==this.lastHeight)){this.lastWidth=w;this.lastHeight=h;this.camera.aspect=w/h;this.camera.updateProjectionMatrix();this.renderer.setSize(w,h,false);}if(w&&h){const renderStart=performance.now();this.renderer.render(this.scene,this.camera);this.lastRenderCpuMs=performance.now()-renderStart;}}
  getPerformanceStats(){const info=this.renderer.info;return{renderCpuMs:this.lastRenderCpuMs||0,calls:info.render.calls,triangles:info.render.triangles,points:info.render.points,geometries:info.memory.geometries,textures:info.memory.textures,programs:info.programs?.length??0,contextLost:this.renderer.getContext().isContextLost()};}
- dispose(){this.disposed=true;this.renderer.dispose();for(const t of Object.values(this.textures))t.dispose();for(const o of this.bodies.values()){o.sphere.geometry.dispose();o.sphere.material.dispose();o.label.material.map?.dispose();o.label.material.dispose();o.clouds?.geometry.dispose();o.clouds?.material.dispose();o.ring?.geometry.dispose();o.ring?.material.dispose();}if(this.renderer.domElement.parentNode===this.container)this.container.removeChild(this.renderer.domElement);}
+ dispose(){
+  if(this.disposed)return;
+  this.disposed=true;
+  const sharedTextures=new Set(Object.values(this.textures));
+  this.scene.traverse(object=>{
+   object.geometry?.dispose();
+   if(!object.material)return;
+   const materials=Array.isArray(object.material)?object.material:[object.material];
+   for(const material of materials){
+    for(const value of Object.values(material)){
+     if(value?.isTexture&&!sharedTextures.has(value))value.dispose();
+    }
+    material.dispose();
+   }
+  });
+  for(const texture of sharedTextures)texture.dispose();
+  this.renderer.dispose();
+  if(this.renderer.domElement.parentNode===this.container)this.container.removeChild(this.renderer.domElement);
+ }
 }
