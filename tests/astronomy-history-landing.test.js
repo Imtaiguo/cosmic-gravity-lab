@@ -66,7 +66,7 @@ test("people story introduction sits above the portrait grid and all ten story l
   const introIndex = landing.indexOf('class="book-intro"');
   const galleryIndex = landing.indexOf('class="people-book"');
   assert.ok(introIndex >= 0 && galleryIndex > introIndex, "story introduction must precede portrait gallery");
-  assert.equal((landing.match(/走进他的故事 <span aria-hidden="true">↗<\/span>/g) || []).length, 10);
+  assert.equal((landing.match(/走进(?:他|她)的故事 <span aria-hidden="true">↗<\/span>/g) || []).length, 10);
   assert.match(styles, /\.people-section \.book-intro\{[\s\S]*?margin:30px auto 24px/);
   assert.match(styles, /\.people-section \.person-portrait\{height:176px\}/);
   assert.match(styles, /\.people-section \.person-portrait-copy>a\.person-story-link/);
