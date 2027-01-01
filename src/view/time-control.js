@@ -61,5 +61,5 @@ export function consumePlaybackSteps(accumulator, stepSize, maxSteps = 500) {
     remaining -= stepSize;
     steps += 1;
   }
-  return { steps, accumulator: remaining };
+  return steps;
 }
