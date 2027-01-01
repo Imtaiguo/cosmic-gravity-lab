@@ -9,7 +9,7 @@ export function renderCanvas2D({
 }) {
   if (!canvas?.width || !canvas?.height) return;
   if (sceneKey === 'solar' && viewMode === '2d') {
-    drawSolarSystem2D({ canvas, ctx, bodies, stars, worldToScreen, selectedId, hoveredBodyId, trails, showTrails, showLabels, pixelRatio, zoom: solar2DZoom });
+    drawSolarSystem2D({ canvas, ctx, bodies, stars, worldToScreen, selectedId, hoveredBodyId, trails, showTrails, showLabels, showGravity, showVectors, pixelRatio, zoom: solar2DZoom });
     return;
   }
   const w = canvas.width;
