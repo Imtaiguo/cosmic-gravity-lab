@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { resolveSceneTransitionCleanup } from '../src/workspaces/scene-transition-cleanup.js';
@@ -38,4 +39,17 @@ test('leaving an active stress test explicitly requests stress-test cleanup', ()
 test('unsupported transition types are rejected instead of silently applying partial cleanup', () => {
   assert.throws(() => resolveSceneTransitionCleanup({ nextType: 'stress-test' }), RangeError);
   assert.throws(() => resolveSceneTransitionCleanup({ nextType: null }), RangeError);
+});
+
+
+test('application entry point applies the cleanup plan in all workspace loaders', () => {
+  const source = readFileSync('src/main.js', 'utf8');
+  assert.match(source, /resolveSceneTransitionCleanup\(/);
+  assert.match(source, /prepareSceneTransition\(transition\.type\)/);
+  assert.match(source, /prepareSceneTransition\('solar-system'\)/);
+  assert.match(source, /prepareSceneTransition\('kepler-first-law'\)/);
+  assert.match(source, /prepareSceneTransition\('kepler-second-law'\)/);
+  for (const effect of ['pausePlayback', 'resetPlaybackAccumulator', 'clearSimulationEpoch', 'clearTargetFollow', 'clearCameraTarget', 'exitStressTest', 'deactivate3D']) {
+    assert.match(source, new RegExp('plan\\.' + effect));
+  }
 });
