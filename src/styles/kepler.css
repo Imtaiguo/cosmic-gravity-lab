@@ -12,3 +12,7 @@
 #add-body{display:none!important}
 #inspector{font-size:11px}
 @media(max-width:760px){.left-panel{display:block}.left-panel>.panel-section{border-right:0}}
+
+/* Live orbital-element preview: visually distinct from the active physical orbit. */
+.kepler-preview-status{margin:8px 0;padding:8px 10px;border:1px solid #8b6039;border-radius:7px;background:rgba(255,184,107,.09);color:#ffd3a6;font-size:11px;line-height:1.5}
+.kepler-preview-status[data-state="invalid"]{border-color:#8d4b58;background:rgba(220,90,105,.09);color:#ffb9c0}
