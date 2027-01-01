@@ -14,6 +14,7 @@ export function createSolarRendererLifecycle({
   let renderer = null;
   let rendererPromise = null;
   let generation = 0;
+  let activationVersion = 0;
   let active = false;
   let disposed = false;
 
@@ -30,7 +31,9 @@ export function createSolarRendererLifecycle({
     rendererPromise = (async () => {
       const Renderer = await loadRenderer();
       if (disposed || requestGeneration !== generation) return null;
-      const instance = new Renderer(container, onProgress);
+      const instance = new Renderer(container, progress => {
+        if (!disposed && requestGeneration === generation) onProgress(progress);
+      });
       if (disposed || requestGeneration !== generation) {
         instance.dispose?.();
         return null;
@@ -52,10 +55,11 @@ export function createSolarRendererLifecycle({
   async function activate() {
     if (disposed) return null;
     active = true;
+    const currentActivation = ++activationVersion;
     onLoading();
     try {
       const instance = await ensure();
-      if (active && !disposed && instance?.ready) onReady(instance);
+      if (active && currentActivation === activationVersion && !disposed && instance?.ready) onReady(instance);
       return instance;
     } catch (error) {
       if (active && !disposed) onError(error);
@@ -65,6 +69,7 @@ export function createSolarRendererLifecycle({
 
   function deactivate() {
     active = false;
+    activationVersion += 1;
     if (!disposed) onDeactivate(renderer);
   }
 
@@ -72,6 +77,7 @@ export function createSolarRendererLifecycle({
     if (disposed) return;
     disposed = true;
     active = false;
+    activationVersion += 1;
     generation += 1;
     rendererPromise = null;
     const instance = renderer;
