@@ -60,3 +60,14 @@ test("each historical portrait has a distinct story entrance and a real destinat
   assert.match(styles, /\.person-story-link/);
   assert.match(styles, /\.person-room-cover/);
 });
+
+
+test("people story introduction sits above the portrait grid and all six story links are explicit", () => {
+  const introIndex = landing.indexOf('class="book-intro"');
+  const galleryIndex = landing.indexOf('class="people-book"');
+  assert.ok(introIndex >= 0 && galleryIndex > introIndex, "story introduction must precede portrait gallery");
+  assert.equal((landing.match(/走进他的故事 <span aria-hidden="true">↗<\/span>/g) || []).length, 6);
+  assert.match(styles, /\.people-section \.book-intro\{[\s\S]*?margin:30px auto 24px/);
+  assert.match(styles, /\.people-section \.person-portrait\{height:176px\}/);
+  assert.match(styles, /\.people-section \.person-portrait-copy>a\.person-story-link/);
+});
