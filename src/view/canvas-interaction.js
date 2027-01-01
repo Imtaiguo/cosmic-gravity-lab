@@ -5,7 +5,7 @@ export function bindCanvasInteractions({
   canvas, wrap, webglStage, $, getViewMode, getCamera, setCamera,
   getCamera3d, getOrbit, setOrbit, getBodySizeScale, setBodySizeScale,
   getSolarRenderer, cameraTarget, cameraBasis, selectAt,
-  unlockTargetFollow, setTargetFollowDistance, draw, toggleRun, toast
+  unlockTargetFollow, setTargetFollowDistance, isSolarSystem2D = () => false, zoomSolar2D = () => {}, onSolarHover = () => {}, onSolarHoverLeave = () => {}, draw, toggleRun, toast
 }) {
   const movementKeys = new Set();
   let drag = null;
@@ -60,6 +60,7 @@ export function bindCanvasInteractions({
   window.addEventListener('blur', () => movementKeys.clear());
 
   wrapElement.addEventListener('pointermove', event => {
+    onSolarHover(event);
     const orbit = getOrbit();
     if (getViewMode() === '3d' && document.pointerLockElement) {
       orbit.yaw -= event.movementX * .0025;
@@ -97,12 +98,15 @@ export function bindCanvasInteractions({
 
   wrapElement.addEventListener('pointerup', () => { drag = null; });
   wrapElement.addEventListener('pointercancel', () => { drag = null; });
+  wrapElement.addEventListener('pointerleave', onSolarHoverLeave);
   wrapElement.addEventListener('wheel', event => {
     event.preventDefault();
     if (getViewMode() === '3d') {
       const camera3d = getCamera3d();
       camera3d.distance = Math.max(.08, Math.min(500, camera3d.distance * (event.deltaY < 0 ? .88 : 1.14)));
       setTargetFollowDistance(camera3d.distance);
+    } else if (isSolarSystem2D()) {
+      zoomSolar2D(event.deltaY);
     } else {
       setBodySizeScale(zoom2DScale(getBodySizeScale(), event.deltaY));
     }
