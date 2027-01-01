@@ -50,3 +50,22 @@ test('free exploration keeps its own navigation and hides solar-system and Keple
   assert.match(workspaceCss, /kepler-lab-panel/);
   assert.match(workspaceCss, /ephemeris-date/);
 });
+
+
+test('free exploration scene policy is isolated and only exposes N-body presets', async () => {
+  const { FREE_EXPLORATION_SCENE_KEYS, getFreeExplorationScenes, resolveStartupScene } = await import('../src/workspaces/scene-policy.js');
+  const registry = {
+    binary: { name: 'Binary', bodies: [{ id: 'a' }, { id: 'b' }] },
+    solar: { name: 'Solar', bodies: [] },
+    three: { name: 'Three', bodies: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] },
+    cluster: { name: 'Cluster', bodies: [{ id: 'a' }] },
+    kepler: { name: 'Kepler I', bodies: [] },
+    kepler2: { name: 'Kepler II', bodies: [] }
+  };
+  assert.deepEqual(FREE_EXPLORATION_SCENE_KEYS, ['binary', 'three', 'cluster']);
+  assert.deepEqual(getFreeExplorationScenes(registry).map(([key]) => key), ['binary', 'three', 'cluster']);
+  assert.equal(resolveStartupScene('solar', registry), 'solar');
+  assert.equal(resolveStartupScene('kepler2', registry), 'kepler2');
+  assert.equal(resolveStartupScene('not-a-scene', registry), 'binary');
+  assert.equal(resolveStartupScene(null, registry), 'binary');
+});
