@@ -38,3 +38,15 @@ test('exploration startup honors explicit scene links and ignores incompatible s
   assert.match(source, /\['binary','three','cluster'\]/);
   assert.match(source, /filter\(\(\[key\]\)=>!\['solar','kepler','kepler2'\]\.includes\(key\)\)/);
 });
+
+
+test('free exploration keeps its own navigation and hides solar-system and Kepler-only controls', () => {
+  const explore = read('explore/index.html');
+  assert.match(explore, /workspace-home-link/);
+  assert.match(explore, /src\/styles\/explore\.css/);
+  assert.match(explore, /class="panel-section solar-system-only"/);
+  const workspaceCss = read('src/styles/explore.css');
+  assert.match(workspaceCss, /solar-system-only/);
+  assert.match(workspaceCss, /kepler-lab-panel/);
+  assert.match(workspaceCss, /ephemeris-date/);
+});
