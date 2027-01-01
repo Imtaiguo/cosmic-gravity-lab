@@ -65,7 +65,7 @@ test('Kepler simulation inspector remains visible and reports selected-body prop
   assert.match(source, /drawKeplerPreviewGuide\(\)/);
   assert.match(source, /当前模拟尚未改变/);
   assert.match(source, /initKeplerWorkspace\(\{/);
-  assert.match(source, /sceneRuntime\.activeScene==='kepler'\|\|sceneRuntime\.activeScene==='kepler2'/);
+  assert.match(source, /\['kepler','kepler2','kepler3'\]\.includes\(sceneRuntime\.activeScene\)/);
 });
 
 test('Kepler workspace styles do not suppress the law experiment panels', () => {
@@ -293,7 +293,8 @@ test('shared entrypoint invokes exactly the initializer belonging to the resolve
   const source = read('src/main.js');
   assert.match(source, /if\(workspaceMode==='free-exploration'\) initFreeExplorationWorkspace\(/);
   assert.match(source, /if\(workspaceMode==='solar-system'\) initSolarSystemWorkspace\(/);
-  assert.match(source, /if\(workspaceMode==='kepler'\) initKeplerWorkspace\(/);
+  assert.match(source, /if\(workspaceMode==='kepler'\)\{initKeplerWorkspace\(/);
+  assert.match(source, /initKeplerThirdLawWorkspace\(/);
 });
 
 
