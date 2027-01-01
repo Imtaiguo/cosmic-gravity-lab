@@ -18,13 +18,71 @@
 <main>
   <section class="hero">
     <div class="hero-copy">
-      <span class="eyebrow"><i></i> EXPLORE · EXPERIMENT · UNDERSTAND</span>
+      <span class="eyebrow hero-eyebrow">天体运动 · 引力模拟实验</span>
       <h1>让引力，<em>看得见。</em></h1>
-      <p>从亲手构建天体系统，到观察真实太阳系，再到验证经典轨道定律。在这里，把关于宇宙的好奇变成可以亲自操作的实验。</p>
-      <a class="primary-link" href="explore/">从自由探索开始 <span aria-hidden="true">↗</span></a>
-      <span class="hero-hint">无需预备知识 · 选择一条路径，开始认识与探索宇宙</span>
+      <p>从一颗行星的轨道，到整个引力系统的演化。亲手构建、观察与验证，让宇宙运动在眼前发生。</p>
+      <div class="hero-actions">
+        <a class="primary-link" href="explore/">开始自由探索 <span aria-hidden="true">↗</span></a>
+        <span class="hero-hint">无需预备知识 · 选择一个空间即可开始</span>
+      </div>
     </div>
-    <div class="hero-orbit" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="orbit orbit-c"></span><span class="sun"></span><span class="planet planet-a"></span><span class="planet planet-b"></span><span class="planet planet-c"></span></div>
+    <div class="hero-gravity-art" aria-hidden="true">
+      <svg class="gravity-field" viewBox="0 0 760 520" role="presentation" focusable="false">
+        <defs>
+          <radialGradient id="gravity-star-glow">
+            <stop offset="0" stop-color="#fff5d8" stop-opacity=".95"/>
+            <stop offset=".28" stop-color="#edc27b" stop-opacity=".72"/>
+            <stop offset="1" stop-color="#c17a43" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="gravity-star-core" cx=".34" cy=".3">
+            <stop offset="0" stop-color="#fff9e9"/>
+            <stop offset=".42" stop-color="#e8c58c"/>
+            <stop offset="1" stop-color="#9b6541"/>
+          </radialGradient>
+          <linearGradient id="gravity-track" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#8d9eae" stop-opacity="0"/>
+            <stop offset=".34" stop-color="#c7d0d5" stop-opacity=".24"/>
+            <stop offset=".72" stop-color="#f0d4a0" stop-opacity=".82"/>
+            <stop offset="1" stop-color="#f0d4a0" stop-opacity=".08"/>
+          </linearGradient>
+          <linearGradient id="gravity-track-soft" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#9baaba" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#c5c6bc" stop-opacity=".32"/>
+            <stop offset="1" stop-color="#d9b77d" stop-opacity=".04"/>
+          </linearGradient>
+        </defs>
+        <g class="gravity-contours" fill="none">
+          <path d="M-35 95 C125 18 245 34 340 112 S520 208 795 82"/>
+          <path d="M-42 137 C118 58 236 75 330 151 S523 244 803 125"/>
+          <path d="M-48 183 C105 103 226 119 321 193 S525 283 808 169"/>
+          <path d="M-45 230 C105 151 215 166 310 237 S521 321 812 213"/>
+          <path d="M-32 280 C102 202 207 215 298 283 S513 361 808 260"/>
+          <path d="M5 330 C112 255 203 265 286 327 S501 401 788 311"/>
+          <path d="M60 380 C143 307 217 314 286 370 S480 435 760 365"/>
+          <path d="M160 425 C212 365 257 365 310 409 S465 468 715 417"/>
+          <path d="M175 -35 C240 90 263 173 246 250 S214 405 280 555"/>
+          <path d="M250 -40 C307 87 323 171 302 248 S270 411 334 558"/>
+          <path d="M330 -35 C378 93 389 176 367 250 S343 414 398 555"/>
+          <path d="M405 -30 C449 95 455 174 433 245 S412 406 462 550"/>
+        </g>
+        <g class="gravity-tracks" fill="none" stroke="url(#gravity-track)">
+          <path d="M-35 468 C105 390 224 350 332 280 S505 135 802 145" stroke-width="2.2"/>
+          <path d="M-45 418 C105 348 224 308 344 238 S526 92 804 93" stroke-width="1.5"/>
+          <path d="M-30 515 C135 430 255 398 366 326 S542 190 810 202" stroke-width="1.2"/>
+          <path d="M42 520 C165 446 277 416 384 352 S548 234 780 246" stroke-width="1" stroke-dasharray="5 9"/>
+        </g>
+        <g class="gravity-tracks gravity-tracks-back" fill="none" stroke="url(#gravity-track-soft)">
+          <path d="M-20 30 C168 125 286 160 395 155 S593 65 800 10" stroke-width="1.1"/>
+          <path d="M-20 70 C150 160 276 202 392 194 S590 111 805 52" stroke-width="1"/>
+        </g>
+        <circle class="gravity-star-halo" cx="650" cy="245" r="190" fill="url(#gravity-star-glow)"/>
+        <circle class="gravity-star-core" cx="650" cy="245" r="105" fill="url(#gravity-star-core)"/>
+        <path class="gravity-star-rim" d="M568 178 A105 105 0 0 1 748 168" fill="none" stroke="#fff0cf" stroke-opacity=".42" stroke-width="1.5"/>
+        <circle class="gravity-body gravity-body-one" cx="408" cy="326" r="5.5"/>
+        <circle class="gravity-body gravity-body-two" cx="500" cy="113" r="4"/>
+        <circle class="gravity-body gravity-body-three" cx="272" cy="400" r="3"/>
+      </svg>
+    </div>
   </section>
 
   <section class="journey" aria-labelledby="journey-title">
