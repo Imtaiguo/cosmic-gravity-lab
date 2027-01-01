@@ -1,0 +1,55 @@
+/* Shared component treatment across the portal and simulation workspaces. */
+:where(button,.primary-link,.system-card){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(button,.primary-link){
+  border-radius:var(--radius-md);
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease;
+}
+:where(button):focus-visible,
+:where(a):focus-visible,
+:where(input,select,textarea):focus-visible{
+  outline:2px solid var(--color-accent-blue);
+  outline-offset:2px;
+}
+:where(.icon-btn,.mini-btn,.step-btn,.wide-btn,.time-jump){
+  border-color:var(--color-line);
+}
+:where(.icon-btn,.mini-btn,.step-btn,.wide-btn,.time-jump):hover:not(:disabled){
+  border-color:rgba(128,200,255,.55);
+}
+:where(button):disabled{
+  cursor:not-allowed;
+  opacity:.5;
+}
+:where(.field input,.field select,.time-target-field input,.date-input,input[type="text"],input[type="number"],input[type="date"],select,textarea){
+  border-color:var(--color-line);
+  border-radius:var(--radius-sm);
+  color:var(--color-text);
+}
+:where(.field input,.field select,.time-target-field input,.date-input,select,textarea):focus-visible{
+  border-color:var(--color-accent);
+}
+:where(.sidebar,.metric-card){
+  border-color:var(--color-line);
+}
+:where(.panel-section){
+  border-color:var(--color-line);
+}
+:where(.system-card){
+  border-radius:var(--radius-lg);
+}
+:where(.system-card):focus-visible{
+  outline-offset:4px;
+}
+:where(.primary-link){
+  box-shadow:0 5px 18px rgba(128,200,255,.12);
+}
+:where(.primary-link):hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 22px rgba(128,200,255,.18);
+}
+@media(prefers-reduced-motion:reduce){
+  :where(button,.primary-link,.system-card){transition:none}
+  :where(.primary-link):hover{transform:none}
+}
