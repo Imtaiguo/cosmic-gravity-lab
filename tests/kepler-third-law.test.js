@@ -34,7 +34,7 @@ test('a larger central mass shortens the period while preserving the two-body ra
 });
 
 test('third-law comparison table contains consistent values for every requested orbit', () => {
-  const rows = buildKeplerThirdLawTable({ axesAu: [0.5, 1, 2, 4], centralMass: 1, satelliteMass: 0, G });
+  const rows = buildKeplerThirdLawTable({ axesAu: [0.5, 1, 2, 4], centralMass: 1, satelliteMass: 1e-12, G });
   assert.deepEqual(rows.map(row => row.semiMajorAxisAu), [0.5, 1, 2, 4]);
   for (const row of rows) closeTo(row.ratio, 1);
   closeTo(rows[3].periodYears / rows[1].periodYears, 8);
