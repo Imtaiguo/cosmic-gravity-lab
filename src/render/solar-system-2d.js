@@ -116,7 +116,7 @@ function placeLabels(ctx, items, width, height, dpr) {
 }
 export function drawSolarSystem2D({
   canvas, ctx, bodies, stars, worldToScreen, selectedId, hoveredBodyId, trails,
-  showTrails = true, showLabels = true, pixelRatio = 1, zoom = 1
+  showTrails = true, showLabels = true, showGravity = false, showVectors = false, pixelRatio = 1, zoom = 1
 }) {
   const w = canvas.width, h = canvas.height, dpr = pixelRatio;
   const sun = bodies.find(body => body.id === 'sun');
@@ -135,7 +135,12 @@ export function drawSolarSystem2D({
     ctx.arc(star.x*w, star.y*h, Math.max(.5,star.r)*dpr, 0, Math.PI*2); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  // The display radii are intentionally not to scale; orbit locations remain simulation-driven.
+  if (showGravity) {
+    const origin = worldToScreen(sun.x,sun.y,sun.z||0);
+    ctx.strokeStyle='rgba(126,190,224,.12)';ctx.lineWidth=.8*dpr;
+    for(const body of bodies){if(body.id==='sun')continue;const p=worldToScreen(body.x,body.y,body.z||0);ctx.beginPath();ctx.moveTo(origin.x,origin.y);ctx.lineTo(p.x,p.y);ctx.stroke();}
+  }
+  // The display radii are intentionally not to scale; orbit locations remain simulation-driven. orbit locations remain simulation-driven.
   ctx.save(); ctx.strokeStyle = 'rgba(133,177,218,.19)'; ctx.lineWidth = .85*dpr;
   for (const [id,a,e] of SOLAR_ORBITS) {
     ctx.beginPath();
@@ -167,7 +172,7 @@ export function drawSolarSystem2D({
   const sunItem=rendered.find(item=>item.body.id==='sun');
   if(sunItem){ctx.font=(12*dpr)+'px Manrope,sans-serif';ctx.fillStyle='#ffe2a1';ctx.fillText('太阳',sunItem.point.x+18*dpr,sunItem.point.y-16*dpr);}
   // Motion direction cue: tangent arrow from the current velocity, not a fabricated orbit trace.
-  for(const item of rendered.filter(entry=>entry.body.id!=='sun')){
+  if(showVectors) for(const item of rendered.filter(entry=>entry.body.id!=='sun')){
     const b=item.body, speed=Math.hypot(b.vx||0,b.vy||0);if(!speed)continue;
     const tip=worldToScreen(b.x+(b.vx||0)/speed*.12,b.y+(b.vy||0)/speed*.12,b.z||0);
     const dx=tip.x-item.point.x,dy=tip.y-item.point.y,len=Math.hypot(dx,dy)||1;
