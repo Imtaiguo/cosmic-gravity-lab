@@ -55,3 +55,29 @@ test("homepage hero uses a near-black starfield with distinct stellar highlights
   assert.match(css, /linear-gradient\(90deg,transparent .*rgba\(255,244,220,\.18\)/);
   assert.match(css, /prefers-reduced-motion/);
 });
+
+
+test("portal renders a full-viewport three-layer starfield with scroll parallax", () => {
+  assert.match(html, /<canvas class="deep-space-canvas" aria-hidden="true">/);
+  assert.match(html, /speed:\.018/);
+  assert.match(html, /speed:\.052/);
+  assert.match(html, /speed:\.105/);
+  assert.match(html, /prefers-reduced-motion: reduce/);
+  assert.match(css, /\.deep-space-canvas\{position:fixed;inset:0/);
+  assert.match(css, /\.portal::before\{content:"";position:fixed/);
+  assert.match(css, /\.celestial-grid\{position:fixed;inset:0/);
+});
+
+test("hero gravity artwork spans the viewport and history artwork shows a scale-spanning dashed arc", () => {
+  assert.match(html, /class="gravity-field" preserveAspectRatio="xMidYMid slice"/);
+  assert.match(css, /\.hero-gravity-art\{position:absolute;z-index:1;top:-28px;left:50%;width:100vw/);
+  assert.match(html, /class="history-scale-arc"/);
+  assert.match(html, /stroke-dasharray="3 8"/);
+  assert.doesNotMatch(html, /history-orbit history-orbit-a/);
+});
+
+test("portal feature cards are translucent and no longer use opaque boxed panels", () => {
+  assert.match(css, /\.history-path\{background:linear-gradient\(112deg,rgba\(13,15,17,\.48\)/);
+  assert.match(css, /\.system-card,\.system-card\.featured\{background:linear-gradient\(155deg,rgba\(16,19,22,\.48\)/);
+  assert.match(css, /border-top:1px solid rgba\(177,190,199,\.2\)/);
+});
