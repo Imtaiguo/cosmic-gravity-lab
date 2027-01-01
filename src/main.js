@@ -98,8 +98,10 @@ function currentKeplerRelativePoint(){
  return{time:system.time,x:satellite.x-central.x,y:satellite.y-central.y};
 }
 function keplerSecondLawViewScale(){
- const apoapsisEstimate=kepler2Experiment.radiusAu*(2-kepler2Experiment.speedRatio**2)/(kepler2Experiment.speedRatio**2);
- return Math.max(8,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.42/apoapsisEstimate));
+ // The experiment starts at apoapsis: its tangential speed is below the
+ // local circular speed, so the initial radius is the orbit's maximum radius.
+ const maximumOrbitRadius=kepler2Experiment.radiusAu;
+ return Math.max(8,Math.min(140,Math.min(canvas.width||1000,canvas.height||700)*.42/maximumOrbitRadius));
 }
 function resetKeplerSweepHistory(startTime=system.time){
  const point=currentKeplerRelativePoint();
