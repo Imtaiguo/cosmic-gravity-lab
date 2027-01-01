@@ -34,8 +34,8 @@ test('homepage describes platform capabilities without fabricated usage metrics'
 
 test('homepage responsive styles adapt the journey and feature sections', () => {
   const css = read('../src/styles/portal.css');
-  assert.match(css, /\.journey-steps\{grid-template-columns:repeat\(3,1fr\)/);
-  assert.match(css, /@media\(max-width:760px\)/);
-  assert.match(css, /\.journey-steps\{grid-template-columns:1fr/);
-  assert.match(css, /\.platform-principles\{grid-template-columns:1fr/);
+  assert.match(css, /\.journey-steps\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*1fr\)/s);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(css, /\.journey-steps\s*\{[^}]*grid-template-columns:\s*1fr/s);
+  assert.match(css, /\.platform-principles\s*\{[^}]*grid-template-columns:\s*1fr/s);
 });
