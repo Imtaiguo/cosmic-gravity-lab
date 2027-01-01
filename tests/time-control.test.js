@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceSimulation, rebuildSimulationAtTime, playbackAccumulatorDelta, playbackStepSize } from '../src/view/time-control.js';
+import { advanceSimulation, rebuildSimulationAtTime, playbackAccumulatorDelta, playbackStepSize, consumePlaybackSteps } from '../src/view/time-control.js';
 import { GravitySystem } from '../src/physics/system.js';
 const makeSystem = () => new GravitySystem({ bodies: [{ id: 'a', mass: 1, x: 0, y: 0, vx: 1, vy: 0 }], collision: false });
 test('time advance uses bounded positive physics substeps and updates system time', () => {
@@ -82,4 +82,23 @@ test('Solar playback adapts physics substeps to speed while keeping about 6000 s
   assert.equal(playbackStepSize(dayStep), dayStep);
   assert.throws(() => playbackStepSize(0), RangeError);
   assert.throws(() => playbackStepSize(dayStep, { solar: true, speed: 0 }), RangeError);
+});
+
+
+test('playback frame scheduler consumes fixed steps and preserves the fractional remainder', () => {
+  const result = consumePlaybackSteps(0.035, 0.01);
+  assert.equal(result, 3);
+});
+
+test('playback frame scheduler retains backlog when the per-frame work budget is reached', () => {
+  const result = consumePlaybackSteps(0.055, 0.01, 3);
+  assert.equal(result, 3);
+  const nextFrame = consumePlaybackSteps(0.025, 0.01, 3);
+  assert.equal(nextFrame, 2);
+});
+
+test('playback frame scheduler rejects invalid accumulators, step sizes, and budgets', () => {
+  assert.throws(() => consumePlaybackSteps(-1, 0.01), RangeError);
+  assert.throws(() => consumePlaybackSteps(1, 0), RangeError);
+  assert.throws(() => consumePlaybackSteps(1, 0.01, 0), RangeError);
 });
