@@ -155,7 +155,7 @@ test('Kepler-only form handlers are guarded on shared non-Kepler pages', () => {
   const solar = read('solar-system/index.html');
   assert.doesNotMatch(explore, /id="kepler-eccentricity-input"/);
   assert.doesNotMatch(solar, /id="kepler-eccentricity-input"/);
-  assert.match(source, /if\(workspaceMode==='kepler'\) initKeplerWorkspace/);
+  assert.match(source, /if\(workspaceMode==='kepler'\)\{initKeplerWorkspace\(/);
 });
 
 
