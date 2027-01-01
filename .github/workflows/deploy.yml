@@ -50,6 +50,7 @@ jobs:
         run: |
           test -s src/render/solar-system-3d.js
           test -s src/three/three.module.min.js
+          test -s src/three/three.core.min.js
           test -f .nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
