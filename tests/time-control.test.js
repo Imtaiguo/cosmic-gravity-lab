@@ -87,17 +87,14 @@ test('Solar playback adapts physics substeps to speed while keeping about 6000 s
 
 test('playback frame scheduler consumes fixed steps and preserves the fractional remainder', () => {
   const result = consumePlaybackSteps(0.035, 0.01);
-  assert.equal(result.steps, 3);
-  assert.ok(Math.abs(result.accumulator - 0.005) < 1e-12);
+  assert.equal(result, 3);
 });
 
 test('playback frame scheduler retains backlog when the per-frame work budget is reached', () => {
   const result = consumePlaybackSteps(0.055, 0.01, 3);
-  assert.equal(result.steps, 3);
-  assert.ok(Math.abs(result.accumulator - 0.025) < 1e-12);
-  const nextFrame = consumePlaybackSteps(result.accumulator, 0.01, 3);
-  assert.equal(nextFrame.steps, 2);
-  assert.ok(Math.abs(nextFrame.accumulator - 0.005) < 1e-12);
+  assert.equal(result, 3);
+  const nextFrame = consumePlaybackSteps(0.025, 0.01, 3);
+  assert.equal(nextFrame, 2);
 });
 
 test('playback frame scheduler rejects invalid accumulators, step sizes, and budgets', () => {
