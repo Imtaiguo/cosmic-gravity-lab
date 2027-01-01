@@ -7,7 +7,7 @@ const script = readFileSync(new URL("../src/ancient-sky.js", import.meta.url), "
 const styles = readFileSync(new URL("../src/styles/ancient-sky.css", import.meta.url), "utf8");
 
 test("ancient sky exhibition includes the historical narrative and model", () => {
-  for (const phrase of ["月相与历法", "星辰与季节", "行星的游荡", "托勒密", "均轮", "本轮", "偏心圆", "均衡点"]) {
+  for (const phrase of ["月相与历法", "星辰与季节", "行星的游荡", "托勒密", "均轮", "本轮", "偏心圆", "均衡点", "巴比伦", "古埃及", "中国古代", "古希腊"]) {
     assert.ok(page.includes(phrase), `missing exhibition content: ${phrase}`);
   }
   assert.match(page, /id="epicycle-canvas"/);
