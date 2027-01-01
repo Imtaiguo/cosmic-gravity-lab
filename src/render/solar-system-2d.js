@@ -89,7 +89,7 @@ function drawPlanet(ctx, body, point, radius, dpr, hovered) {
   }
 }
 function placeLabels(ctx, items, width, height, dpr) {
-  const occupied = items.map(item => ({ left:item.point.x-item.radius-3*dpr, right:item.point.x+item.radius+3*dpr, top:item.point.y-item.radius-3*dpr, bottom:item.point.y+item.radius+3*dpr }));
+  const occupied = [];
   const offsets = [[14,-16],[14,18],[-14,-16],[-14,18],[0,-25],[0,27],[25,0],[-25,0],[28,-18],[-28,18]];
   ctx.font = (11 * dpr) + 'px Manrope, sans-serif';
   for (const item of items) {
