@@ -254,3 +254,30 @@ test('free-exploration controls are initialized only by the free-exploration wor
   elements['add-body'].onclick();
   assert.deepEqual([starts, restores, additions], [1, 1, 1]);
 });
+
+
+test('workspace initializer DOM contracts match the controls present on each page', () => {
+  const contracts = [
+    ['explore', 'src/workspaces/explore.js', 'explore/index.html'],
+    ['solar-system', 'src/workspaces/solar-system.js', 'solar-system/index.html'],
+    ['kepler', 'src/workspaces/kepler.js', 'kepler/index.html']
+  ];
+
+  for (const [workspace, modulePath, pagePath] of contracts) {
+    const moduleSource = read(modulePath);
+    const pageSource = read(pagePath);
+    const boundIds = [...moduleSource.matchAll(/\$\('([^']+)'\)/g)].map(([, id]) => id);
+    const pageIds = new Set([...pageSource.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id));
+    assert.ok(boundIds.length > 0, `${workspace} should declare workspace-owned DOM bindings`);
+    for (const id of boundIds) {
+      assert.ok(pageIds.has(id), `${workspace} page is missing #${id} used by ${modulePath}`);
+    }
+  }
+});
+
+test('shared entrypoint invokes exactly the initializer belonging to the resolved workspace', () => {
+  const source = read('src/main.js');
+  assert.match(source, /if\(workspaceMode==='free-exploration'\) initFreeExplorationWorkspace\(/);
+  assert.match(source, /if\(workspaceMode==='solar-system'\) initSolarSystemWorkspace\(/);
+  assert.match(source, /if\(workspaceMode==='kepler'\) initKeplerWorkspace\(/);
+});
