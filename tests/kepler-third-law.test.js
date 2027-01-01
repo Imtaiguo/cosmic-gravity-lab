@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateKeplerThirdLaw, buildKeplerThirdLawTable } from '../src/experiments/kepler-third-law.js';
+import { calculateKeplerThirdLaw, buildKeplerThirdLawTable, createKeplerPeriodMeasurement, advanceKeplerPeriodMeasurement } from '../src/experiments/kepler-third-law.js';
 import { resolveSceneTransition } from '../src/workspaces/scene-transition.js';
 
 const G = 4 * Math.PI ** 2;
@@ -52,4 +52,25 @@ test('Kepler workspace resolves the third-law scene independently', () => {
   assert.deepEqual(resolveSceneTransition('kepler3', registry), {
     type: 'kepler-third-law', sceneKey: 'kepler3'
   });
+});
+
+test('numerical period measurement detects one complete revolution across the angle wrap', () => {
+  let measurement = createKeplerPeriodMeasurement({ startTime: 0, x: 1, y: 0 });
+  for (let index = 1; index <= 1000; index += 1) {
+    const time = index / 1000;
+    const angle = 2 * Math.PI * time;
+    measurement = advanceKeplerPeriodMeasurement(measurement, {
+      time, x: Math.cos(angle), y: Math.sin(angle)
+    });
+  }
+  closeTo(measurement.measuredPeriodYears, 1, 1e-12);
+  assert.equal(measurement.measuredPeriodYears, 1);
+});
+
+test('numerical period tracker ignores duplicate or backwards timestamps and rejects invalid samples', () => {
+  const measurement = createKeplerPeriodMeasurement({ startTime: 2, x: 1, y: 0 });
+  assert.equal(advanceKeplerPeriodMeasurement(measurement, { time: 2, x: 1, y: 0 }), measurement);
+  assert.equal(advanceKeplerPeriodMeasurement(measurement, { time: 1, x: 1, y: 0 }), measurement);
+  assert.throws(() => createKeplerPeriodMeasurement({ x: 0, y: 0 }), RangeError);
+  assert.throws(() => advanceKeplerPeriodMeasurement(measurement, { time: 3, x: 0, y: 0 }), TypeError);
 });
