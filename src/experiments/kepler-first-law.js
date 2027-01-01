@@ -132,22 +132,37 @@ export const KEPLER_ORBIT_LABELS = Object.freeze({
  * Returned points are relative to the central body in the simulation's inertial XY plane.
  * This guide is geometric only; the planet itself remains numerically integrated.
  */
-export function calculateKeplerConicGuide(elements, { samples = 240 } = {}) {
+export function calculateKeplerConicGuide(elements, { samples = 240, maxRadiusFactor = 12 } = {}) {
   if (!elements || !Number.isFinite(elements.eccentricity) || !Number.isFinite(elements.angularMomentum)
     || !Number.isFinite(elements.mu) || elements.mu <= 0 || elements.angularMomentum <= 0
-    || !Number.isInteger(samples) || samples < 24) throw new RangeError('A valid Kepler orbit and at least 24 guide samples are required');
+    || !Number.isInteger(samples) || samples < 24 || !Number.isFinite(maxRadiusFactor) || maxRadiusFactor <= 1) {
+    throw new RangeError('A valid Kepler orbit, at least 24 guide samples and a radius factor greater than 1 are required');
+  }
   const e = elements.eccentricity, vector = elements.eccentricityVector;
   if (!vector || !Number.isFinite(vector.x) || !Number.isFinite(vector.y)) throw new TypeError('The eccentricity vector must have finite XY components');
   const p = elements.angularMomentum ** 2 / elements.mu;
+  const periapsis = p / (1 + e);
   const periapsisAngle = e > 1e-10 ? Math.atan2(vector.y, vector.x) : 0;
   let startAnomaly = -Math.PI, endAnomaly = Math.PI;
-  if (Math.abs(e - 1) <= 1e-5) { startAnomaly = -Math.PI + 0.035; endAnomaly = Math.PI - 0.035; }
-  else if (e > 1) { const asymptote = Math.acos(-1 / e) - 0.01; startAnomaly = -asymptote; endAnomaly = asymptote; }
+
+  // Open conics extend to infinity. Sampling arbitrarily close to their
+  // asymptotes makes the viewport fit dominated by almost-straight, distant
+  // tails, shrinking the physically interesting periapsis region to a point.
+  // Instead, show a symmetric, finite segment ending at a fixed multiple of q.
+  if (elements.type === 'parabolic' || e > 1) {
+    const targetRadius = periapsis * maxRadiusFactor;
+    const targetDenominator = p / targetRadius;
+    const cosine = Math.max(-1, Math.min(1, (targetDenominator - 1) / e));
+    const anomalyLimit = Math.acos(cosine);
+    startAnomaly = -anomalyLimit;
+    endAnomaly = anomalyLimit;
+  }
+
   const points = [];
   for (let index = 0; index <= samples; index += 1) {
     const anomaly = startAnomaly + (endAnomaly - startAnomaly) * index / samples;
     const denominator = 1 + e * Math.cos(anomaly);
-    if (denominator <= 1e-8) continue;
+    if (denominator <= 1e-10) continue;
     const radius = p / denominator, angle = periapsisAngle + anomaly;
     points.push({ x: radius * Math.cos(angle), y: radius * Math.sin(angle) });
   }

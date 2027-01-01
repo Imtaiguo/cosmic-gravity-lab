@@ -146,3 +146,22 @@ test('editable orbital elements rebuild physically consistent ellipse, parabola 
  const he=calculateKeplerElements(hyperbola.bodies,hyperbola.G);assert.equal(he.type,'hyperbolic');closeTo(he.semiMajorAxis,-1.5,1e-8);closeTo(he.eccentricity,1.4,1e-8);
  assert.throws(()=>buildKeplerStateFromElements({semiMajorAxisAu:1,eccentricity:1.2}),RangeError);
 });
+
+
+test('open conic guides stop at a useful finite radius instead of flattening at infinity', () => {
+  for (const [speedRatio, type] of [[Math.SQRT2, 'parabolic'], [1.6, 'hyperbolic']]) {
+    const state = buildKeplerInitialState({ speedRatio });
+    const elements = calculateKeplerElements(state.bodies, state.G);
+    const guide = calculateKeplerConicGuide(elements);
+    const radii = guide.points.map(point => Math.hypot(point.x, point.y));
+    const minimumRadius = Math.min(...radii);
+    const maximumRadius = Math.max(...radii);
+
+    assert.equal(guide.type, type);
+    closeTo(minimumRadius, elements.periapsis, 1e-8);
+    closeTo(maximumRadius / elements.periapsis, 12, 1e-8);
+    assert.ok(guide.points.length > 24);
+    assert.ok(guide.points.some((point, index) => index > 1
+      && Math.abs(point.y - guide.points[index - 1].y) > 1e-5));
+  }
+});
