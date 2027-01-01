@@ -17,7 +17,7 @@ import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './ex
 const queryScene=new URLSearchParams(window.location.search).get('scene');
 const requestedScene=queryScene||document.body.dataset.defaultScene||null;
 const { workspaceMode } = resolveWorkspaceContext({
- requestedScene: queryScene,
+ requestedScene,
  declaredWorkspace: document.body.dataset.workspace
 });
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
