@@ -236,3 +236,21 @@ test('Kepler controls are initialized by the Kepler workspace module', async () 
   assert.equal(applyCalls, 1);
   assert.equal(secondLawCalls, 1);
 });
+
+
+test('free-exploration controls are initialized only by the free-exploration workspace module', async () => {
+  const { initFreeExplorationWorkspace } = await import('../src/workspaces/explore.js');
+  const elements = Object.fromEntries(['stress-start', 'stress-restore', 'add-body'].map(id => [id, {}]));
+  let starts = 0, restores = 0, additions = 0;
+  const $ = id => elements[id];
+  initFreeExplorationWorkspace({
+    $,
+    startStressTest: () => starts++,
+    restoreStressTest: () => restores++,
+    addBodyAt: () => additions++
+  });
+  elements['stress-start'].onclick();
+  elements['stress-restore'].onclick();
+  elements['add-body'].onclick();
+  assert.deepEqual([starts, restores, additions], [1, 1, 1]);
+});
