@@ -3,7 +3,8 @@ export function initKeplerWorkspace({
   $,
   refreshKeplerPreview,
   applyKeplerControls,
-  applyKeplerSecondLawControls
+  applyKeplerSecondLawControls,
+  defaultSemiMajorAxisAu = 1
 }) {
   $('kepler2-radius').oninput = e => $('kepler2-radius-value').textContent = Number(e.target.value).toFixed(2) + ' AU';
   $('kepler2-speed').oninput = e => $('kepler2-speed-value').textContent = Number(e.target.value).toFixed(3) + '×';
@@ -18,7 +19,7 @@ export function initKeplerWorkspace({
     $('kepler-semi-major-input').disabled = parabolic;
     $('kepler-semi-major-input').placeholder = parabolic ? '∞（抛物线轨道）' : 'AU';
     if (!parabolic && !$('kepler-semi-major-input').value) {
-      $('kepler-semi-major-input').value = 1;
+      $('kepler-semi-major-input').value = defaultSemiMajorAxisAu || 1;
     }
     refreshKeplerPreview();
   };
