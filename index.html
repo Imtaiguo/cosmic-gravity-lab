@@ -11,6 +11,34 @@
 <link rel="stylesheet" href="src/styles/shared-components.css">
 </head>
 <body class="portal">
+<canvas class="deep-space-canvas" aria-hidden="true"></canvas>
+<div class="celestial-grid" aria-hidden="true"></div>
+<script>
+(() => {
+  const canvas = document.querySelector(".deep-space-canvas");
+  if (!canvas) return;
+  const context = canvas.getContext("2d", { alpha: true });
+  if (!context) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let width = 0, height = 0, pixelRatio = 1, scrollY = window.scrollY, frame = 0, layers = [];
+  const random = (seed) => { let value = seed >>> 0; return () => { value = (value * 1664525 + 1013904223) >>> 0; return value / 4294967296; }; };
+  function resize() {
+    width = window.innerWidth; height = window.innerHeight; pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * pixelRatio); canvas.height = Math.round(height * pixelRatio);
+    canvas.style.width = width + "px"; canvas.style.height = height + "px";
+    const density = Math.max(.65, Math.min(1.35, width / 1100));
+    layers = [{count:Math.round(155*density),speed:.018,size:[.28,.62],alpha:[.12,.34],seed:1701},{count:Math.round(76*density),speed:.052,size:[.42,.9],alpha:[.16,.43],seed:2903},{count:Math.round(24*density),speed:.105,size:[.65,1.2],alpha:[.2,.48],seed:4909}].map(layer => {
+      const rand=random(layer.seed); return {...layer,stars:Array.from({length:layer.count},()=>({x:rand()*width,y:rand()*height,r:layer.size[0]+rand()*(layer.size[1]-layer.size[0]),a:layer.alpha[0]+rand()*(layer.alpha[1]-layer.alpha[0]),tone:rand()}))};
+    }); draw();
+  }
+  function draw() {
+    frame=0; context.setTransform(pixelRatio,0,0,pixelRatio,0,0); context.clearRect(0,0,width,height);
+    for(let index=0;index<layers.length;index++){const layer=layers[index],offset=reduceMotion?0:scrollY*layer.speed;for(const star of layer.stars){const y=((star.y-offset)%(height+8)+height+8)%(height+8)-4,warm=star.tone>.965,icy=star.tone<.055;context.fillStyle=warm?`rgba(226,207,174,${star.a*.72})`:icy?`rgba(177,199,216,${star.a*.8})`:`rgba(218,226,234,${star.a})`;context.beginPath();context.arc(star.x,y,star.r,0,Math.PI*2);context.fill();if(index===2&&star.r>.95){context.fillStyle=`rgba(230,222,205,${star.a*.16})`;context.beginPath();context.arc(star.x,y,star.r*3.2,0,Math.PI*2);context.fill();}}}
+  }
+  function onScroll(){scrollY=window.scrollY;if(!frame)frame=requestAnimationFrame(draw);}
+  window.addEventListener("resize",resize,{passive:true}); window.addEventListener("scroll",onScroll,{passive:true}); resize();
+})();
+</script>
 <header class="portal-nav">
   <a class="portal-brand" href="./"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
   <a class="nav-caption" href="#learning-paths">EXPLORE THE LAB <span aria-hidden="true">↓</span></a>
@@ -103,11 +131,14 @@
         <span class="history-path-action">走进天文学发展史 <b aria-hidden="true">↗</b></span>
       </div>
       <div class="history-path-art" aria-hidden="true">
-        <span class="history-orbit history-orbit-a"></span>
-        <span class="history-orbit history-orbit-b"></span>
-        <span class="history-star history-star-a">✦</span>
-        <span class="history-star history-star-b">✧</span>
-        <span class="history-art-caption">A HUMAN STORY<br>UNDER THE STARS</span>
+        <svg class="history-scale-arc" viewBox="0 0 520 220" role="presentation" focusable="false">
+          <defs><linearGradient id="history-arc-gradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c8b18c" stop-opacity=".12"/><stop offset=".48" stop-color="#d8c8aa" stop-opacity=".72"/><stop offset="1" stop-color="#aab9c7" stop-opacity=".22"/></linearGradient></defs>
+          <path d="M8 178 C92 142 112 34 226 76 S363 172 510 26" fill="none" stroke="url(#history-arc-gradient)" stroke-width="1.4" stroke-dasharray="3 8"/>
+          <path d="M8 178 C92 142 112 34 226 76 S363 172 510 26" fill="none" stroke="#d9c8a7" stroke-opacity=".12" stroke-width="12" stroke-dasharray="1 11"/>
+          <circle cx="22" cy="171" r="5" fill="#d8c6a6" fill-opacity=".82"/><circle cx="226" cy="76" r="3" fill="#d8dfe2" fill-opacity=".78"/><circle cx="510" cy="26" r="2.5" fill="#d9dfe4" fill-opacity=".86"/>
+          <g fill="#cbd4dc" fill-opacity=".48"><circle cx="454" cy="44" r="1.3"/><circle cx="472" cy="17" r="1"/><circle cx="490" cy="53" r="1.1"/><circle cx="430" cy="12" r=".9"/><circle cx="500" cy="72" r=".8"/><circle cx="463" cy="81" r=".8"/></g>
+        </svg>
+        <span class="history-art-caption">EARTH · PLANETS · DISTANT GALAXIES</span>
       </div>
     </a>
 
