@@ -31,15 +31,15 @@ test("retired first-draft exhibition is removed and its styles remain responsive
   assert.match(styles, /@media\(max-width:760px\)/);
 });
 
-test("history timeline filters retain all required controls and accessible state", () => {
-  for (const filter of ['data-filter="all"', 'data-filter="ancient"', 'data-filter="revolution"', 'data-filter="mechanics"']) {
+test("history timeline filters retain all historical and modern controls with accessible state", () => {
+  for (const filter of ['data-filter="all"', 'data-filter="ancient"', 'data-filter="revolution"', 'data-filter="mechanics"', 'data-filter="modern"']) {
     assert.ok(landing.includes(filter), `missing timeline filter: ${filter}`);
   }
   assert.match(landing, /id="filter-empty"/);
 });
 
 
-test("people gallery includes six historically sourced portraits with attribution", () => {
+test("people gallery includes ten historically sourced portraits with attribution", () => {
   assert.equal((landing.match(/class="person-portrait-card"/g) || []).length, 10);
   assert.equal((landing.match(/<img src="https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//g) || []).length, 10);
   assert.equal((landing.match(/肖像来源 ↗/g) || []).length, 10);
@@ -62,7 +62,7 @@ test("each historical portrait has a distinct story entrance and a real destinat
 });
 
 
-test("people story introduction sits above the portrait grid and all six story links are explicit", () => {
+test("people story introduction sits above the portrait grid and all ten story links are explicit", () => {
   const introIndex = landing.indexOf('class="book-intro"');
   const galleryIndex = landing.indexOf('class="people-book"');
   assert.ok(introIndex >= 0 && galleryIndex > introIndex, "story introduction must precede portrait gallery");
