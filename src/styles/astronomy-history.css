@@ -192,3 +192,28 @@
   .people-section .person-portrait-copy{min-height:0}
   .people-section .person-portrait-copy p{min-height:0}
 }
+
+
+/* The modern chapters extend the timeline from classical mechanics into astrophysics and cosmology. */
+.era-card[hidden]{display:none}
+.era-modern .era-art{background:#0b1423}
+.art-stellar{background:radial-gradient(ellipse at 50% 55%,rgba(112,160,194,.2),transparent 65%),#0b1423}
+.spectrum-band{position:absolute;left:12%;right:12%;top:47%;height:28px;background:linear-gradient(90deg,#7650a8,#4c75c5,#63b7a7,#e4ca76,#d98a58);opacity:.72;filter:blur(1px)}
+.spectrum-star{position:absolute;top:18%;left:48%;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#fff8d8,#e9bd76 55%,transparent 72%);box-shadow:0 0 35px rgba(237,194,121,.6)}
+.spectrum-lines{position:absolute;left:25%;right:25%;top:35%;height:55%;border-left:2px solid rgba(236,228,201,.8);border-right:2px solid rgba(236,228,201,.5);background:repeating-linear-gradient(90deg,transparent 0 18%,rgba(240,224,183,.65) 18.5% 19%,transparent 19.5% 32%)}
+.art-relativity{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 58%,rgba(86,118,157,.25),transparent 60%),#0b1423}
+.spacetime-grid{position:absolute;inset:12%;background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(128,166,199,.28) 20px 21px),repeating-linear-gradient(90deg,transparent 0 19px,rgba(128,166,199,.28) 20px 21px);transform:perspective(180px) rotateX(58deg);border-radius:50%}
+.spacetime-well{position:absolute;left:35%;top:35%;width:30%;height:30%;border-radius:50%;background:radial-gradient(circle,#e8c27b 0 8%,rgba(213,166,93,.5) 24%,transparent 72%);box-shadow:0 0 34px rgba(213,166,93,.2)}
+.spacetime-orbit{position:absolute;width:68%;height:36%;border:1px solid rgba(225,197,143,.75);border-radius:50%;transform:rotate(-22deg)}
+.art-space-age{background:radial-gradient(ellipse at 45% 80%,rgba(65,116,166,.25),transparent 55%),#0b1423}
+.space-earth{position:absolute;left:12%;bottom:-35%;width:78%;height:75%;border-radius:50%;background:radial-gradient(circle at 40% 15%,#8bc3d1,#315f82 48%,#132a47 72%);box-shadow:0 -10px 35px rgba(109,180,208,.22)}
+.space-telescope{position:absolute;top:22%;left:43%;width:88px;height:17px;border:2px solid #c7ad7a;border-radius:3px;background:linear-gradient(90deg,#29394b,#c7ad7a,#29394b);transform:rotate(-24deg)}
+.space-telescope:before,.space-telescope:after{content:"";position:absolute;top:-8px;width:12px;height:29px;background:#b69b68}.space-telescope:before{left:-5px}.space-telescope:after{right:-5px}
+.space-star{position:absolute;right:20%;top:17%;color:#f0d39a;font-size:22px}
+.art-multimessenger{display:grid;place-items:center;background:radial-gradient(circle at 50% 50%,rgba(101,135,185,.22),transparent 60%),#0b1423}
+.wave{position:absolute;width:72%;height:36%;border:1px solid rgba(131,190,224,.7);border-radius:50%;transform:rotate(28deg)}
+.wave-a{transform:rotate(28deg) scaleX(.72)}.wave-b{transform:rotate(-28deg) scaleX(.72);border-color:rgba(226,190,125,.65)}
+.wave-core{width:20px;height:20px;border-radius:50%;background:#f1d08e;box-shadow:0 0 34px rgba(241,208,142,.7)}
+.people-section .people-portrait-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.people-section .people-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.people-section .people-portrait-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
