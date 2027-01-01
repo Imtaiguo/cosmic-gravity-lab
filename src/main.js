@@ -40,6 +40,7 @@ import { buildKeplerInitialState, buildKeplerStateFromElements, calculateKeplerE
 import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './experiments/kepler-second-law.js';
 import { calculateKeplerThirdLaw, buildKeplerThirdLawTable, createKeplerPeriodMeasurement, advanceKeplerPeriodMeasurement } from './experiments/kepler-third-law.js';
 import { initKeplerThirdLawWorkspace } from './workspaces/kepler-third-law.js';
+import { setHiddenIfPresent } from './workspaces/dom-helpers.js';
 const queryScene=new URLSearchParams(window.location.search).get('scene');
 const requestedScene=queryScene||document.body.dataset.defaultScene||null;
 const { workspaceMode } = resolveWorkspaceContext({
