@@ -34,10 +34,11 @@ test('homepage describes platform capabilities without fabricated usage metrics'
   assert.doesNotMatch(html, /\d+[万千]?用户|累计访问|在线实验人数/);
 });
 
-test('homepage responsive styles adapt the journey and feature sections', () => {
+test('homepage responsive styles adapt the two-path introduction and feature sections', () => {
   const css = read('../src/styles/portal.css');
-  assert.match(css, /\.journey-steps\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*1fr\)/s);
+  assert.match(css, /\.journey-heading\s*\{[^}]*max-width:\s*760px/s);
+  assert.match(css, /\.journey-heading p\s*\{[^}]*max-width:\s*700px/s);
   assert.match(css, /@media\s*\(max-width:\s*760px\)/);
-  assert.match(css, /\.journey-steps\s*\{[^}]*grid-template-columns:\s*1fr/s);
+  assert.match(css, /\.journey\s*\{[^}]*padding:\s*34px 0/s);
   assert.match(css, /\.platform-principles\s*\{[^}]*grid-template-columns:\s*1fr/s);
 });
