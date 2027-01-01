@@ -137,3 +137,13 @@ test('solar-system WebGL renderer uses the repository-local Three.js module', as
   assert.match(vendor, /Three\.js Authors/);
   assert.match(core, /Three\.js Authors/);
 });
+
+
+test('Kepler-only form handlers are guarded on shared non-Kepler pages', () => {
+  const source = read('src/main.js');
+  const explore = read('explore/index.html');
+  const solar = read('solar-system/index.html');
+  assert.doesNotMatch(explore, /id="kepler-eccentricity-input"/);
+  assert.doesNotMatch(solar, /id="kepler-eccentricity-input"/);
+  assert.match(source, /const keplerEccentricityInput=\$\('kepler-eccentricity-input'\);\s*if\(keplerEccentricityInput\)\{/);
+});
