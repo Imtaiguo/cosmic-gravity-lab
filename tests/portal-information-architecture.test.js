@@ -81,3 +81,15 @@ test("portal feature cards are translucent and no longer use opaque boxed panels
   assert.match(css, /\.system-card,\.system-card\.featured\{background:linear-gradient\(155deg,rgba\(16,19,22,\.48\)/);
   assert.match(css, /border-top:1px solid rgba\(177,190,199,\.2\)/);
 });
+
+
+test("homepage hero keeps its title clear and gives the central star a more natural finish", () => {
+  assert.doesNotMatch(html, /EXPLORE THE LAB/);
+  assert.match(css, /\.hero-copy::before\s*\{/);
+  assert.match(html, /transform="translate\(22 14\)"/);
+  assert.match(html, /gravity-star-texture/);
+  assert.match(html, /gravity-star-atmosphere/);
+  assert.match(html, /count:Math\.round\(320\*density\)/);
+  assert.match(html, /count:Math\.round\(150\*density\)/);
+  assert.match(html, /count:Math\.round\(44\*density\)/);
+});

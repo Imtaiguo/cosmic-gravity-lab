@@ -26,14 +26,14 @@
     width = window.innerWidth; height = window.innerHeight; pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * pixelRatio); canvas.height = Math.round(height * pixelRatio);
     canvas.style.width = width + "px"; canvas.style.height = height + "px";
-    const density = Math.max(.65, Math.min(1.35, width / 1100));
-    layers = [{count:Math.round(155*density),speed:.018,size:[.28,.62],alpha:[.12,.34],seed:1701},{count:Math.round(76*density),speed:.052,size:[.42,.9],alpha:[.16,.43],seed:2903},{count:Math.round(24*density),speed:.105,size:[.65,1.2],alpha:[.2,.48],seed:4909}].map(layer => {
+    const density = Math.max(.7, Math.min(1.4, width / 1100));
+    layers = [{count:Math.round(320*density),speed:.018,size:[.3,.7],alpha:[.16,.38],seed:1701},{count:Math.round(150*density),speed:.052,size:[.42,.92],alpha:[.2,.48],seed:2903},{count:Math.round(44*density),speed:.105,size:[.58,1.25],alpha:[.24,.56],seed:4909}].map(layer => {
       const rand=random(layer.seed); return {...layer,stars:Array.from({length:layer.count},()=>({x:rand()*width,y:rand()*height,r:layer.size[0]+rand()*(layer.size[1]-layer.size[0]),a:layer.alpha[0]+rand()*(layer.alpha[1]-layer.alpha[0]),tone:rand()}))};
     }); draw();
   }
   function draw() {
     frame=0; context.setTransform(pixelRatio,0,0,pixelRatio,0,0); context.clearRect(0,0,width,height);
-    for(let index=0;index<layers.length;index++){const layer=layers[index],offset=reduceMotion?0:scrollY*layer.speed;for(const star of layer.stars){const y=((star.y-offset)%(height+8)+height+8)%(height+8)-4,warm=star.tone>.965,icy=star.tone<.055;context.fillStyle=warm?`rgba(226,207,174,${star.a*.72})`:icy?`rgba(177,199,216,${star.a*.8})`:`rgba(218,226,234,${star.a})`;context.beginPath();context.arc(star.x,y,star.r,0,Math.PI*2);context.fill();if(index===2&&star.r>.95){context.fillStyle=`rgba(230,222,205,${star.a*.16})`;context.beginPath();context.arc(star.x,y,star.r*3.2,0,Math.PI*2);context.fill();}}}
+    for(let index=0;index<layers.length;index++){const layer=layers[index],offset=reduceMotion?0:scrollY*layer.speed;for(const star of layer.stars){const y=((star.y-offset)%(height+8)+height+8)%(height+8)-4,warm=star.tone>.965,icy=star.tone<.055;context.fillStyle=warm?`rgba(226,207,174,${star.a*.72})`:icy?`rgba(177,199,216,${star.a*.8})`:`rgba(218,226,234,${star.a})`;context.beginPath();context.arc(star.x,y,star.r,0,Math.PI*2);context.fill();if(index===2&&star.tone>.9){context.fillStyle=`rgba(230,222,205,${star.a*.24})`;context.beginPath();context.arc(star.x,y,star.r*3.8,0,Math.PI*2);context.fill();context.strokeStyle=`rgba(238,232,218,${star.a*.2})`;context.lineWidth=.45;context.beginPath();context.moveTo(star.x-star.r*2.8,y);context.lineTo(star.x+star.r*2.8,y);context.moveTo(star.x,y-star.r*2.8);context.lineTo(star.x,y+star.r*2.8);context.stroke();}}}
   }
   function onScroll(){scrollY=window.scrollY;if(!frame)frame=requestAnimationFrame(draw);}
   window.addEventListener("resize",resize,{passive:true}); window.addEventListener("scroll",onScroll,{passive:true}); resize();
@@ -41,7 +41,6 @@
 </script>
 <header class="portal-nav">
   <a class="portal-brand" href="./"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <a class="nav-caption" href="#learning-paths">EXPLORE THE LAB <span aria-hidden="true">↓</span></a>
 </header>
 <main>
   <section class="hero">
@@ -62,11 +61,25 @@
             <stop offset=".28" stop-color="#edc27b" stop-opacity=".72"/>
             <stop offset="1" stop-color="#c17a43" stop-opacity="0"/>
           </radialGradient>
-          <radialGradient id="gravity-star-core" cx=".34" cy=".3">
+          <radialGradient id="gravity-star-core" cx=".34" cy=".28" r=".78">
             <stop offset="0" stop-color="#fff9e9"/>
-            <stop offset=".42" stop-color="#e8c58c"/>
-            <stop offset="1" stop-color="#9b6541"/>
+            <stop offset=".28" stop-color="#e8c58c"/>
+            <stop offset=".58" stop-color="#b98755"/>
+            <stop offset=".82" stop-color="#654633"/>
+            <stop offset="1" stop-color="#292321"/>
           </radialGradient>
+          <radialGradient id="gravity-star-atmosphere" cx=".34" cy=".34" r=".7">
+            <stop offset=".72" stop-color="#e6bd7d" stop-opacity="0"/>
+            <stop offset=".88" stop-color="#e9c58b" stop-opacity=".2"/>
+            <stop offset=".96" stop-color="#f3d9a8" stop-opacity=".12"/>
+            <stop offset="1" stop-color="#d8a96e" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="gravity-star-texture" x="-8%" y="-8%" width="116%" height="116%">
+            <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="17" result="grain"/>
+            <feColorMatrix in="grain" type="saturate" values="0" result="mono-grain"/>
+            <feComponentTransfer in="mono-grain"><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+            <feBlend in="SourceGraphic" mode="soft-light"/>
+          </filter>
           <linearGradient id="gravity-track" x1="0" y1="1" x2="1" y2="0">
             <stop offset="0" stop-color="#8d9eae" stop-opacity="0"/>
             <stop offset=".34" stop-color="#c7d0d5" stop-opacity=".24"/>
@@ -78,6 +91,9 @@
             <stop offset=".5" stop-color="#c5c6bc" stop-opacity=".32"/>
             <stop offset="1" stop-color="#d9b77d" stop-opacity=".04"/>
           </linearGradient>
+                  <filter id="gravity-star-glow-filter" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="2.2"/>
+          </filter>
         </defs>
         <g class="gravity-contours" fill="none">
           <path d="M-35 95 C125 18 245 34 340 112 S520 208 795 82"/>
@@ -93,7 +109,7 @@
           <path d="M330 -35 C378 93 389 176 367 250 S343 414 398 555"/>
           <path d="M405 -30 C449 95 455 174 433 245 S412 406 462 550"/>
         </g>
-        <g class="gravity-tracks" fill="none" stroke="url(#gravity-track)">
+        <g class="gravity-tracks" transform="translate(22 14)" fill="none" stroke="url(#gravity-track)">
           <path d="M-35 468 C105 390 224 350 332 280 S505 135 802 145" stroke-width="2.2"/>
           <path d="M-45 418 C105 348 224 308 344 238 S526 92 804 93" stroke-width="1.5"/>
           <path d="M-30 515 C135 430 255 398 366 326 S542 190 810 202" stroke-width="1.2"/>
@@ -103,8 +119,10 @@
           <path d="M-20 30 C168 125 286 160 395 155 S593 65 800 10" stroke-width="1.1"/>
           <path d="M-20 70 C150 160 276 202 392 194 S590 111 805 52" stroke-width="1"/>
         </g>
-        <circle class="gravity-star-halo" cx="650" cy="245" r="190" fill="url(#gravity-star-glow)"/>
-        <circle class="gravity-star-core" cx="650" cy="245" r="105" fill="url(#gravity-star-core)"/>
+        <circle class="gravity-star-halo" cx="668" cy="258" r="196" fill="url(#gravity-star-glow)"/>
+        <circle class="gravity-star-core" cx="668" cy="258" r="105" fill="url(#gravity-star-core)" filter="url(#gravity-star-texture)"/>
+        <circle cx="668" cy="258" r="108" fill="url(#gravity-star-atmosphere)"/>
+        <path class="gravity-star-rim" d="M584 313 A105 105 0 0 0 625 354" fill="none" stroke="#e7bd7b" stroke-opacity=".24" stroke-width="1.1" filter="url(#gravity-star-glow-filter)"/>
         <path class="gravity-star-rim" d="M568 178 A105 105 0 0 1 748 168" fill="none" stroke="#fff0cf" stroke-opacity=".42" stroke-width="1.5"/>
         <circle class="gravity-body gravity-body-one" cx="408" cy="326" r="5.5"/>
         <circle class="gravity-body gravity-body-two" cx="500" cy="113" r="4"/>
