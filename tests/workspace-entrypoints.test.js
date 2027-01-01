@@ -121,8 +121,8 @@ test('solar-system and Kepler workspaces expose only their own scenes', async ()
 
 test('scene list is rendered from the active workspace policy', () => {
   const source = read('src/main.js');
+  assert.match(source, /resolveWorkspaceContext\(\{/);
   assert.match(source, /workspaceMode==='free-exploration'\?getFreeExplorationScenes\(scenes\):getWorkspaceScenes\(workspaceMode,scenes\)/);
-  assert.match(source, /requestedScene==='solar'\?'solar-system':\['kepler','kepler2'\]\.includes\(requestedScene\)\?'kepler':document\.body\.dataset\.workspace\|\|'free-exploration'/);
 });
 
 
