@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="沿着人类仰望星空的足迹，探索天文学如何一步步改变我们对宇宙的认识。">
+<meta name="description" content="沿着人类仰望星空的足迹，走进天文学的历史，也走近那些改变宇宙观的人。">
 <title>天文学发展史 · Cosmic Gravity Lab</title>
 <link rel="stylesheet" href="../src/styles/design-tokens.css">
 <link rel="stylesheet" href="../src/styles/shared-components.css">
@@ -22,9 +22,9 @@
       <span class="history-eyebrow"><i></i> A JOURNEY THROUGH HUMANITY'S COSMIC STORY</span>
       <p class="hero-overline">COSMIC HISTORY · 天文学发展史</p>
       <h1>我们如何<br><em>认识宇宙</em></h1>
-      <p class="hero-description">从古代文明记录第一颗星辰，到望远镜凝视遥远星系。沿着人类探索天空的足迹，重新走过那些改变宇宙观的时刻。</p>
-      <a class="history-primary" href="#timeline">开启时间之旅 <span aria-hidden="true">↓</span></a>
-      <span class="hero-footnote">一段跨越数千年的探索 · 从仰望，到理解</span>
+      <p class="hero-description">从最初抬头辨认星辰，到用数学理解行星的运动。人类认识宇宙的故事，始于一代代人不曾停止的仰望。</p>
+      <a class="history-primary" href="#timeline">翻开历史 <span aria-hidden="true">↓</span></a>
+      <span class="hero-footnote">先沿着时间走一遍，再去认识那些走进星空的人。</span>
     </div>
     <div class="cosmic-dial" aria-hidden="true">
       <span class="dial-orbit orbit-one"></span><span class="dial-orbit orbit-two"></span><span class="dial-orbit orbit-three"></span>
@@ -35,68 +35,75 @@
   </section>
 
   <section class="history-intro" aria-labelledby="intro-title">
-    <div><span class="section-kicker">A STORY OF DISCOVERY</span><h2 id="intro-title">每一次仰望，<br>都让宇宙变得不同。</h2></div>
-    <p>天文学并不是一套从一开始就完整的知识。它来自长期观测、数学推演、技术革新，也来自一代代人对旧解释的追问。沿着时间前进，看看人类如何一次次改变自己对天空的理解。</p>
+    <div><span class="section-kicker">A STORY OF DISCOVERY</span><h2 id="intro-title">先看看我们走过的路，<br>再听听路上的人。</h2></div>
+    <p>这段历史有自己的时间与脉络：每一种宇宙图景，都曾是当时的人们依据观测与思考给出的认真回答。我们先走进一个个时代，理解那些答案从何而来；随后，再走近提出问题、寻找答案的人。</p>
   </section>
 
   <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
-    <div class="section-heading"><div><span class="section-kicker">THE GRAND TIMELINE</span><h2 id="timeline-title">穿越天文学的历史长河</h2><p>选择一个时代，沿着关键发现进入对应的历史章节。</p></div><span class="timeline-count">数千年 · 持续探索</span></div>
+    <div class="section-heading"><div><span class="section-kicker">PART I · THROUGH THE AGES</span><h2 id="timeline-title">穿越天文学的历史长河</h2><p>沿着时间前进。每一个时代，都有它仰望天空的方式。</p></div><span class="timeline-count">六个时代 · 一段漫长旅程</span></div>
     <div class="era-filters" role="group" aria-label="按历史阶段筛选">
       <button class="era-filter is-active" type="button" data-filter="all" aria-pressed="true">全部时代</button>
       <button class="era-filter" type="button" data-filter="ancient" aria-pressed="false">古代观测</button>
       <button class="era-filter" type="button" data-filter="revolution" aria-pressed="false">观念革命</button>
-      <button class="era-filter" type="button" data-filter="modern" aria-pressed="false">现代天文学</button>
-      <button class="era-filter" type="button" data-filter="space" aria-pressed="false">太空时代</button>
+      <button class="era-filter" type="button" data-filter="mechanics" aria-pressed="false">天体力学</button>
     </div>
     <div class="timeline-track" id="timeline-track">
       <article class="era-card era-ancient" data-era="ancient">
         <div class="era-art art-ancient"><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-horizon"></span><span class="art-observatory"></span></div>
-        <div class="era-meta"><span>01 / ANCIENT SKY</span><span>远古—古代</span></div>
-        <h3><a class="era-title-link" href="ancient-sky/">仰望星空的文明</a></h3><p>历法、星表与天象记录：不同文明如何把天空变成可以理解的秩序？</p>
-        <a href="ancient-sky/" class="era-link">探索这一时代 <span>↗</span></a>
+        <div class="era-meta"><span>01 / THE FIRST SKY</span><span>远古文明—古代</span></div>
+        <h3>仰望星空的文明</h3><p>在没有望远镜的年代，人们为什么开始记录日月星辰？天空怎样走进历法、农事与生活？</p>
+        <a href="#rooms-in-progress" class="era-link">探索这一时代 <span>↗</span></a>
       </article>
       <article class="era-card era-ancient" data-era="ancient">
         <div class="era-art art-geocentric"><span class="geo-ring ring-a"></span><span class="geo-ring ring-b"></span><span class="geo-earth"></span><span class="geo-dot"></span></div>
-        <div class="era-meta"><span>02 / GEOCENTRIC MODEL</span><span>古典时代—中世纪</span></div>
-        <h3>地心宇宙的秩序</h3><p>从古希腊几何模型到托勒密体系，人们如何解释行星复杂的视运动？</p>
-        <a href="ancient-sky/" class="era-link">探索这一时代 <span>↗</span></a>
+        <div class="era-meta"><span>02 / THE GEOCENTRIC ORDER</span><span>古典时代—中世纪</span></div>
+        <h3>地心宇宙的秩序</h3><p>为什么地球看起来静止不动？托勒密如何用本轮与均轮，为行星的复杂运动建立秩序？</p>
+        <a href="#rooms-in-progress" class="era-link">探索这一时代 <span>↗</span></a>
       </article>
       <article class="era-card era-revolution" data-era="revolution">
         <div class="era-art art-heliocentric"><span class="helio-orbit orbit-a"></span><span class="helio-orbit orbit-b"></span><span class="helio-sun"></span><span class="helio-earth"></span></div>
-        <div class="era-meta"><span>03 / HELIOCENTRIC REVOLUTION</span><span>16—17世纪</span></div>
-        <h3>日心说与观念革命</h3><p>哥白尼提出新体系，伽利略带来望远镜证据，宇宙中心的位置被重新思考。</p>
-        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+        <div class="era-meta"><span>03 / A NEW CENTER</span><span>16世纪</span></div>
+        <h3>哥白尼与日心说革命</h3><p>一个大胆的设想如何改变宇宙的中心？日心说从纸上的模型，逐渐走进科学争论。</p>
+        <a href="#rooms-in-progress" class="era-link">探索这一时代 <span>↗</span></a>
       </article>
       <article class="era-card era-revolution" data-era="revolution">
+        <div class="era-art art-telescope"><span class="telescope-moon"></span><span class="telescope-tube"></span><span class="telescope-star">✦</span></div>
+        <div class="era-meta"><span>04 / SEEING THE INVISIBLE</span><span>17世纪初</span></div>
+        <h3>伽利略与望远镜</h3><p>当望远镜第一次指向天空，月球、木星与金星带来了哪些令人惊讶的新证据？</p>
+        <a href="#rooms-in-progress" class="era-link">探索这一时代 <span>↗</span></a>
+      </article>
+      <article class="era-card era-mechanics" data-era="mechanics">
         <div class="era-art art-kepler"><span class="kepler-sun"></span><span class="kepler-ellipse"></span><span class="kepler-planet"></span><span class="kepler-focus"></span></div>
-        <div class="era-meta"><span>04 / CELESTIAL MECHANICS</span><span>17世纪</span></div>
-        <h3>开普勒与牛顿</h3><p>椭圆轨道、行星运动定律与万有引力，天体运动逐渐拥有统一的数学解释。</p>
-        <a href="../kepler/" class="era-link">进入开普勒实验室 <span>↗</span></a>
+        <div class="era-meta"><span>05 / THE HARMONY OF ORBITS</span><span>17世纪</span></div>
+        <h3>开普勒与行星运动</h3><p>面对精密的火星观测数据，开普勒为何最终放弃圆轨道？行星运动规律如何浮现？</p>
+        <a href="#rooms-in-progress" class="era-link">探索这一时代 <span>↗</span></a>
       </article>
-      <article class="era-card era-modern" data-era="modern">
-        <div class="era-art art-modern"><span class="modern-galaxy"></span><span class="modern-star"></span><span class="modern-glow"></span></div>
-        <div class="era-meta"><span>05 / MODERN ASTRONOMY</span><span>18—20世纪</span></div>
-        <h3>走向星系与时空</h3><p>恒星、星系、相对论与宇宙膨胀：人类发现太阳系只是浩瀚宇宙的一隅。</p>
-        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
-      </article>
-      <article class="era-card era-space" data-era="space">
-        <div class="era-art art-space"><span class="space-planet"></span><span class="space-satellite"></span><span class="space-beam"></span></div>
-        <div class="era-meta"><span>06 / SPACE AGE</span><span>20世纪至今</span></div>
-        <h3>走出地球，凝望深空</h3><p>人造卫星、载人航天与空间望远镜，让探索从地面观测延伸到宇宙深处。</p>
-        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+      <article class="era-card era-mechanics" data-era="mechanics">
+        <div class="era-art art-newton"><span class="newton-orbit"></span><span class="newton-sun"></span><span class="newton-moon"></span></div>
+        <div class="era-meta"><span>06 / ONE LAW FOR HEAVEN AND EARTH</span><span>17世纪后期</span></div>
+        <h3>牛顿与万有引力</h3><p>地上的落体与天上的月亮，为什么能够遵循同一套规律？引力如何连接天地？</p>
+        <a href="#rooms-in-progress" class="era-link">探索这一时代 <span>↗</span></a>
       </article>
     </div>
     <p class="timeline-hint"><span aria-hidden="true">←</span> 在时间长河中横向浏览 <span aria-hidden="true">→</span></p>
     <p class="filter-empty" id="filter-empty" hidden>这个筛选条件下暂时没有展项。</p>
+    <div class="rooms-note" id="rooms-in-progress"><span class="section-kicker">THE EXHIBITIONS ARE BEING REWRITTEN</span><p>这些展厅正在重新编写。我们会从第一个时代重新开始，把每一段历史的来处、发展与转折慢慢讲清楚。</p></div>
   </section>
 
-  <section class="exhibition-section" id="exhibitions">
-    <div class="section-heading"><div><span class="section-kicker">ENTER THE EXHIBITION</span><h2>从一个问题，走进一段历史</h2><p>第一个展厅已经开放。更多历史故事、原始资料与互动模型，也会在这里慢慢展开。</p></div><span class="exhibition-note">展厅正在逐步建设</span></div>
-    <div class="exhibition-grid">
-      <article class="exhibition-card exhibition-featured"><div class="exhibition-visual visual-geocentric"><span>EARTH</span><i></i></div><div class="exhibition-copy"><span class="exhibition-tag">历史展厅 · 已开放</span><h3>如果地球是宇宙中心？</h3><p>走进地心体系，理解古人如何用本轮与均轮解释行星逆行。</p><a class="exhibition-open" href="ancient-sky/">进入展厅 <span>↗</span></a></div></article>
-      <article class="exhibition-card"><div class="exhibition-visual visual-kepler"><span>KEPLER</span><i></i></div><div class="exhibition-copy"><span class="exhibition-tag">科学发现 · 筹备中</span><h3>圆形轨道为何不够？</h3><p>从第谷的观测资料出发，追寻开普勒发现椭圆轨道的过程。</p><span class="exhibition-status">史料与实验设计中</span></div></article>
-      <article class="exhibition-card"><div class="exhibition-visual visual-newton"><span>GRAVITY</span><i></i></div><div class="exhibition-copy"><span class="exhibition-tag">科学思想 · 筹备中</span><h3>地上的苹果与天上的月亮</h3><p>探索牛顿如何尝试用同一套引力规律理解地面与天体运动。</p><span class="exhibition-status">互动模型建设中</span></div></article>
+  <section class="people-section" id="people" aria-labelledby="people-title">
+    <div class="people-heading"><div><span class="section-kicker">PART II · THE PEOPLE BEHIND THE STARS</span><h2 id="people-title">群星之间：那些改变宇宙的人</h2><p>走过历史的长河，再与那些曾经仰望星空的人相遇。</p></div><span class="people-mark" aria-hidden="true">✧</span></div>
+    <div class="people-book">
+      <div class="book-intro"><span>THE HUMAN STORY</span><p>宇宙不会主动向人类解释自己。于是，有人记录，有人怀疑，有人计算，也有人愿意用一生追寻一个答案。</p><small>翻开人物篇，听听他们自己的故事。</small></div>
+      <div class="people-list">
+        <article class="person-entry"><span class="person-index">I</span><div><h3>托勒密</h3><p>他试着为肉眼所见的天空，建立一套可以计算的秩序。</p></div><span class="person-era">古典时代</span></article>
+        <article class="person-entry"><span class="person-index">II</span><div><h3>哥白尼</h3><p>他重新摆放宇宙中的位置，让地球不再居于故事中央。</p></div><span class="person-era">文艺复兴</span></article>
+        <article class="person-entry"><span class="person-index">III</span><div><h3>第谷·布拉赫</h3><p>在望远镜出现以前，他用耐心与精密仪器留下了珍贵的星空记录。</p></div><span class="person-era">16世纪</span></article>
+        <article class="person-entry"><span class="person-index">IV</span><div><h3>伽利略</h3><p>他把一架望远镜指向天空，让熟悉的天穹显露出陌生的一面。</p></div><span class="person-era">17世纪</span></article>
+        <article class="person-entry"><span class="person-index">V</span><div><h3>开普勒</h3><p>他不肯放过观测与理论之间微小的误差，直到椭圆轨道浮现。</p></div><span class="person-era">17世纪</span></article>
+        <article class="person-entry"><span class="person-index">VI</span><div><h3>牛顿</h3><p>他寻找一种共同的解释，让地上的运动与天上的运行彼此相连。</p></div><span class="person-era">17世纪</span></article>
+      </div>
     </div>
+    <p class="people-footnote">人物故事将独立展开。这里先留下名字，等我们准备好，再一页一页讲述他们的人生。</p>
   </section>
 
   <section class="history-bridge">
