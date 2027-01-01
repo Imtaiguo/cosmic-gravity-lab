@@ -1,6 +1,7 @@
 import { GravitySystem } from './physics/system.js';
 import { scenes } from './scenes.js';
 import { FREE_EXPLORATION_SCENE_KEYS, getFreeExplorationScenes, getWorkspaceScenes, resolveStartupScene } from './workspaces/scene-policy.js';
+import { resolveWorkspaceContext } from './workspaces/context.js';
 import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 import { nextViewMode } from './view/mode.js';
 import { zoom2DScale } from './view/zoom.js';
@@ -15,7 +16,10 @@ import { buildKeplerInitialState, buildKeplerStateFromElements, calculateKeplerE
 import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './experiments/kepler-second-law.js';
 const queryScene=new URLSearchParams(window.location.search).get('scene');
 const requestedScene=queryScene||document.body.dataset.defaultScene||null;
-const workspaceMode=requestedScene==='solar'?'solar-system':['kepler','kepler2'].includes(requestedScene)?'kepler':document.body.dataset.workspace||'free-exploration';
+const { workspaceMode } = resolveWorkspaceContext({
+ requestedScene: queryScene,
+ declaredWorkspace: document.body.dataset.workspace
+});
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 let system,initialSnapshot,running=false,selectedId=null,activeScene='binary',trails=new Map(),lastFrame=0,accumulator=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},bodySizeScale=1.35,camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
 let dt=.008,stressRestore=null,simulationEpoch=null,keplerExperiment={semiMajorAxisAu:1,eccentricity:0,orientationDeg:0,periapsisAu:1},keplerTrailSampleInterval=1/365.25/500;
