@@ -159,9 +159,28 @@ test('open conic guides stop at a useful finite radius instead of flattening at 
 
     assert.equal(guide.type, type);
     closeTo(minimumRadius, elements.periapsis, 1e-8);
-    closeTo(maximumRadius / elements.periapsis, 12, 1e-8);
+    closeTo(maximumRadius / elements.periapsis, 3, 1e-8);
     assert.ok(guide.points.length > 24);
     assert.ok(guide.points.some((point, index) => index > 1
       && Math.abs(point.y - guide.points[index - 1].y) > 1e-5));
+  }
+});
+
+
+test('open-orbit auto-fit keeps the periapsis planet visibly separated from the central focus', () => {
+  for (const [parameters, expectedType] of [
+    [{ eccentricity: 1, periapsisAu: 3 }, 'parabolic'],
+    [{ semiMajorAxisAu: -5, eccentricity: 1.25 }, 'hyperbolic']
+  ]) {
+    const state = buildKeplerStateFromElements(parameters);
+    const elements = calculateKeplerElements(state.bodies, state.G);
+    const central = state.bodies.find(body => body.id === 'central-star');
+    const planet = state.bodies.find(body => body.id === 'test-planet');
+    const fit = calculateKeplerViewTransform(elements, central, 1200, 700);
+    const separationOnScreen = Math.hypot(planet.x - central.x, planet.y - central.y) * fit.scale;
+
+    assert.equal(elements.type, expectedType);
+    assert.ok(separationOnScreen >= 50,
+      'periapsis separation should occupy a visible portion of the canvas');
   }
 });
