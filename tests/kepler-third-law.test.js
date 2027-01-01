@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calculateKeplerThirdLaw, buildKeplerThirdLawTable } from '../src/experiments/kepler-third-law.js';
+import { resolveSceneTransition } from '../src/workspaces/scene-transition.js';
+
+const G = 4 * Math.PI ** 2;
+const closeTo = (actual, expected, tolerance = 1e-10) => {
+  assert.ok(Math.abs(actual - expected) <= tolerance,
+    `expected ${actual} to be within ${tolerance} of ${expected}`);
+};
+
+test('Kepler third law gives one Julian year for a one-AU orbit around one solar mass', () => {
+  const result = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 1, satelliteMass: 0, G });
+  closeTo(result.periodYears, 1);
+  closeTo(result.ratio, 1);
+  closeTo(result.theoreticalRatio, 1);
+  closeTo(result.relativeError, 0);
+});
+
+test('orbital period scales with the three-halves power of semi-major axis', () => {
+  const oneAu = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, satelliteMass: 1e-12, G });
+  const twoAu = calculateKeplerThirdLaw({ semiMajorAxisAu: 2, satelliteMass: 1e-12, G });
+  closeTo(twoAu.periodYears / oneAu.periodYears, Math.sqrt(8));
+  closeTo(twoAu.ratio, oneAu.ratio);
+});
+
+test('a larger central mass shortens the period while preserving the two-body ratio', () => {
+  const oneMass = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 1, satelliteMass: 1e-12, G });
+  const twoMass = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 2, satelliteMass: 1e-12, G });
+  closeTo(twoMass.periodYears / oneMass.periodYears, Math.sqrt((1 + 1e-12) / (2 + 1e-12)));
+  closeTo(oneMass.ratio, oneMass.theoreticalRatio);
+  closeTo(twoMass.ratio, twoMass.theoreticalRatio);
+  assert.notEqual(oneMass.ratio, twoMass.ratio);
+});
+
+test('third-law comparison table contains consistent values for every requested orbit', () => {
+  const rows = buildKeplerThirdLawTable({ axesAu: [0.5, 1, 2, 4], centralMass: 1, satelliteMass: 0, G });
+  assert.deepEqual(rows.map(row => row.semiMajorAxisAu), [0.5, 1, 2, 4]);
+  for (const row of rows) closeTo(row.ratio, 1);
+  closeTo(rows[3].periodYears / rows[1].periodYears, 8);
+});
+
+test('third-law calculation rejects non-physical inputs and malformed comparison axes', () => {
+  assert.throws(() => calculateKeplerThirdLaw({ semiMajorAxisAu: 0 }), RangeError);
+  assert.throws(() => calculateKeplerThirdLaw({ centralMass: -1 }), RangeError);
+  assert.throws(() => buildKeplerThirdLawTable({ axesAu: [] }), RangeError);
+  assert.throws(() => buildKeplerThirdLawTable({ axesAu: [1, Number.NaN] }), RangeError);
+});
+
+test('Kepler workspace resolves the third-law scene independently', () => {
+  const registry = { kepler3: { name: 'Kepler III', bodies: [] } };
+  assert.deepEqual(resolveSceneTransition('kepler3', registry), {
+    type: 'kepler-third-law', sceneKey: 'kepler3'
+  });
+});
