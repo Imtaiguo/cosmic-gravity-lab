@@ -10,7 +10,7 @@ const closeTo = (actual, expected, tolerance = 1e-10) => {
 };
 
 test('Kepler third law gives one Julian year for a one-AU orbit around one solar mass', () => {
-  const result = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 1, satelliteMass: 0, G });
+  const result = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 1, satelliteMass: 1e-12, G });
   closeTo(result.periodYears, 1);
   closeTo(result.ratio, 1);
   closeTo(result.theoreticalRatio, 1);
