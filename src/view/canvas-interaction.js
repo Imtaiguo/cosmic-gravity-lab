@@ -1,9 +1,11 @@
+import { zoom2DScale } from './zoom.js';
+
 /** Bind canvas pointer, wheel, pointer-lock, and keyboard navigation. */
 export function bindCanvasInteractions({
   canvas, wrap, webglStage, $, getViewMode, getCamera, setCamera,
   getCamera3d, getOrbit, setOrbit, getBodySizeScale, setBodySizeScale,
   getSolarRenderer, cameraTarget, cameraBasis, selectAt,
-  unlockTargetFollow, draw, toggleRun, toast
+  unlockTargetFollow, setTargetFollowDistance, draw, toggleRun, toast
 }) {
   const movementKeys = new Set();
   let drag = null;
@@ -100,7 +102,7 @@ export function bindCanvasInteractions({
     if (getViewMode() === '3d') {
       const camera3d = getCamera3d();
       camera3d.distance = Math.max(.08, Math.min(500, camera3d.distance * (event.deltaY < 0 ? .88 : 1.14)));
-      if (typeof unlockTargetFollow.setDistance === 'function') unlockTargetFollow.setDistance(camera3d.distance);
+      setTargetFollowDistance(camera3d.distance);
     } else {
       setBodySizeScale(zoom2DScale(getBodySizeScale(), event.deltaY));
     }
