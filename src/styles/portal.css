@@ -109,3 +109,61 @@
   .gravity-tracks path:nth-child(3){animation-delay:-11s}
   @keyframes gravity-drift{from{stroke-dashoffset:0}to{stroke-dashoffset:34}}
 }
+
+
+/* Deep-space atmosphere: layered stars and a restrained Milky Way glow behind the gravity field. */
+.hero{
+  position:relative;
+  isolation:isolate;
+  min-height:470px;
+  background:transparent;
+}
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.hero::before{
+  z-index:-1;
+  opacity:.72;
+  background-image:
+    radial-gradient(1.2px 1.2px at 7% 18%,rgba(235,239,242,.78) 50%,transparent 100%),
+    radial-gradient(1px 1px at 15% 72%,rgba(202,218,232,.62) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 23% 34%,rgba(245,225,190,.7) 50%,transparent 100%),
+    radial-gradient(1px 1px at 31% 83%,rgba(220,229,238,.58) 50%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 39% 13%,rgba(239,233,219,.72) 50%,transparent 100%),
+    radial-gradient(1px 1px at 47% 58%,rgba(199,216,232,.58) 50%,transparent 100%),
+    radial-gradient(1.6px 1.6px at 55% 26%,rgba(246,229,198,.76) 50%,transparent 100%),
+    radial-gradient(1px 1px at 63% 77%,rgba(214,224,235,.6) 50%,transparent 100%),
+    radial-gradient(1.2px 1.2px at 72% 12%,rgba(235,239,242,.7) 50%,transparent 100%),
+    radial-gradient(1px 1px at 81% 52%,rgba(213,222,232,.58) 50%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 91% 29%,rgba(245,225,190,.7) 50%,transparent 100%),
+    radial-gradient(1px 1px at 96% 84%,rgba(210,224,238,.58) 50%,transparent 100%),
+    radial-gradient(ellipse at 78% 48%,rgba(72,96,126,.12),transparent 44%);
+  background-size:100% 100%;
+}
+.hero::after{
+  z-index:-1;
+  inset:7% -12% 2% 34%;
+  opacity:.56;
+  transform:rotate(-13deg);
+  background:
+    radial-gradient(ellipse at 52% 48%,rgba(173,151,123,.14),transparent 22%),
+    radial-gradient(ellipse at 58% 52%,rgba(91,119,151,.13),transparent 39%),
+    radial-gradient(ellipse at 42% 43%,rgba(116,132,151,.09),transparent 48%),
+    linear-gradient(104deg,transparent 12%,rgba(166,157,143,.035) 36%,rgba(154,174,192,.09) 49%,rgba(173,151,123,.045) 61%,transparent 84%);
+  filter:blur(17px);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
+}
+.hero-copy,
+.hero-gravity-art{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:760px){
+  .hero{min-height:0}
+  .hero::after{inset:0 -30% 24% 8%;opacity:.48}
+  .hero::before{opacity:.58}
+}
