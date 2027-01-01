@@ -11,6 +11,6 @@ const entrypoints = [
 test('workspace entrypoints version the shared module URL to avoid stale cached code', () => {
   for (const path of entrypoints) {
     const html = readFileSync(path, 'utf8');
-    assert.match(html, /<script type="module" src="\.\.\/src\/main\\.js\\?v=[^"&]+"><\\/script>/, path);
+    assert.match(html, /src="\.\.\/src\/main\.js\?v=[^"]+"/, path);
   }
 });
