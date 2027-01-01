@@ -42,3 +42,20 @@ test('homepage responsive styles adapt the two-path introduction and feature sec
   assert.match(css, /\.journey\s*\{[^}]*padding:\s*34px 0/s);
   assert.match(css, /\.platform-principles\s*\{[^}]*grid-template-columns:\s*1fr/s);
 });
+
+test('homepage hero uses a restrained gravitational field composition and a quiet outlined entry', () => {
+  const html = read('../index.html');
+  const css = read('../src/styles/portal.css');
+  const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('</section>', html.indexOf('<section class="hero">')));
+  assert.match(hero, /天体运动 · 引力模拟实验/);
+  assert.match(hero, /让引力，<em>看得见。<\/em>/);
+  assert.match(hero, /hero-gravity-art/);
+  assert.match(hero, /gravity-contours/);
+  assert.match(hero, /gravity-star-core/);
+  assert.match(hero, /开始自由探索/);
+  assert.match(hero, /无需预备知识 · 选择一个空间即可开始/);
+  assert.doesNotMatch(hero, /EXPLORE · EXPERIMENT · UNDERSTAND|hero-orbit|planet-b/);
+  assert.match(css, /\.primary-link\s*\{[^}]*border-radius:\s*3px/s);
+  assert.match(css, /\.hero-gravity-art\s*\{[^}]*margin-right:\s*-100px/s);
+  assert.match(css, /\.gravity-contours\s*\{[^}]*stroke-opacity:\s*\.12/s);
+});
