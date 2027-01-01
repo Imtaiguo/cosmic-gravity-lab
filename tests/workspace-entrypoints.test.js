@@ -122,7 +122,7 @@ test('solar-system and Kepler workspaces expose only their own scenes', async ()
 test('scene list is rendered from the active workspace policy', () => {
   const source = read('src/main.js');
   assert.match(source, /workspaceMode==='free-exploration'\?getFreeExplorationScenes\(scenes\):getWorkspaceScenes\(workspaceMode,scenes\)/);
-  assert.match(source, /requestedScene==='solar'\?'solar-system':\['kepler','kepler2'\]\.includes\(requestedScene\)\?'kepler':document\.body\.dataset\.workspace\|\|'free-exploration'/);
+  assert.match(source, /resolveWorkspaceContext\(\{/);
 });
 
 
@@ -180,4 +180,26 @@ test('workspace context resolves explicit scene overrides without coupling works
     workspaceMode: 'free-exploration',
     requestedScene: null
   });
+});
+
+
+test('workspace context resolves explicit scene overrides and page defaults', async () => {
+  const { resolveWorkspaceContext } = await import('../src/workspaces/context.js');
+
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: 'solar',
+    declaredWorkspace: 'free-exploration'
+  }), { workspaceMode: 'solar-system', requestedScene: 'solar' });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: 'kepler2',
+    declaredWorkspace: 'solar-system'
+  }), { workspaceMode: 'kepler', requestedScene: 'kepler2' });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: null,
+    declaredWorkspace: 'solar-system'
+  }), { workspaceMode: 'solar-system', requestedScene: null });
+  assert.deepEqual(resolveWorkspaceContext({
+    requestedScene: null,
+    declaredWorkspace: null
+  }), { workspaceMode: 'free-exploration', requestedScene: null });
 });
