@@ -85,7 +85,8 @@ test("the four modern eras have individual exhibition destinations", () => {
 
 
 test("the four modern era cards display real, attributed images", () => {
-  const modernCards = landing.slice(landing.indexOf("07 / THE LANGUAGE OF STARLIGHT"), landing.indexOf("</section>", landing.indexOf("07 / THE LANGUAGE OF STARLIGHT")));
+  const modernStart = landing.indexOf('<article class="era-card era-modern"');
+  const modernCards = landing.slice(modernStart, landing.indexOf("</section>", modernStart));
   const imageSources = [
     "fraunhofer2.jpg",
     "hubble-lrg3757-potw1151a-med.jpg",
