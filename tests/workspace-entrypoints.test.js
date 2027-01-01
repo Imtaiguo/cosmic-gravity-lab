@@ -48,6 +48,14 @@ test('Kepler laboratory opens its own interactive workspace with both law panels
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
 });
 
+test('Kepler simulation inspector remains visible and reports selected-body properties without editing the experiment state', () => {
+  const source = read('src/main.js');
+  assert.match(source, /root\.className='inspector-readonly'/);
+  assert.match(source, /properties=\[\['质量',b\.mass\]/);
+  assert.match(source, /请通过上方实验面板调整轨道参数/);
+  assert.match(source, /activeScene==='kepler'\|\|activeScene==='kepler2'/);
+});
+
 test('Kepler workspace styles do not suppress the law experiment panels', () => {
   const css = read('src/styles/kepler.css');
   assert.doesNotMatch(css, /#kepler-lab-panel[^}]*display\s*:\s*none/i);
