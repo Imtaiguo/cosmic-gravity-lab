@@ -89,7 +89,7 @@ function drawPlanet(ctx, body, point, radius, dpr, hovered) {
   }
 }
 function placeLabels(ctx, items, width, height, dpr) {
-  const occupied = [];
+  const occupied = items.map(item => ({ left:item.point.x-item.radius-3*dpr, right:item.point.x+item.radius+3*dpr, top:item.point.y-item.radius-3*dpr, bottom:item.point.y+item.radius+3*dpr }));
   const offsets = [[14,-16],[14,18],[-14,-16],[-14,18],[0,-25],[0,27],[25,0],[-25,0],[28,-18],[-28,18]];
   ctx.font = (11 * dpr) + 'px Manrope, sans-serif';
   for (const item of items) {
@@ -173,6 +173,11 @@ export function drawSolarSystem2D({
     const dx=tip.x-item.point.x,dy=tip.y-item.point.y,len=Math.hypot(dx,dy)||1;
     ctx.strokeStyle='rgba(215,232,250,.6)';ctx.lineWidth=1*dpr;ctx.beginPath();ctx.moveTo(item.point.x,item.point.y);ctx.lineTo(item.point.x+dx/len*12*dpr,item.point.y+dy/len*12*dpr);ctx.stroke();
   }
+  const oneAu = worldToScreen(sun.x+1,sun.y,sun.z||0), sunScreen = worldToScreen(sun.x,sun.y,sun.z||0);
+  const scaleLength = Math.hypot(oneAu.x-sunScreen.x,oneAu.y-sunScreen.y);
+  const scaleX = 18*dpr, scaleY = h-18*dpr;
+  ctx.strokeStyle='rgba(210,229,248,.82)';ctx.lineWidth=1.4*dpr;ctx.beginPath();ctx.moveTo(scaleX,scaleY);ctx.lineTo(scaleX+scaleLength,scaleY);ctx.moveTo(scaleX,scaleY-4*dpr);ctx.lineTo(scaleX,scaleY+4*dpr);ctx.moveTo(scaleX+scaleLength,scaleY-4*dpr);ctx.lineTo(scaleX+scaleLength,scaleY+4*dpr);ctx.stroke();
+  ctx.fillStyle='#a9bfd8';ctx.font=(9*dpr)+'px Manrope,sans-serif';ctx.fillText('1 AU · 压缩映射示意',scaleX,scaleY-7*dpr);
   if(zoom<.55){
     roundedRect(ctx,14*dpr,h-48*dpr,190*dpr,30*dpr,8*dpr);ctx.fillStyle='rgba(5,13,27,.78)';ctx.fill();
     ctx.fillStyle='#c5d8ed';ctx.font=(10*dpr)+'px Manrope,sans-serif';ctx.fillText('内行星群 · 放大查看细节',24*dpr,h-29*dpr);
