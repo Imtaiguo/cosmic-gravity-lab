@@ -20,5 +20,5 @@ export function initKeplerThirdLawWorkspace({ $, applyControls }) {
       massValue.textContent = formatMass(value);
     }
   };
-  $('kepler3-apply').onclick = applyControls;
+  $('kepler3-apply').onclick = () => applyControls({ centralMass: Number(massInput.value) });
 }
