@@ -5,18 +5,18 @@ import { readFileSync, existsSync } from "node:fs";
 const landing = readFileSync(new URL("../astronomy-history/index.html", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../src/styles/astronomy-history.css", import.meta.url), "utf8");
 
-test("history landing page presents six distinct chronological eras", () => {
-  for (const title of ["仰望星空的文明", "地心宇宙的秩序", "哥白尼与日心说革命", "伽利略与望远镜", "开普勒与行星运动", "牛顿与万有引力"]) {
+test("history landing page presents ten distinct chronological eras", () => {
+  for (const title of ["仰望星空的文明", "地心宇宙的秩序", "哥白尼与日心说革命", "伽利略与望远镜", "开普勒与行星运动", "牛顿与万有引力", "星光的秘密：天体物理学的诞生", "时空革命：相对论与膨胀宇宙", "走出地球：空间时代与黑洞探索", "多信使宇宙：现代天文学"]) {
     assert.ok(landing.includes(title), `missing era: ${title}`);
   }
-  assert.equal((landing.match(/class="era-card /g) || []).length, 6);
-  assert.equal((landing.match(/class="era-link"/g) || []).length, 6);
-  assert.equal((landing.match(/>探索这一时代 <span>/g) || []).length, 6);
+  assert.equal((landing.match(/class="era-card /g) || []).length, 10);
+  assert.equal((landing.match(/class="era-link"/g) || []).length, 10);
+  assert.equal((landing.match(/>探索这一时代 <span>/g) || []).length, 10);
 });
 
 test("people stories are a separate second part, not a duplicate exhibition grid", () => {
   assert.match(landing, /PART II · THE PEOPLE BEHIND THE STARS/);
-  for (const person of ["托勒密", "哥白尼", "第谷·布拉赫", "伽利略", "开普勒", "牛顿"]) {
+  for (const person of ["托勒密", "哥白尼", "第谷·布拉赫", "伽利略", "开普勒", "牛顿", "阿尔伯特·爱因斯坦", "埃德温·哈勃", "史蒂芬·霍金", "薇拉·鲁宾"]) {
     assert.ok(landing.includes(person), `missing historical figure: ${person}`);
   }
   assert.match(landing, /id="people"/);
@@ -40,9 +40,9 @@ test("history timeline filters retain all required controls and accessible state
 
 
 test("people gallery includes six historically sourced portraits with attribution", () => {
-  assert.equal((landing.match(/class="person-portrait-card"/g) || []).length, 6);
-  assert.equal((landing.match(/<img src="https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//g) || []).length, 6);
-  assert.equal((landing.match(/肖像来源 ↗/g) || []).length, 6);
+  assert.equal((landing.match(/class="person-portrait-card"/g) || []).length, 10);
+  assert.equal((landing.match(/<img src="https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\//g) || []).length, 10);
+  assert.equal((landing.match(/肖像来源 ↗/g) || []).length, 10);
   assert.match(landing, /非本人时代画像/);
   assert.match(styles, /\.people-portrait-grid/);
   assert.match(styles, /\.person-portrait-card:hover/);
@@ -50,8 +50,8 @@ test("people gallery includes six historically sourced portraits with attributio
 
 
 test("each historical portrait has a distinct story entrance and a real destination page", () => {
-  const people = ["ptolemy", "copernicus", "tycho-brahe", "galileo", "kepler", "newton"];
-  assert.equal((landing.match(/class="person-story-link"/g) || []).length, 6);
+  const people = ["ptolemy", "copernicus", "tycho-brahe", "galileo", "kepler", "newton", "einstein", "edwin-hubble", "stephen-hawking", "vera-rubin"];
+  assert.equal((landing.match(/class="person-story-link"/g) || []).length, 10);
   for (const slug of people) {
     const page = new URL("../astronomy-history/people/" + slug + "/index.html", import.meta.url);
     assert.equal(existsSync(page), true, "missing story doorway for " + slug);
@@ -66,8 +66,19 @@ test("people story introduction sits above the portrait grid and all six story l
   const introIndex = landing.indexOf('class="book-intro"');
   const galleryIndex = landing.indexOf('class="people-book"');
   assert.ok(introIndex >= 0 && galleryIndex > introIndex, "story introduction must precede portrait gallery");
-  assert.equal((landing.match(/走进他的故事 <span aria-hidden="true">↗<\/span>/g) || []).length, 6);
+  assert.equal((landing.match(/走进他的故事 <span aria-hidden="true">↗<\/span>/g) || []).length, 10);
   assert.match(styles, /\.people-section \.book-intro\{[\s\S]*?margin:30px auto 24px/);
   assert.match(styles, /\.people-section \.person-portrait\{height:176px\}/);
   assert.match(styles, /\.people-section \.person-portrait-copy>a\.person-story-link/);
+});
+
+
+test("the four modern eras have individual exhibition destinations", () => {
+  const eras = ["stellar-astrophysics", "relativity-expanding-universe", "space-age-black-holes", "multimessenger-astronomy"];
+  for (const slug of eras) {
+    const page = new URL("../astronomy-history/eras/" + slug + "/index.html", import.meta.url);
+    assert.equal(existsSync(page), true, "missing era room for " + slug);
+    assert.ok(landing.includes('href="./eras/' + slug + '/"'), "missing era link for " + slug);
+  }
+  assert.match(landing, /data-filter="modern"/);
 });
