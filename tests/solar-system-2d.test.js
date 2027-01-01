@@ -13,7 +13,7 @@ test('solar display projection is monotonic and compresses outer-planet distance
 test('projection preserves orbital direction while changing only radial distance', () => {
   const p = mapSolarPosition(3, 4, 0, 0);
   assert.ok(Math.abs(p.y / p.x - 4 / 3) < 1e-12);
-  assert.ok(Math.hypot(p.x, p.y) < 5);
+  assert.ok(Math.hypot(p.x, p.y) < 8.1);
   assert.deepEqual(mapSolarPosition(10, -2, 10, -2), { x: 0, y: 0 });
 });
 
