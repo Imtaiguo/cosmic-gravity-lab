@@ -59,7 +59,7 @@ test('Kepler simulation inspector remains visible and reports selected-body prop
   assert.match(source, /function refreshKeplerPreview\(\)/);
   assert.match(source, /drawKeplerPreviewGuide\(\)/);
   assert.match(source, /当前模拟尚未改变/);
-  assert.match(source, /kepler-semi-major-input','kepler-orientation-input','kepler-periapsis-input/);
+  assert.match(source, /initKeplerWorkspace\(\{/);
   assert.match(source, /activeScene==='kepler'\|\|activeScene==='kepler2'/);
 });
 
@@ -145,7 +145,7 @@ test('Kepler-only form handlers are guarded on shared non-Kepler pages', () => {
   const solar = read('solar-system/index.html');
   assert.doesNotMatch(explore, /id="kepler-eccentricity-input"/);
   assert.doesNotMatch(solar, /id="kepler-eccentricity-input"/);
-  assert.match(source, /const keplerEccentricityInput=\$\('kepler-eccentricity-input'\);\s*if\(keplerEccentricityInput\)\{/);
+  assert.match(source, /if\(workspaceMode==='kepler'\) initKeplerWorkspace/);
 });
 
 
@@ -202,4 +202,37 @@ test('workspace context resolves explicit scene overrides and page defaults', as
     requestedScene: null,
     declaredWorkspace: null
   }), { workspaceMode: 'free-exploration', requestedScene: null });
+});
+
+
+test('Solar System controls are initialized only by the Solar System workspace module', async () => {
+  const { initSolarSystemWorkspace } = await import('../src/workspaces/solar-system.js');
+  const elements = Object.fromEntries(['ephemeris-date', 'load-ephemeris'].map(id => [id, {}]));
+  let loads = 0;
+  const $ = id => elements[id];
+  initSolarSystemWorkspace({ $, loadOrbitalScene: () => loads++ });
+  assert.match(elements['ephemeris-date'].value, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(elements['load-ephemeris'].textContent, '加载太阳系');
+  elements['load-ephemeris'].onclick();
+  elements['ephemeris-date'].onchange();
+  assert.equal(loads, 2);
+});
+
+test('Kepler controls are initialized by the Kepler workspace module', async () => {
+  const { initKeplerWorkspace } = await import('../src/workspaces/kepler.js');
+  const ids = ['kepler2-radius','kepler2-radius-value','kepler2-speed','kepler2-speed-value','kepler2-apply','kepler-eccentricity-input','kepler-periapsis-field','kepler-semi-major-input','kepler-orientation-input','kepler-periapsis-input','kepler-preset','kepler-apply'];
+  const elements = Object.fromEntries(ids.map(id => [id, { value: id === 'kepler-preset' ? 'parabolic' : '1' }]));
+  let previewCalls = 0, applyCalls = 0, secondLawCalls = 0;
+  const $ = id => elements[id];
+  initKeplerWorkspace({ $, refreshKeplerPreview: () => previewCalls++, applyKeplerControls: () => applyCalls++, applyKeplerSecondLawControls: () => secondLawCalls++ });
+  elements['kepler-preset'].onchange({ target: { value: 'parabolic' } });
+  assert.equal(elements['kepler-semi-major-input'].disabled, true);
+  assert.equal(elements['kepler-periapsis-field'].hidden, false);
+  elements['kepler-eccentricity-input'].oninput({ target: { value: '0.4' } });
+  assert.equal(elements['kepler-semi-major-input'].disabled, false);
+  assert.equal(previewCalls, 2);
+  elements['kepler-apply'].onclick();
+  elements['kepler2-apply'].onclick();
+  assert.equal(applyCalls, 1);
+  assert.equal(secondLawCalls, 1);
 });
