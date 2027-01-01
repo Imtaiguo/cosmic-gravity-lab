@@ -3,6 +3,7 @@ import { bindSceneFileControls } from './ui/scene-file-controls.js';
 import { bindViewModeControls } from './ui/view-mode-controls.js';
 import { bindEntityListControls } from './ui/entity-list-controls.js';
 import { bindInspectorControls } from './ui/inspector-controls.js';
+import { bootstrapApplication } from './app/bootstrap.js';
 import { createSceneRuntime, restoreSceneRuntime, restoreSceneForReset, captureSceneBaseline } from './workspaces/scene-lifecycle.js';
 import { scenes } from './scenes.js';
 import { FREE_EXPLORATION_SCENE_KEYS, getFreeExplorationScenes, getWorkspaceScenes, resolveStartupScene } from './workspaces/scene-policy.js';
@@ -422,4 +423,31 @@ bindEntityListControls({
  onBodySelect:id=>{selectedId=id;renderBodyList();renderInspector();draw();}
 });
 bindInspectorControls({root:$('inspector'),onApply:applySelectedBodyEdits,onDelete:deleteSelectedBody});
-const startupScene=resolveStartupScene(requestedScene,scenes);loadScene(startupScene);lastBodyCount=system.bodies.length;try{const saved=requestedScene?null:parseSavedScene(localStorage.getItem('cosmic-gravity-lab-scene'),FREE_EXPLORATION_SCENE_KEYS);if(saved){loadScene(saved.sceneKey);installSceneRuntimeState(restoreSceneRuntime(saved.snapshot));if(sceneRuntime.activeScene==='kepler2')resetKeplerSweepHistory(system.time);selectedId=system.bodies[0]?.id||null;$('g-control').value=system.G;$('soft-control').value=system.softening;$('g-value').textContent=system.G.toFixed(2);$('soft-value').textContent=system.softening.toFixed(1);$('collision-control').checked=system.collision;renderBodyList();renderInspector();updateMetrics();}}catch(error){console.warn('Saved scene could not be restored:',error);}window.addEventListener('resize',resize);resize();requestAnimationFrame(animate);
+function restoreSavedStartupScene(){
+ try{
+  const saved=requestedScene?null:parseSavedScene(localStorage.getItem('cosmic-gravity-lab-scene'),FREE_EXPLORATION_SCENE_KEYS);
+  if(saved){
+   loadScene(saved.sceneKey);
+   installSceneRuntimeState(restoreSceneRuntime(saved.snapshot));
+   if(sceneRuntime.activeScene==='kepler2')resetKeplerSweepHistory(system.time);
+   selectedId=system.bodies[0]?.id||null;
+   $('g-control').value=system.G;$('soft-control').value=system.softening;
+   $('g-value').textContent=system.G.toFixed(2);$('soft-value').textContent=system.softening.toFixed(1);
+   $('collision-control').checked=system.collision;
+   renderBodyList();renderInspector();updateMetrics();
+  }
+ }catch(error){console.warn('Saved scene could not be restored:',error);}
+}
+bootstrapApplication({
+ requestedScene,
+ scenes,
+ resolveStartupScene,
+ loadScene,
+ restoreSavedScene:restoreSavedStartupScene,
+ onReady:()=>{
+  lastBodyCount=system.bodies.length;
+  window.addEventListener('resize',resize);
+  resize();
+  requestAnimationFrame(animate);
+ }
+});
