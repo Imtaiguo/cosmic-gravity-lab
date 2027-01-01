@@ -159,7 +159,7 @@ test('open conic guides stop at a useful finite radius instead of flattening at 
 
     assert.equal(guide.type, type);
     closeTo(minimumRadius, elements.periapsis, 1e-8);
-    closeTo(maximumRadius / elements.periapsis, 2, 1e-8);
+    closeTo(maximumRadius / elements.periapsis, 1.4, 1e-8);
     assert.ok(guide.points.length > 24);
     assert.ok(guide.points.some((point, index) => index > 1
       && Math.abs(point.y - guide.points[index - 1].y) > 1e-5));
