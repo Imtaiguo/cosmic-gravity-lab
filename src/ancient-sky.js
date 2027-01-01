@@ -23,6 +23,7 @@ if (canvas && context) {
     pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     width = Math.max(280, rect.width);
     height = width / 1.55;
+    trail = [];
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     canvas.style.height = height + "px";
