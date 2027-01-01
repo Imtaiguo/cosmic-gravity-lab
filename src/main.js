@@ -11,7 +11,7 @@ import { buildStressScene } from './performance/stress-scene.js';
 import { buildPlanetaryReadout } from './data/planetary-data.js';
 import { TargetFollowController } from './view/target-follow.js';
 import { rebuildSimulationAtTime, playbackAccumulatorDelta, playbackStepSize } from './view/time-control.js';
-import { buildKeplerInitialState, calculateKeplerElements, KEPLER_ORBIT_LABELS } from './experiments/kepler-first-law.js';
+import { buildKeplerInitialState, calculateKeplerElements, calculateKeplerConicGuide, KEPLER_ORBIT_LABELS } from './experiments/kepler-first-law.js';
 import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './experiments/kepler-second-law.js';
 const queryScene=new URLSearchParams(window.location.search).get('scene');
 const requestedScene=queryScene||document.body.dataset.defaultScene||null;
@@ -247,6 +247,16 @@ function restoreStressTest(){
  if(saved.viewMode==='3d'){viewMode='3d';activate3D();$('view-mode').textContent='切换 2D';}else{viewMode='2d';deactivate3D();$('view-mode').textContent='切换 3D';}
  trails=saved.trails;renderSceneList();renderBodyList();renderInspector();updateMetrics();draw();toast('已恢复压力测试前的场景');
 }
+function drawKeplerConicGuide(){
+ if(activeScene!=='kepler'||viewMode!=='2d')return;
+ const central=system.bodies.find(body=>body.id==='central-star');if(!central)return;
+ const guide=calculateKeplerConicGuide(calculateKeplerElements(system.bodies,system.G));if(guide.points.length<2)return;
+ ctx.save();ctx.beginPath();guide.points.forEach((point,index)=>{const p=worldToScreen(central.x+point.x,central.y+point.y,central.z||0);if(index===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+ ctx.strokeStyle='rgba(116,190,235,.62)';ctx.lineWidth=1.35*(devicePixelRatio||1);ctx.setLineDash([7*(devicePixelRatio||1),5*(devicePixelRatio||1)]);ctx.stroke();ctx.setLineDash([]);
+ const focus=worldToScreen(central.x,central.y,central.z||0);ctx.fillStyle='#ffd166';ctx.beginPath();ctx.arc(focus.x,focus.y,3.5*(devicePixelRatio||1),0,Math.PI*2);ctx.fill();
+ if(guide.secondFocus){const second=worldToScreen(central.x+guide.secondFocus.x,central.y+guide.secondFocus.y,central.z||0);ctx.fillStyle='#8fc9ef';ctx.beginPath();ctx.arc(second.x,second.y,3*(devicePixelRatio||1),0,Math.PI*2);ctx.fill();ctx.font=(10*(devicePixelRatio||1))+'px Manrope,sans-serif';ctx.fillText('第二焦点',second.x+7,second.y-7);}
+ ctx.restore();
+}
 function drawKeplerSectors(){
  if(activeScene!=='kepler2'||viewMode!=='2d'||!kepler2SectorDuration)return;
  const central=system.bodies.find(body=>body.id==='central-star');
@@ -264,7 +274,7 @@ function drawKeplerSectors(){
 }
 function draw(){if(viewMode==='3d'&&solarRenderer){solarRenderer.render(system.bodies,camera3d,orbit,selectedId,trails,$('trail-control').checked,$('labels-control').checked);return;}if(!canvas.width||!canvas.height)return;const w=canvas.width,h=canvas.height,sun=system.bodies.find(b=>b.id==='sun'||b.type==='star');ctx.clearRect(0,0,w,h);const bg=ctx.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,Math.max(w,h)*.72);bg.addColorStop(0,'#102039');bg.addColorStop(.58,'#0a1424');bg.addColorStop(1,'#070d18');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);for(const s of stars){ctx.globalAlpha=s.a;ctx.fillStyle='#c9e2ff';ctx.beginPath();ctx.arc(s.x*w,s.y*h,s.r*(devicePixelRatio||1),0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
 if($('gravity-control').checked&&system.bodies.length<45){ctx.strokeStyle='rgba(114,215,232,.10)';ctx.lineWidth=1;for(let i=0;i<system.bodies.length;i++)for(let j=i+1;j<system.bodies.length;j++){const a=worldToScreen(system.bodies[i].x,system.bodies[i].y,system.bodies[i].z),b=worldToScreen(system.bodies[j].x,system.bodies[j].y,system.bodies[j].z);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
-drawKeplerSectors();if($('trail-control').checked)for(const b of system.bodies){const arr=trails.get(b.id)||[];if(arr.length<2)continue;ctx.beginPath();arr.forEach((p,i)=>{const s=worldToScreen(p.x,p.y,p.z);if(i===0)ctx.moveTo(s.x,s.y);else ctx.lineTo(s.x,s.y);});ctx.strokeStyle=b.color+'88';ctx.lineWidth=1.25*(devicePixelRatio||1);ctx.stroke();}
+drawKeplerConicGuide();drawKeplerSectors();if($('trail-control').checked)for(const b of system.bodies){const arr=trails.get(b.id)||[];if(arr.length<2)continue;ctx.beginPath();arr.forEach((p,i)=>{const s=worldToScreen(p.x,p.y,p.z);if(i===0)ctx.moveTo(s.x,s.y);else ctx.lineTo(s.x,s.y);});ctx.strokeStyle=b.color+'88';ctx.lineWidth=1.25*(devicePixelRatio||1);ctx.stroke();}
 for(const b of sortBodiesByDepth(system.bodies)){const p=worldToScreen(b.x,b.y,b.z);if(viewMode==='3d'&&!p.visible)continue;const r=Math.max(viewMode==='3d'?4:2.5,viewMode==='3d'?b.radius*p.focal/Math.max(p.depth,.0001):b.radius*bodySizeScale)*(devicePixelRatio||1);if($('vector-control').checked){ctx.strokeStyle=b.color+'bb';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.x,p.y);const tip=worldToScreen(b.x+b.vx*16,b.y+b.vy*16,(b.z||0)+(b.vz||0)*16);ctx.lineTo(tip.x,tip.y);ctx.stroke();}const glow=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r*3.3);glow.addColorStop(0,b.color+'66');glow.addColorStop(1,b.color+'00');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(p.x,p.y,r*3.3,0,Math.PI*2);ctx.fill();if(viewMode==='3d'&&sun&&b.id!=='sun'){const sp=worldToScreen(sun.x,sun.y,sun.z),lx=sp.x-p.x,ly=sp.y-p.y,ll=Math.hypot(lx,ly)||1,g=ctx.createRadialGradient(p.x+lx/ll*r*.28,p.y+ly/ll*r*.28,r*.03,p.x-lx/ll*r*.35,p.y-ly/ll*r*.35,r*1.25);g.addColorStop(0,'#ffffff');g.addColorStop(.22,b.color);g.addColorStop(.7,b.color);g.addColorStop(1,'#101827');ctx.fillStyle=g;}else ctx.fillStyle=b.color;ctx.beginPath();ctx.arc(p.x,p.y,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ffffff99';ctx.lineWidth=1;ctx.stroke();if(b.id===selectedId){ctx.strokeStyle='#eaf8ff';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(p.x,p.y,r+7,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);}if($('labels-control').checked){ctx.font=(11*(devicePixelRatio||1))+'px Manrope, sans-serif';ctx.fillStyle='#d9e6f5';ctx.fillText(b.name,p.x+r+6,p.y-r-5);}}}
 function recordTrails(){const max=Number($('trail-length').value);for(const b of system.bodies){const arr=trails.get(b.id)||[];arr.push({x:b.x,y:b.y,z:b.z||0});if(arr.length>max)arr.splice(0,arr.length-max);trails.set(b.id,arr);}}
 let lastBodyCount=0;
