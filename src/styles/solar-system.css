@@ -1,0 +1,9 @@
+/* Solar System workspace presentation. Shared controller hooks remain in the DOM
+   for compatibility; this page exposes the controls relevant to solar-system work. */
+.workspace-home-link{color:#9fc5df;text-decoration:none;font-size:11px;padding:6px 9px;border:1px solid #263a52;border-radius:7px;background:#101a2a}
+.workspace-home-link:hover{color:#e7f4ff;border-color:#54718f}
+.stress-panel,.left-panel>.panel-section.compact{display:none!important}
+#kepler-lab-panel,#kepler-second-law-panel{display:none!important}
+.canvas-hint{font-size:0}
+.canvas-hint::after{content:"太阳系三维观察 · 拖动旋转视角 · 滚轮调整距离 · 可使用自由漫游";font-size:9px}
+@media(max-width:760px){.left-panel{display:block}.left-panel>.panel-section{border-right:0}}

@@ -19,9 +19,19 @@ test('existing simulator is preserved under the free exploration workspace', () 
   assert.match(explore, /id="body-list"/);
 });
 
-test('solar system entry opens the existing solar simulation directly', () => {
+test('solar system is a standalone interactive workspace with the existing simulation controls', () => {
   const page = read('solar-system/index.html');
-  assert.match(page, /\.\.\/explore\/\?scene=solar/);
+  assert.match(page, /data-default-scene="solar"/);
+  assert.match(page, /data-workspace="solar-system"/);
+  assert.match(page, /src\/styles\/main\.css/);
+  assert.match(page, /src\/styles\/solar-system\.css/);
+  assert.match(page, /id="webgl-stage"/);
+  assert.match(page, /id="view-mode"/);
+  assert.match(page, /id="ephemeris-date"/);
+  assert.match(page, /id="body-info"/);
+  assert.match(page, /id="target-follow-ui"/);
+  assert.match(page, /src="\.\.\/src\/main\.js"/);
+  assert.doesNotMatch(page, /\.\.\/explore\/\?scene=solar/);
 });
 
 test('Kepler laboratory landing page has one entry action, with law switching inside the lab', () => {
@@ -85,5 +95,5 @@ test('solar-system and Kepler workspaces expose only their own scenes', async ()
 test('scene list is rendered from the active workspace policy', () => {
   const source = read('src/main.js');
   assert.match(source, /workspaceMode==='free-exploration'\?getFreeExplorationScenes\(scenes\):getWorkspaceScenes\(workspaceMode,scenes\)/);
-  assert.match(source, /requestedScene==='solar'\?'solar-system':\['kepler','kepler2'\]\.includes\(requestedScene\)\?'kepler':'free-exploration'/);
+  assert.match(source, /requestedScene==='solar'\?'solar-system':\['kepler','kepler2'\]\.includes\(requestedScene\)\?'kepler':document\.body\.dataset\.workspace\|\|'free-exploration'/);
 });
