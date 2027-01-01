@@ -1,0 +1,41 @@
+name: 历史与科学内容任务
+description: 提出人物传记、时代展厅、科学资料或史料核查任务
+title: "[内容] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请优先提供可追溯来源。区分史料、后世研究和现代科学解释；不确定内容请标注待核实。
+  - type: textarea
+    id: goal
+    attributes:
+      label: 任务目标
+      description: 希望完成什么内容？面向哪个页面或主题？
+      placeholder: 补充开普勒人物页的生平与研究经历……
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 内容范围
+      description: 包含什么、不包含什么？
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 已有资料来源
+      description: 请提供书籍、论文、博物馆/大学/专业机构页面等链接；没有也可以说明。
+  - type: textarea
+    id: questions
+    attributes:
+      label: 待核实问题与争议
+      description: 哪些事实尚不确定？是否存在不同学术解释？
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      description: 怎样判断任务完成？
+    validations:
+      required: true
