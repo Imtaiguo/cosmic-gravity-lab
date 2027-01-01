@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('homepage presents all three independent workspaces with valid entry links', () => {
+  const html = read('../index.html');
+  for (const [label, href] of [
+    ['自由探索', 'explore/'],
+    ['太阳系探索', 'solar-system/'],
+    ['开普勒定律实验室', 'kepler/']
+  ]) {
+    assert.ok(html.includes(`href="${href}"`), `Missing homepage entry for ${label}`);
+    assert.ok(html.includes(label), `Missing workspace name: ${label}`);
+  }
+});
+
+test('homepage explains a simple exploration workflow', () => {
+  const html = read('../index.html');
+  assert.match(html, /id="journey-title"/);
+  assert.match(html, /选择探索空间/);
+  assert.match(html, /操作与观察/);
+  assert.match(html, /发现运动规律/);
+});
+
+test('homepage describes platform capabilities without fabricated usage metrics', () => {
+  const html = read('../index.html');
+  assert.match(html, /物理驱动/);
+  assert.match(html, /交互观察/);
+  assert.match(html, /实验探索/);
+  assert.doesNotMatch(html, /\d+[万千]?用户|累计访问|在线实验人数/);
+});
+
+test('homepage responsive styles adapt the journey and feature sections', () => {
+  const css = read('../src/styles/portal.css');
+  assert.match(css, /\.journey-steps\s*\{[^}]*grid-template-columns:\s*repeat\(3,\s*1fr\)/s);
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(css, /\.journey-steps\s*\{[^}]*grid-template-columns:\s*1fr/s);
+  assert.match(css, /\.platform-principles\s*\{[^}]*grid-template-columns:\s*1fr/s);
+});

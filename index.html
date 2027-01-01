@@ -4,39 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="一个由自由探索、太阳系探索与开普勒定律实验组成的交互式宇宙实验平台。">
+<meta name="description" content="一个交互式宇宙实验平台：自由构建引力系统、探索太阳系，并通过开普勒实验理解轨道运动。">
 <title>Cosmic Gravity Lab · 宇宙引力实验室</title>
-<link rel="stylesheet" href="src/styles/design-tokens.css"><link rel="stylesheet" href="src/styles/portal.css"><link rel="stylesheet" href="src/styles/shared-components.css">
+<link rel="stylesheet" href="src/styles/design-tokens.css">
+<link rel="stylesheet" href="src/styles/portal.css">
+<link rel="stylesheet" href="src/styles/shared-components.css">
 </head>
 <body class="portal">
 <header class="portal-nav">
   <a class="portal-brand" href="./"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <span class="nav-caption">AN INTERACTIVE UNIVERSE</span>
+  <a class="nav-caption" href="#workspaces">EXPLORE THE LAB <span aria-hidden="true">↓</span></a>
 </header>
 <main>
   <section class="hero">
     <div class="hero-copy">
       <span class="eyebrow"><i></i> EXPLORE · EXPERIMENT · UNDERSTAND</span>
-      <h1>探索宇宙，<em>理解引力。</em></h1>
-      <p>从自由构建引力系统，到观察真实太阳系，再到亲手验证经典轨道定律。选择一个实验空间，开始你的探索。</p>
-      <a class="primary-link" href="explore/">进入自由探索 <span>↗</span></a>
+      <h1>让引力，<em>看得见。</em></h1>
+      <p>从亲手构建天体系统，到观察真实太阳系，再到验证经典轨道定律。在这里，把关于宇宙的好奇变成可以亲自操作的实验。</p>
+      <a class="primary-link" href="explore/">从自由探索开始 <span aria-hidden="true">↗</span></a>
+      <span class="hero-hint">无需预备知识 · 选择一个空间即可开始</span>
     </div>
     <div class="hero-orbit" aria-hidden="true"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="orbit orbit-c"></span><span class="sun"></span><span class="planet planet-a"></span><span class="planet planet-b"></span><span class="planet planet-c"></span></div>
   </section>
-  <section class="systems">
-    <div class="section-intro"><span class="eyebrow">CHOOSE YOUR WORKSPACE</span><h2>进入一个系统</h2><p>每个系统围绕不同的探索目标构建，并共享底层物理与渲染能力。</p></div>
+
+  <section class="journey" aria-labelledby="journey-title">
+    <div class="journey-heading">
+      <span class="eyebrow">A SIMPLE WAY TO BEGIN</span>
+      <h2 id="journey-title">从好奇，到理解</h2>
+      <p>选择一个问题，动手观察，再用物理规律解释你看到的运动。</p>
+    </div>
+    <ol class="journey-steps">
+      <li><span>01</span><div><b>选择探索空间</b><p>从自由构建、太阳系观察或定律实验开始。</p></div></li>
+      <li><span>02</span><div><b>操作与观察</b><p>调整条件、控制时间，观察天体运动如何变化。</p></div></li>
+      <li><span>03</span><div><b>发现运动规律</b><p>结合轨道、速度与实验现象理解引力。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="systems" id="workspaces" aria-labelledby="systems-title">
+    <div class="section-intro"><span class="eyebrow">CHOOSE YOUR WORKSPACE</span><h2 id="systems-title">选择你的探索空间</h2><p>三个独立工作空间，共享统一的物理与可视化基础。你可以随时切换探索方向。</p></div>
     <div class="system-grid">
       <a class="system-card featured" href="explore/">
-        <span class="card-index">01 / CREATE</span><span class="card-icon">✧</span><h3>自由探索</h3><p>创建天体、调整质量与速度，观察多体引力系统如何演化。你决定宇宙的初始条件。</p><span class="card-action">进入工作空间 <b>↗</b></span>
+        <span class="card-index">01 / CREATE</span><span class="card-icon" aria-hidden="true">✧</span><h3>自由探索</h3><p>从空白场景开始，创建天体、调整质量与速度，观察多体引力系统的演化。</p><span class="card-fit">适合：构建自己的宇宙</span><span class="card-action">进入自由探索 <b aria-hidden="true">↗</b></span>
       </a>
       <a class="system-card" href="solar-system/">
-        <span class="card-index">02 / DISCOVER</span><span class="card-icon">◎</span><h3>太阳系探索</h3><p>观察太阳与八大行星，探索轨道、行星信息、模拟时间和三维空间。</p><span class="card-action">进入工作空间 <b>↗</b></span>
+        <span class="card-index">02 / DISCOVER</span><span class="card-icon" aria-hidden="true">◎</span><h3>太阳系探索</h3><p>观察太阳与八大行星，探索行星信息、轨道运动、模拟时间与三维空间。</p><span class="card-fit">适合：认识真实太阳系</span><span class="card-action">进入太阳系探索 <b aria-hidden="true">↗</b></span>
       </a>
       <a class="system-card" href="kepler/">
-        <span class="card-index">03 / EXPERIMENT</span><span class="card-icon">⌁</span><h3>开普勒定律实验室</h3><p>通过可交互的双体引力实验，研究椭圆轨道、面积速度与公转周期。</p><span class="card-action">进入工作空间 <b>↗</b></span>
+        <span class="card-index">03 / EXPERIMENT</span><span class="card-icon" aria-hidden="true">⌁</span><h3>开普勒定律实验室</h3><p>通过可交互的轨道实验，研究椭圆轨道、面积速度与行星运动规律。</p><span class="card-fit">适合：动手验证物理定律</span><span class="card-action">进入开普勒实验室 <b aria-hidden="true">↗</b></span>
       </a>
     </div>
   </section>
+
+  <section class="platform-principles" aria-label="平台特色">
+    <article><span class="principle-mark">01</span><h3>物理驱动</h3><p>以引力与运动规律为基础，让天体按照模拟条件演化。</p></article>
+    <article><span class="principle-mark">02</span><h3>交互观察</h3><p>控制模拟过程与观察方式，从不同视角理解系统变化。</p></article>
+    <article><span class="principle-mark">03</span><h3>实验探索</h3><p>通过调整参数与比较现象，把抽象规律转化为直观体验。</p></article>
+  </section>
+
   <section class="platform-note"><span>THE SCIENCE OF MOTION</span><p>科学决定宇宙如何运动。探索决定我们如何观察和参与。视觉让复杂的物理变得直观。</p></section>
 </main>
 <footer><span>COSMIC GRAVITY LAB</span><span>Built for curiosity.</span></footer>
