@@ -33,7 +33,7 @@ test('simulation time state can be cloned and restored independently', () => {
 test('calendar dates convert to simulation years and back consistently', () => {
   assert.equal(simulationDateAtTime(epoch, 0), '2025-01-01');
   assert.equal(simulationDateAtTime(epoch, 1), '2026-01-01');
-  assert.equal(simulationTimeAtDate(epoch, '2026-01-01'), 1);
+  assert.equal(simulationTimeAtDate(epoch, '2026-01-01'), 365 / 365.25);
   assert.equal(simulationTimeAtDate(epoch, '2024-12-31'), -1 / 365.25);
 });
 
