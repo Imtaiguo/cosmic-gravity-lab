@@ -92,7 +92,8 @@ test('third-law mass slider and numeric input stay synchronized', () => {
     'kepler3-central-mass-value', 'kepler3-apply'
   ];
   const elements = Object.fromEntries(ids.map(id => [id, { value: '1', textContent: '', oninput: null, onclick: null }]));
-  const applyControls = () => {};
+  let appliedParameters = null;
+  const applyControls = parameters => { appliedParameters = parameters; };
   initKeplerThirdLawWorkspace({ $: id => elements[id], applyControls });
 
   elements['kepler3-central-mass'].value = '12.5';
@@ -104,6 +105,11 @@ test('third-law mass slider and numeric input stay synchronized', () => {
   elements['kepler3-central-mass-input'].oninput();
   assert.equal(elements['kepler3-central-mass'].value, '0.4');
   assert.equal(elements['kepler3-central-mass-value'].textContent, '0.4 M☉');
+
+  elements['kepler3-central-mass-input'].value = '0.123456';
+  elements['kepler3-apply'].onclick();
+  assert.equal(appliedParameters.centralMass, 0.123456,
+    'applying parameters must use the exact numeric input, not the 0.1-step slider');
 
   elements['kepler3-central-mass-input'].value = '120';
   elements['kepler3-central-mass-input'].oninput();
