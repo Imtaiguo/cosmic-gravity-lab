@@ -21,9 +21,13 @@ test('time advance stops before exceeding its integration-step budget', () => {
 
 test('rebuilds a target time from the initial snapshot and is repeatable', () => {
   const initial = makeSystem().snapshot();
-  const first = rebuildSimulationAtTime(initial, 0.1, 0.01);
+  const replayTimes = [];
+  const first = rebuildSimulationAtTime(initial, 0.1, 0.01, {
+    onStep: system => replayTimes.push(system.time)
+  });
   const second = rebuildSimulationAtTime(initial, 0.1, 0.01);
   assert.ok(Math.abs(first.system.time - 0.1) < 1e-12);
+  assert.deepEqual(replayTimes, [0.01, 0.02, 0.03, 0.04, 0.05, 0.060000000000000005, 0.07, 0.08, 0.09, 0.09999999999999999]);
   assert.deepEqual(first.system.snapshot(), second.system.snapshot());
   const later = rebuildSimulationAtTime(initial, 0.2, 0.01);
   const earlierAgain = rebuildSimulationAtTime(initial, 0.1, 0.01);
