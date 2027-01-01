@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { calculateKeplerThirdLaw, buildKeplerThirdLawTable, createKeplerPeriodMeasurement, advanceKeplerPeriodMeasurement } from '../src/experiments/kepler-third-law.js';
 import { resolveSceneTransition } from '../src/workspaces/scene-transition.js';
+import { initKeplerThirdLawWorkspace } from '../src/workspaces/kepler-third-law.js';
 
 const G = 4 * Math.PI ** 2;
 const closeTo = (actual, expected, tolerance = 1e-10) => {
@@ -73,4 +74,38 @@ test('numerical period tracker ignores duplicate or backwards timestamps and rej
   assert.equal(advanceKeplerPeriodMeasurement(measurement, { time: 1, x: 1, y: 0 }), measurement);
   assert.throws(() => createKeplerPeriodMeasurement({ x: 0, y: 0 }), RangeError);
   assert.throws(() => advanceKeplerPeriodMeasurement(measurement, { time: 3, x: 0, y: 0 }), TypeError);
+});
+
+test('third-law calculations support central masses from 0.1 to 100 solar masses', () => {
+  const lowMass = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 0.1, satelliteMass: 3e-6, G });
+  const highMass = calculateKeplerThirdLaw({ semiMajorAxisAu: 1, centralMass: 100, satelliteMass: 3e-6, G });
+  assert.ok(lowMass.periodYears > highMass.periodYears);
+  closeTo(lowMass.periodYears / highMass.periodYears,
+    Math.sqrt((100 + 3e-6) / (0.1 + 3e-6)));
+});
+
+test('third-law mass slider and numeric input stay synchronized', () => {
+  const ids = [
+    'kepler3-axis', 'kepler3-axis-value',
+    'kepler3-eccentricity', 'kepler3-eccentricity-value',
+    'kepler3-central-mass', 'kepler3-central-mass-input',
+    'kepler3-central-mass-value', 'kepler3-apply'
+  ];
+  const elements = Object.fromEntries(ids.map(id => [id, { value: '1', textContent: '', oninput: null, onclick: null }]));
+  const applyControls = () => {};
+  initKeplerThirdLawWorkspace({ $: id => elements[id], applyControls });
+
+  elements['kepler3-central-mass'].value = '12.5';
+  elements['kepler3-central-mass'].oninput();
+  assert.equal(elements['kepler3-central-mass-input'].value, '12.5');
+  assert.equal(elements['kepler3-central-mass-value'].textContent, '12.5 M☉');
+
+  elements['kepler3-central-mass-input'].value = '0.4';
+  elements['kepler3-central-mass-input'].oninput();
+  assert.equal(elements['kepler3-central-mass'].value, '0.4');
+  assert.equal(elements['kepler3-central-mass-value'].textContent, '0.4 M☉');
+
+  elements['kepler3-central-mass-input'].value = '120';
+  elements['kepler3-central-mass-input'].oninput();
+  assert.equal(elements['kepler3-central-mass'].value, '0.4');
 });
