@@ -1,0 +1,11 @@
+/* Free Exploration workspace boundary: retain shared DOM hooks for the legacy
+   controller, but keep Solar System and Kepler controls out of this workspace. */
+.workspace-home-link{color:#9fc5df;text-decoration:none;font-size:11px;padding:6px 9px;border:1px solid #263a52;border-radius:7px;background:#101a2a}
+.workspace-home-link:hover{color:#e7f4ff;border-color:#54718f}
+.solar-system-only,#kepler-lab-panel,#kepler-second-law-panel{display:none!important}
+.view-actions #view-mode,.view-actions #orbit-selected,.view-actions #free-camera,.view-actions #ephemeris-date,.view-actions #load-ephemeris{display:none!important}
+#webgl-stage,.webgl-loading{display:none!important}
+.canvas-wrap #universe{opacity:1!important}
+.canvas-hint{font-size:0}
+.canvas-hint::after{content:"二维引力模拟 · 拖动画布平移 · 滚轮缩放";font-size:9px}
+[data-solar-target]{display:none!important}
