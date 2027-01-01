@@ -36,7 +36,8 @@ test('exploration startup honors explicit scene links and ignores incompatible s
   assert.match(source, /new URLSearchParams\(window\.location\.search\)\.get\('scene'\)/);
   assert.match(source, /requestedScene\?null:parseSavedScene/);
   assert.match(source, /\['binary','three','cluster'\]/);
-  assert.match(source, /filter\(\(\[key\]\)=>!\['solar','kepler','kepler2'\]\.includes\(key\)\)/);
+  assert.match(source, /getFreeExplorationScenes\(scenes\)/);
+  assert.match(source, /FREE_EXPLORATION_SCENE_KEYS/);
 });
 
 
