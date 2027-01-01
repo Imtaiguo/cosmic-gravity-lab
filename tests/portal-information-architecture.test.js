@@ -46,3 +46,12 @@ test("homepage hero has layered deep-space atmosphere without replacing its grav
   assert.match(css, /\.hero-gravity-art\s*\{/);
   assert.match(css, /prefers-reduced-motion/);
 });
+
+
+test("homepage hero uses a near-black starfield with distinct stellar highlights", () => {
+  assert.match(css, /linear-gradient\(112deg,#050506 0%,#080809 48%,#060607 100%\)/);
+  assert.match(css, /radial-gradient\(2\.4px 2\.4px at/);
+  assert.match(css, /rgba\(255,250,239,\.98\)/);
+  assert.match(css, /linear-gradient\(90deg,transparent .*rgba\(255,244,220,\.18\)/);
+  assert.match(css, /prefers-reduced-motion/);
+});
