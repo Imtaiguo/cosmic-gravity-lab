@@ -46,6 +46,11 @@ jobs:
         with:
           name: solar-system-textures
           path: assets/textures/solar-system/
+      - name: Verify published 3D module files
+        run: |
+          test -s src/render/solar-system-3d.js
+          test -s src/three/three.module.min.js
+          test -f .nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
