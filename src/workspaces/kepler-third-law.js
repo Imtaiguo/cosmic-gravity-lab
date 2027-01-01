@@ -5,7 +5,7 @@ export function initKeplerThirdLawWorkspace({ $, applyControls }) {
   const mass = $('kepler3-central-mass');
   const massInput = $('kepler3-central-mass-input');
   const massValue = $('kepler3-central-mass-value');
-  const formatMass = value => Number(value).toFixed(1) + ' M☉';
+  const formatMass = value => Number(Number(value).toPrecision(4)).toString() + ' M☉';
 
   axis.oninput = () => $('kepler3-axis-value').textContent = Number(axis.value).toFixed(2) + ' AU';
   eccentricity.oninput = () => $('kepler3-eccentricity-value').textContent = Number(eccentricity.value).toFixed(2);
