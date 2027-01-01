@@ -244,7 +244,7 @@ body{background:#040507;color:var(--text)}
 .hero{position:relative;display:block;isolation:isolate;overflow:visible;min-height:470px;padding:76px 0 66px;background:transparent;border-bottom-color:rgba(205,190,166,.13)}
 .hero-copy{position:relative;z-index:2;max-width:650px;padding:22px 0}
 .hero-gravity-art{position:absolute;z-index:1;top:-28px;left:50%;width:100vw;height:calc(100% + 56px);margin:0;transform:translateX(-50%);overflow:visible;pointer-events:none;opacity:.9}
-.gravity-field{width:100%;height:100%;preserveAspectRatio:xMidYMid slice}
+.gravity-field{width:100%;height:100%}
 .hero::before,.hero::after{display:none}
 .hero-copy>p{max-width:490px;text-shadow:0 1px 12px rgba(0,0,0,.7)}
 .hero h1{text-shadow:0 2px 24px rgba(0,0,0,.45)}
@@ -269,4 +269,4 @@ body{background:#040507;color:var(--text)}
   .history-path{background:rgba(11,14,17,.38);backdrop-filter:blur(4px)}
   .system-card,.system-card.featured{background:rgba(10,13,16,.38)}
 }
-@media(prefers-reduced-motion:reduce){.deep-space-canvas{display:none}.system-card,.history-path{transition:none}}
+@media(prefers-reduced-motion:reduce){.system-card,.history-path{transition:none}}
