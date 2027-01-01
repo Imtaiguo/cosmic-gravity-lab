@@ -87,7 +87,7 @@ test('equal-time sectors have identical durations and nearly identical areas on 
 });
 
 test('Kepler second-law measurements reject malformed orbital histories', () => {
-  assert.throws(() => buildEqualTimeSectors([{ time: 0, x: 0, y: 0 }], {
+  assert.throws(() => buildEqualTimeSectors([{ time: 0, x: 1, y: 0 }, { time: 1, x: 0, y: 1 }], {
     startTime: 0, endTime: 1, sectorDuration: 0
   }), RangeError);
   assert.throws(() => calculateInstantaneousArealVelocity([]), TypeError);
