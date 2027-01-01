@@ -121,8 +121,8 @@ test('scene list is rendered from the active workspace policy', () => {
 
 test('solar-system WebGL renderer uses the repository-local Three.js module', async () => {
   const renderer = read('src/render/solar-system-3d.js');
-  const vendor = read('src/vendor/three.module.min.js');
-  assert.match(renderer, /from ['"]\.\.\/vendor\/three\.module\.min\.js['"]/);
+  const vendor = read('src/three/three.module.min.js');
+  assert.match(renderer, /from ['"]\.\.\/three\/three\.module\.min\.js['"]/);
   assert.doesNotMatch(renderer, /cdn\.jsdelivr\.net\/npm\/three|unpkg\.com\/three/);
   assert.match(vendor, /Three\.js Authors/);
 });
