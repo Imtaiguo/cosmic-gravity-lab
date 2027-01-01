@@ -136,3 +136,28 @@ export function calculateKeplerConicGuide(elements, { samples = 240 } = {}) {
     ? { x: -2 * elements.semiMajorAxis * vector.x, y: -2 * elements.semiMajorAxis * vector.y } : null;
   return { type: elements.type, eccentricity: e, semiLatusRectum: p, points, secondFocus };
 }
+
+
+/** Fit the first-law conic and its foci into a canvas-sized viewport.
+ * The returned camera centre is in the simulation's world coordinates.
+ */
+export function calculateKeplerViewTransform(elements, centralPosition, width, height, { fillRatio = 0.58, paddingRatio = 1.18 } = {}) {
+  if (!centralPosition || ![centralPosition.x, centralPosition.y, width, height, fillRatio, paddingRatio].every(Number.isFinite)
+    || width <= 0 || height <= 0 || fillRatio <= 0 || fillRatio > 1 || paddingRatio < 1) {
+    throw new RangeError('Kepler view fitting requires a finite centre and positive viewport dimensions');
+  }
+  const guide = calculateKeplerConicGuide(elements);
+  const points = [...guide.points, ...(guide.secondFocus ? [guide.secondFocus] : [])];
+  if (!points.length) throw new RangeError('Kepler conic has no drawable points');
+  const xs = points.map(point => point.x), ys = points.map(point => point.y);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const spanX = Math.max(maxX - minX, Number.EPSILON);
+  const spanY = Math.max(maxY - minY, Number.EPSILON);
+  const scale = Math.min(width * fillRatio / (spanX * paddingRatio), height * fillRatio / (spanY * paddingRatio));
+  return {
+    x: centralPosition.x + (minX + maxX) / 2,
+    y: centralPosition.y + (minY + maxY) / 2,
+    scale
+  };
+}

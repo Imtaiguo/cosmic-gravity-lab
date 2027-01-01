@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildKeplerInitialState,
-  calculateKeplerElements
+  calculateKeplerElements,
+  calculateKeplerViewTransform,
+  calculateKeplerConicGuide
 } from '../src/experiments/kepler-first-law.js';
 import {
   calculateInstantaneousArealVelocity,
@@ -111,4 +113,23 @@ test('Kepler conic guide supports circular, parabolic and hyperbolic branches', 
   assert.equal(guide.type,type);assert.ok(guide.points.length>24);assert.ok(guide.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
   if(type==='hyperbolic')assert.equal(guide.secondFocus,null);
  }
+});
+
+
+test('Kepler first-law view fitting fills the viewport and adapts to orbital size', () => {
+  const state = buildKeplerInitialState({ speedRatio: 0.8 });
+  const elements = calculateKeplerElements(state.bodies, state.G);
+  const central = state.bodies.find(body => body.id === 'central-star');
+  const fit = calculateKeplerViewTransform(elements, central, 1200, 700);
+  const guide = calculateKeplerConicGuide(elements);
+  const width = Math.max(...guide.points.map(point => point.x)) - Math.min(...guide.points.map(point => point.x));
+  const height = Math.max(...guide.points.map(point => point.y)) - Math.min(...guide.points.map(point => point.y));
+  assert.ok(width * fit.scale <= 1200 * 0.58);
+  assert.ok(height * fit.scale <= 700 * 0.58);
+  assert.ok(width * fit.scale >= 1200 * 0.35 || height * fit.scale >= 700 * 0.35);
+  const largerState = buildKeplerInitialState({ radiusAu: 2, speedRatio: 0.8 });
+  const largerElements = calculateKeplerElements(largerState.bodies, largerState.G);
+  const largerFit = calculateKeplerViewTransform(largerElements, largerState.bodies[0], 1200, 700);
+  closeTo(fit.scale / largerFit.scale, 2, 1e-8);
+  assert.ok(Number.isFinite(fit.x) && Number.isFinite(fit.y) && fit.scale > 0);
 });
