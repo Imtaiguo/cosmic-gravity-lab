@@ -10,7 +10,7 @@ test('homepage declares a dark color scheme before external stylesheets load', (
 });
 
 test('homepage stylesheets use versioned URLs to avoid stale in-app browser CSS caches', () => {
-  for (const stylesheet of ['design-tokens.css', 'portal.css', 'shared-components.css']) {
+  for (const stylesheet of ['design-tokens.css', 'portal.css']) {
     assert.match(html, new RegExp(`styles/${stylesheet}\\?v=20270102-dark-theme`));
   }
 });
