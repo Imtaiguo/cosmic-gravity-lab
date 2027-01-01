@@ -34,14 +34,26 @@ test('solar system is a standalone interactive workspace with the existing simul
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=solar/);
 });
 
-test('Kepler laboratory landing page has one entry action, with law switching inside the lab', () => {
+test('Kepler laboratory opens its own interactive workspace with both law panels available', () => {
   const page = read('kepler/index.html');
-  assert.match(page, /ENTER THE LABORATORY/);
-  assert.match(page, /进入实验室/);
-  assert.match(page, /\.\.\/explore\/\?scene=kepler/);
-  assert.doesNotMatch(page, /选择一条定律/);
-  assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler2/);
-  assert.match(page, /第三定律正在规划中/);
+  assert.match(page, /data-default-scene="kepler"/);
+  assert.match(page, /data-workspace="kepler"/);
+  assert.match(page, /src\/styles\/main\.css/);
+  assert.match(page, /src\/styles\/kepler\.css/);
+  assert.match(page, /id="kepler-lab-panel"/);
+  assert.match(page, /id="kepler-second-law-panel"/);
+  assert.match(page, /id="kepler-speed"/);
+  assert.match(page, /id="kepler2-radius"/);
+  assert.match(page, /src="\.\.\/src\/main\.js"/);
+  assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
+});
+
+test('Kepler workspace styles do not suppress the law experiment panels', () => {
+  const css = read('src/styles/kepler.css');
+  assert.doesNotMatch(css, /#kepler-lab-panel[^}]*display\s*:\s*none/i);
+  assert.doesNotMatch(css, /#kepler-second-law-panel[^}]*display\s*:\s*none/i);
+  assert.match(css, /\.solar-system-only/);
+  assert.match(css, /#view-mode/);
 });
 
 test('exploration startup honors explicit scene links and ignores incompatible saved workspaces', () => {
