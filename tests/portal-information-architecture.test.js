@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const css = readFileSync(new URL("../src/styles/portal.css", import.meta.url), "utf8");
+
+test("portal separates astronomy history into Part 1 and simulation workspaces into Part 2", () => {
+  const partOne = html.indexOf('class="history-path"');
+  const partTwo = html.indexOf('class="systems"');
+  assert.ok(partOne >= 0 && partTwo > partOne, "history must appear as Part 1 before workspaces");
+  assert.match(html, /PART 1 · LEARN THE STORY/);
+  assert.match(html, /PART 2 · EXPLORE THE UNIVERSE/);
+  assert.match(html, /认识宇宙/);
+  assert.match(html, /探索宇宙/);
+  assert.match(html, /href="astronomy-history\/"/);
+});
+
+test("only the three simulation workspaces appear as peer cards with local numbering", () => {
+  const start = html.indexOf('<div class="system-grid">');
+  const end = html.indexOf("</div>", start);
+  const grid = html.slice(start, html.indexOf("</section>", start));
+  assert.equal((grid.match(/class="system-card/g) || []).length, 3);
+  assert.match(grid, /01 \/ CREATE/);
+  assert.match(grid, /02 \/ OBSERVE/);
+  assert.match(grid, /03 \/ EXPERIMENT/);
+  assert.doesNotMatch(grid, /astronomy-history|DISCOVER HISTORY|04\s*\//);
+  assert.ok(end > start);
+});
+
+test("history is a standalone feature section, not a fourth workspace card", () => {
+  assert.match(html, /class="history-path-action" href="astronomy-history\/"/);
+  assert.doesNotMatch(html, /class="system-card history-system-card"/);
+  assert.match(css, /\.history-path\s*\{/);
+  assert.match(css, /\.system-grid\s*\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+});
