@@ -281,3 +281,15 @@ test('shared entrypoint invokes exactly the initializer belonging to the resolve
   assert.match(source, /if\(workspaceMode==='solar-system'\) initSolarSystemWorkspace\(/);
   assert.match(source, /if\(workspaceMode==='kepler'\) initKeplerWorkspace\(/);
 });
+
+
+test('scene import validation accepts complete physical snapshots and rejects invalid bodies', async () => {
+  const { isValidSceneSnapshot } = await import('../src/workspaces/scene-io.js');
+  assert.equal(isValidSceneSnapshot({
+    bodies: [{ mass: 1, x: 0, y: 0, vx: 0, vy: 1 }]
+  }), true);
+  assert.equal(isValidSceneSnapshot({ bodies: [] }), false);
+  assert.equal(isValidSceneSnapshot({ bodies: [{ mass: 0, x: 0, y: 0, vx: 0, vy: 1 }] }), false);
+  assert.equal(isValidSceneSnapshot({ bodies: [{ mass: 1, x: 0, y: 0, vx: Infinity, vy: 1 }] }), false);
+  assert.equal(isValidSceneSnapshot(null), false);
+});
