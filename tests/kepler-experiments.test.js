@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  buildKeplerInitialState,
+  calculateKeplerElements
+} from '../src/experiments/kepler-first-law.js';
+import {
+  calculateInstantaneousArealVelocity,
+  buildEqualTimeSectors
+} from '../src/experiments/kepler-second-law.js';
+
+const closeTo = (actual, expected, tolerance, message) => {
+  assert.ok(Math.abs(actual - expected) <= tolerance,
+    message || `expected ${actual} to be within ${tolerance} of ${expected}`);
+};
+
+test('Kepler first-law presets produce the intended conic classifications', () => {
+  const cases = [
+    [1, 'circular'],
+    [0.8, 'elliptical'],
+    [Math.SQRT2, 'parabolic'],
+    [1.6, 'hyperbolic']
+  ];
+
+  for (const [speedRatio, expectedType] of cases) {
+    const state = buildKeplerInitialState({ speedRatio, flightPathAngleDeg: 0 });
+    const elements = calculateKeplerElements(state.bodies, state.G);
+    assert.equal(elements.type, expectedType, `speed ratio ${speedRatio}`);
+  }
+});
+
+test('Kepler first-law controls change orbital shape through physical initial conditions', () => {
+  const circular = buildKeplerInitialState({ speedRatio: 1, flightPathAngleDeg: 0 });
+  const elliptical = buildKeplerInitialState({ speedRatio: 0.8, flightPathAngleDeg: 0 });
+  const angled = buildKeplerInitialState({ speedRatio: 0.8, flightPathAngleDeg: 20 });
+
+  const circularElements = calculateKeplerElements(circular.bodies, circular.G);
+  const ellipticalElements = calculateKeplerElements(elliptical.bodies, elliptical.G);
+  const angledElements = calculateKeplerElements(angled.bodies, angled.G);
+
+  assert.ok(circularElements.eccentricity < 1e-5);
+  closeTo(ellipticalElements.eccentricity, 1 - 0.8 ** 2, 1e-10);
+  assert.notEqual(angledElements.eccentricity, ellipticalElements.eccentricity);
+  assert.notDeepEqual(
+    angled.bodies.find(body => body.id === 'test-planet').vx,
+    elliptical.bodies.find(body => body.id === 'test-planet').vx
+  );
+});
+
+test('Kepler second-law radius and speed controls create bound orbits at the requested scale', () => {
+  for (const radiusAu of [0.5, 1, 2.5, 5]) {
+    const state = buildKeplerInitialState({ radiusAu, speedRatio: 0.8, flightPathAngleDeg: 0 });
+    const elements = calculateKeplerElements(state.bodies, state.G);
+    closeTo(elements.radius, radiusAu, 1e-12);
+    closeTo(elements.apoapsis, radiusAu, 1e-10);
+    closeTo(elements.eccentricity, 1 - 0.8 ** 2, 1e-10);
+    assert.equal(elements.type, 'elliptical');
+  }
+});
+
+test('instantaneous areal velocity is conserved for an ideal two-body Kepler state', () => {
+  const state = buildKeplerInitialState({ radiusAu: 2, speedRatio: 0.8 });
+  const initialRate = calculateInstantaneousArealVelocity(state.bodies);
+  const elements = calculateKeplerElements(state.bodies, state.G);
+  closeTo(initialRate, elements.angularMomentum / 2, 1e-12);
+  assert.ok(initialRate > 0);
+});
+
+test('equal-time sectors have identical durations and nearly identical areas on a circular orbit', () => {
+  const points = Array.from({ length: 2001 }, (_, index) => {
+    const time = index / 2000;
+    const angle = 2 * Math.PI * time;
+    return { time, x: Math.cos(angle), y: Math.sin(angle) };
+  });
+  const sectors = buildEqualTimeSectors(points, {
+    startTime: 0,
+    endTime: 1,
+    sectorDuration: 0.125,
+    maxSectors: 8
+  });
+
+  assert.equal(sectors.length, 8);
+  for (const sector of sectors) closeTo(sector.duration, 0.125, 1e-12);
+  const rates = sectors.map(sector => sector.arealVelocity);
+  const mean = rates.reduce((sum, value) => sum + value, 0) / rates.length;
+  for (const rate of rates) closeTo(rate, mean, 2e-5);
+});
+
+test('Kepler second-law measurements reject malformed orbital histories', () => {
+  assert.throws(() => buildEqualTimeSectors([{ time: 0, x: 0, y: 0 }], {
+    startTime: 0, endTime: 1, sectorDuration: 0
+  }), RangeError);
+  assert.throws(() => calculateInstantaneousArealVelocity([]), TypeError);
+});
