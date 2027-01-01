@@ -11,7 +11,7 @@ const context = canvas?.getContext("2d");
 if (canvas && context) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let angle = 0;
-  let running = !reducedMotion;
+  let running = false;
   let lastFrame = 0;
   let trail = [];
   let width = 0;
@@ -135,12 +135,13 @@ if (canvas && context) {
   }
 
   function setRunning(value) {
+    const shouldStart = value && !running;
     running = value;
     lastFrame = 0;
     toggleButton.textContent = running ? "暂停运动" : "继续运动";
     modelState.textContent = running ? "运行中" : "已暂停";
     modelState.classList.toggle("paused", !running);
-    if (running) requestAnimationFrame(frame);
+    if (shouldStart) requestAnimationFrame(frame);
   }
 
   radiusInput.addEventListener("input", syncControls);
@@ -150,7 +151,7 @@ if (canvas && context) {
     angle = 0;
     trail = [];
     radiusInput.value = "28";
-    speedInput.value = "1";
+    speedInput.value = "1.2";
     syncControls();
     setRunning(!reducedMotion);
   });
