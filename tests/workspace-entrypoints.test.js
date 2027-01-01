@@ -80,9 +80,12 @@ test('exploration startup honors explicit scene links and ignores incompatible s
 });
 
 
-test('free exploration keeps its own navigation and hides solar-system and Kepler-only controls', () => {
+test('free exploration keeps unified workspace navigation and hides solar-system and Kepler-only controls', () => {
   const explore = read('explore/index.html');
-  assert.match(explore, /workspace-home-link/);
+  assert.match(explore, /class="workspace-nav"/);
+  assert.match(explore, /href="\.\.\/explore\/" aria-current="page"/);
+  assert.match(explore, /href="\.\.\/solar-system\/"|href="\.\.\/kepler\//);
+  assert.match(explore, /src\/styles\/workspace-navigation\.css/);
   assert.match(explore, /src\/styles\/explore\.css/);
   assert.match(explore, /class="panel-section solar-system-only"/);
   const workspaceCss = read('src/styles/explore.css');
