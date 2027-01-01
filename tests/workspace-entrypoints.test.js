@@ -14,7 +14,7 @@ test('platform home links to all three primary workspaces', () => {
 test('existing simulator is preserved under the free exploration workspace', () => {
   const explore = read('explore/index.html');
   assert.match(explore, /href="\.\.\/src\/styles\/main\.css"/);
-  assert.match(explore, /src="\.\.\/src\/main\.js"/);
+  assert.match(explore, /src="\.\.\/src\/main\.js(?:\?[^"]*)?"/);
   assert.match(explore, /id="universe"/);
   assert.match(explore, /id="body-list"/);
 });
@@ -30,7 +30,7 @@ test('solar system is a standalone interactive workspace with the existing simul
   assert.match(page, /id="ephemeris-date"/);
   assert.match(page, /id="body-info"/);
   assert.match(page, /id="target-follow-ui"/);
-  assert.match(page, /src="\.\.\/src\/main\.js"/);
+  assert.match(page, /src="\.\.\/src\/main\.js(?:\?[^"]*)?"/);
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=solar/);
 });
 
@@ -47,7 +47,7 @@ test('Kepler laboratory opens its own interactive workspace with both law panels
   assert.match(page, /id="kepler-orientation-input"/);
   assert.match(page, /id="kepler-preview-status"/);
   assert.match(page, /id="kepler2-radius"/);
-  assert.match(page, /src="\.\.\/src\/main\.js"/);
+  assert.match(page, /src="\.\.\/src\/main\.js(?:\?[^"]*)?"/);
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
 });
 
