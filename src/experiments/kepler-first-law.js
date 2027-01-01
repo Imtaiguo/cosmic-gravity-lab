@@ -55,6 +55,25 @@ export function buildKeplerInitialState({
   };
 }
 
+
+/** Build a barycentric state from editable conic elements, starting at periapsis.
+ * Ellipses use positive a, hyperbolas negative a; parabolas use periapsisAu.
+ */
+export function buildKeplerStateFromElements({centralMass=1,satelliteMass=3e-6,semiMajorAxisAu=1,eccentricity=0,orientationDeg=0,periapsisAu=1,G=DEFAULT_G}={}) {
+ if (![centralMass,satelliteMass,semiMajorAxisAu,eccentricity,orientationDeg,periapsisAu,G].every(Number.isFinite)||centralMass<=0||satelliteMass<=0||G<=0||eccentricity<0||eccentricity>3) throw new RangeError('Orbital elements must be finite and within their valid ranges');
+ const parabolic=Math.abs(eccentricity-1)<1e-8;
+ if(parabolic?periapsisAu<=0:(eccentricity<1?semiMajorAxisAu<=0:semiMajorAxisAu>=0)) throw new RangeError('Use positive a for ellipses, negative a for hyperbolas, and positive periapsis for parabolas');
+ const q=parabolic?periapsisAu:Math.abs(semiMajorAxisAu)*Math.abs(1-eccentricity);
+ if(!(q>0)||!Number.isFinite(q)) throw new RangeError('Periapsis distance must be positive');
+ const totalMass=centralMass+satelliteMass,mu=G*totalMass,speed=Math.sqrt(mu*(1+eccentricity)/q),angle=orientationDeg*Math.PI/180;
+ const rx=q*Math.cos(angle),ry=q*Math.sin(angle),vx=-speed*Math.sin(angle),vy=speed*Math.cos(angle);
+ const cf=centralMass/totalMass,sf=satelliteMass/totalMass;
+ return {G,softening:0,collision:false,time:0,units:'AU / year / solar mass',circularSpeed:Math.sqrt(mu/q),escapeSpeed:Math.sqrt(2*mu/q),bodies:[
+  {id:'central-star',name:'中心恒星',type:'star',mass:centralMass,x:-sf*rx,y:-sf*ry,z:0,vx:-sf*vx,vy:-sf*vy,vz:0,radius:5,color:'#ffd166'},
+  {id:'test-planet',name:'实验行星',type:'planet',mass:satelliteMass,x:cf*rx,y:cf*ry,z:0,vx:cf*vx,vy:cf*vy,vz:0,radius:2.6,color:'#72c9f4'}
+ ]};
+}
+
 export function calculateKeplerElements(bodies, G = DEFAULT_G) {
   const central = bodies?.find(body => body.id === 'central-star');
   const satellite = bodies?.find(body => body.id === 'test-planet');

@@ -42,7 +42,9 @@ test('Kepler laboratory opens its own interactive workspace with both law panels
   assert.match(page, /src\/styles\/kepler\.css/);
   assert.match(page, /id="kepler-lab-panel"/);
   assert.match(page, /id="kepler-second-law-panel"/);
-  assert.match(page, /id="kepler-speed"/);
+  assert.match(page, /id="kepler-semi-major-input"/);
+  assert.match(page, /id="kepler-eccentricity-input"/);
+  assert.match(page, /id="kepler-orientation-input"/);
   assert.match(page, /id="kepler2-radius"/);
   assert.match(page, /src="\.\.\/src\/main\.js"/);
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);

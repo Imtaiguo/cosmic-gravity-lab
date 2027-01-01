@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildKeplerInitialState,
+  buildKeplerStateFromElements,
   calculateKeplerElements,
   calculateKeplerViewTransform,
   calculateKeplerConicGuide
@@ -132,4 +133,16 @@ test('Kepler first-law view fitting fills the viewport and adapts to orbital siz
   const largerFit = calculateKeplerViewTransform(largerElements, largerState.bodies[0], 1200, 700);
   closeTo(fit.scale / largerFit.scale, 2, 1e-8);
   assert.ok(Number.isFinite(fit.x) && Number.isFinite(fit.y) && fit.scale > 0);
+});
+
+test('editable orbital elements rebuild physically consistent ellipse, parabola and hyperbola states', () => {
+ const ellipse=buildKeplerStateFromElements({semiMajorAxisAu:2,eccentricity:.4,orientationDeg:30});
+ const ee=calculateKeplerElements(ellipse.bodies,ellipse.G);
+ closeTo(ee.semiMajorAxis,2,1e-9);closeTo(ee.eccentricity,.4,1e-9);closeTo(ee.periapsis,1.2,1e-9);
+ closeTo(Math.atan2(ee.eccentricityVector.y,ee.eccentricityVector.x)*180/Math.PI,30,1e-7);
+ const parabola=buildKeplerStateFromElements({eccentricity:1,periapsisAu:.7});
+ const pe=calculateKeplerElements(parabola.bodies,parabola.G);assert.equal(pe.type,'parabolic');closeTo(pe.periapsis,.7,1e-9);
+ const hyperbola=buildKeplerStateFromElements({semiMajorAxisAu:-1.5,eccentricity:1.4});
+ const he=calculateKeplerElements(hyperbola.bodies,hyperbola.G);assert.equal(he.type,'hyperbolic');closeTo(he.semiMajorAxis,-1.5,1e-8);closeTo(he.eccentricity,1.4,1e-8);
+ assert.throws(()=>buildKeplerStateFromElements({semiMajorAxisAu:1,eccentricity:1.2}),RangeError);
 });
