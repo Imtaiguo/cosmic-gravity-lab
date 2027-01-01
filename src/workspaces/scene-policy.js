@@ -11,3 +11,13 @@ export function resolveStartupScene(requestedScene, sceneRegistry) {
     ? requestedScene
     : 'binary';
 }
+
+export const WORKSPACE_SCENE_KEYS = Object.freeze({
+  'solar-system': Object.freeze(['solar']),
+  kepler: Object.freeze(['kepler', 'kepler2'])
+});
+
+export function getWorkspaceScenes(workspace, sceneRegistry) {
+  const keys = WORKSPACE_SCENE_KEYS[workspace] || [];
+  return keys.filter(key => Object.hasOwn(sceneRegistry, key)).map(key => [key, sceneRegistry[key]]);
+}
