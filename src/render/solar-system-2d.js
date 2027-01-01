@@ -111,7 +111,7 @@ function placeLabels(ctx, items, width, height, dpr) {
     ctx.beginPath(); ctx.moveTo(anchorX, anchorY); ctx.lineTo(chosen.x + (chosen.ox < 0 ? -3 : 3) * dpr, chosen.y - 3 * dpr); ctx.stroke();
     roundedRect(ctx, chosen.box.left - 3 * dpr, chosen.box.top - 2 * dpr, chosen.box.right - chosen.box.left + 4 * dpr, chosen.box.bottom - chosen.box.top + 2 * dpr, 4 * dpr);
     ctx.fillStyle = 'rgba(5,12,24,.76)'; ctx.fill();
-    ctx.fillStyle = '#e7f1ff'; ctx.fillText(text, chosen.x, chosen.y);
+    ctx.fillStyle = '#e7f1ff'; ctx.textAlign = chosen.ox < 0 ? 'right' : 'left'; ctx.fillText(text, chosen.x, chosen.y); ctx.textAlign = 'left';
   }
 }
 export function drawSolarSystem2D({
