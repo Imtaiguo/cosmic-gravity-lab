@@ -21,7 +21,7 @@ export function advanceSimulation(system, duration, maxStep, { onStep = null, ma
 }
 
 /** Rebuild a simulation from its initial snapshot at an absolute target time. */
-export function rebuildSimulationAtTime(snapshot, targetTime, maxStep, { settings = null, maxSteps = 100000 } = {}) {
+export function rebuildSimulationAtTime(snapshot, targetTime, maxStep, { settings = null, maxSteps = 100000, onStep = null } = {}) {
   if (!snapshot || !Array.isArray(snapshot.bodies) || !snapshot.bodies.length) throw new TypeError('a valid initial snapshot is required');
   if (!Number.isFinite(targetTime) || targetTime < (snapshot.time || 0)) throw new RangeError('target time must be finite and not earlier than the initial time');
   const candidate = GravitySystem.fromSnapshot(snapshot);
@@ -31,7 +31,7 @@ export function rebuildSimulationAtTime(snapshot, targetTime, maxStep, { setting
     if (typeof settings.collision === 'boolean') candidate.collision = settings.collision;
   }
   const duration = targetTime - candidate.time;
-  const result = duration > 0 ? advanceSimulation(candidate, duration, maxStep, { maxSteps }) : { steps: 0, advanced: 0 };
+  const result = duration > 0 ? advanceSimulation(candidate, duration, maxStep, { maxSteps, onStep }) : { steps: 0, advanced: 0 };
   return { system: candidate, ...result };
 }
 
