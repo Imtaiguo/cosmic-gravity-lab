@@ -152,8 +152,8 @@ export function calculateKeplerViewTransform(elements, centralPosition, width, h
   const xs = points.map(point => point.x), ys = points.map(point => point.y);
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minY = Math.min(...ys), maxY = Math.max(...ys);
-  const spanX = Math.max(maxX - minX, elements.radius * 2);
-  const spanY = Math.max(maxY - minY, elements.radius * 2);
+  const spanX = Math.max(maxX - minX, Number.EPSILON);
+  const spanY = Math.max(maxY - minY, Number.EPSILON);
   const scale = Math.min(width * fillRatio / (spanX * paddingRatio), height * fillRatio / (spanY * paddingRatio));
   return {
     x: centralPosition.x + (minX + maxX) / 2,
