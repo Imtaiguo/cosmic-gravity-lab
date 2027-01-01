@@ -47,3 +47,16 @@ test("people gallery includes six historically sourced portraits with attributio
   assert.match(styles, /\.people-portrait-grid/);
   assert.match(styles, /\.person-portrait-card:hover/);
 });
+
+
+test("each historical portrait has a distinct story entrance and a real destination page", () => {
+  const people = ["ptolemy", "copernicus", "tycho-brahe", "galileo", "kepler", "newton"];
+  assert.equal((landing.match(/class="person-story-link"/g) || []).length, 6);
+  for (const slug of people) {
+    const page = new URL("../astronomy-history/people/" + slug + "/index.html", import.meta.url);
+    assert.equal(existsSync(page), true, "missing story doorway for " + slug);
+    assert.ok(landing.includes('href="./people/' + slug + '/"'), "missing landing link for " + slug);
+  }
+  assert.match(styles, /\.person-story-link/);
+  assert.match(styles, /\.person-room-cover/);
+});
