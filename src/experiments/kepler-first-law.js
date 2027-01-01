@@ -132,7 +132,7 @@ export const KEPLER_ORBIT_LABELS = Object.freeze({
  * Returned points are relative to the central body in the simulation's inertial XY plane.
  * This guide is geometric only; the planet itself remains numerically integrated.
  */
-export function calculateKeplerConicGuide(elements, { samples = 240, maxRadiusFactor = 1.4 } = {}) {
+export function calculateKeplerConicGuide(elements, { samples = 240, maxRadiusFactor = 2 } = {}) {
   if (!elements || !Number.isFinite(elements.eccentricity) || !Number.isFinite(elements.angularMomentum)
     || !Number.isFinite(elements.mu) || elements.mu <= 0 || elements.angularMomentum <= 0
     || !Number.isInteger(samples) || samples < 24 || !Number.isFinite(maxRadiusFactor) || maxRadiusFactor <= 1) {
@@ -188,7 +188,10 @@ export function calculateKeplerViewTransform(elements, centralPosition, width, h
   const minY = Math.min(...ys), maxY = Math.max(...ys);
   const spanX = Math.max(maxX - minX, Number.EPSILON);
   const spanY = Math.max(maxY - minY, Number.EPSILON);
-  const scale = Math.min(width * fillRatio / (spanX * paddingRatio), height * fillRatio / (spanY * paddingRatio));
+  const fitScale = Math.min(width * fillRatio / (spanX * paddingRatio), height * fillRatio / (spanY * paddingRatio));
+  // Open conics are framed around periapsis: zoom in on the central focus and
+  // starting planet instead of fitting the distant ends of the guide to screen.
+  const scale = fitScale * (elements.eccentricity >= 1 ? 1.6 : 1);
   return {
     x: centralPosition.x + (minX + maxX) / 2,
     y: centralPosition.y + (minY + maxY) / 2,
