@@ -34,7 +34,7 @@ test('solar system is a standalone interactive workspace with the existing simul
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=solar/);
 });
 
-test('Kepler laboratory opens its own interactive workspace with both law panels available', () => {
+test('Kepler laboratory opens its own interactive workspace with all three law panels available', () => {
   const page = read('kepler/index.html');
   assert.match(page, /data-default-scene="kepler"/);
   assert.match(page, /data-workspace="kepler"/);
@@ -42,6 +42,11 @@ test('Kepler laboratory opens its own interactive workspace with both law panels
   assert.match(page, /src\/styles\/kepler\.css/);
   assert.match(page, /id="kepler-lab-panel"/);
   assert.match(page, /id="kepler-second-law-panel"/);
+  assert.match(page, /id="kepler-third-law-panel"/);
+  assert.match(page, /id="kepler3-axis"/);
+  assert.match(page, /id="kepler3-eccentricity"/);
+  assert.match(page, /id="kepler3-central-mass"/);
+  assert.match(page, /id="kepler3-comparison"/);
   assert.match(page, /id="kepler-semi-major-input"/);
   assert.match(page, /id="kepler-eccentricity-input"/);
   assert.match(page, /id="kepler-orientation-input"/);
@@ -109,6 +114,7 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
   assert.deepEqual(getFreeExplorationScenes(registry).map(([key]) => key), ['binary', 'three', 'cluster']);
   assert.equal(resolveStartupScene('solar', registry), 'solar');
   assert.equal(resolveStartupScene('kepler2', registry), 'kepler2');
+  assert.equal(resolveStartupScene('kepler3', registry), 'kepler3');
   assert.equal(resolveStartupScene('not-a-scene', registry), 'binary');
   assert.equal(resolveStartupScene(null, registry), 'binary');
 });
@@ -116,9 +122,9 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
 
 test('solar-system and Kepler workspaces expose only their own scenes', async () => {
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
-  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2'].map(key => [key, { name: key }]));
+  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
-  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2']);
+  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
   assert.deepEqual(getWorkspaceScenes('unknown', registry), []);
 });
 
@@ -263,7 +269,8 @@ test('workspace initializer DOM contracts match the controls present on each pag
   const contracts = [
     ['explore', 'src/workspaces/explore.js', 'explore/index.html'],
     ['solar-system', 'src/workspaces/solar-system.js', 'solar-system/index.html'],
-    ['kepler', 'src/workspaces/kepler.js', 'kepler/index.html']
+    ['kepler', 'src/workspaces/kepler.js', 'kepler/index.html'],
+    ['kepler-third-law', 'src/workspaces/kepler-third-law.js', 'kepler/index.html']
   ];
 
   for (const [workspace, modulePath, pagePath] of contracts) {
