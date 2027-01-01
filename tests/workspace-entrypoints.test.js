@@ -97,3 +97,12 @@ test('scene list is rendered from the active workspace policy', () => {
   assert.match(source, /workspaceMode==='free-exploration'\?getFreeExplorationScenes\(scenes\):getWorkspaceScenes\(workspaceMode,scenes\)/);
   assert.match(source, /requestedScene==='solar'\?'solar-system':\['kepler','kepler2'\]\.includes\(requestedScene\)\?'kepler':document\.body\.dataset\.workspace\|\|'free-exploration'/);
 });
+
+
+test('solar-system WebGL renderer uses the repository-local Three.js module', async () => {
+  const renderer = read('src/render/solar-system-3d.js');
+  const vendor = read('src/vendor/three.module.min.js');
+  assert.match(renderer, /from ['"]\.\.\/vendor\/three\.module\.min\.js['"]/);
+  assert.doesNotMatch(renderer, /cdn\.jsdelivr\.net\/npm\/three|unpkg\.com\/three/);
+  assert.match(vendor, /Three\.js Authors/);
+});
