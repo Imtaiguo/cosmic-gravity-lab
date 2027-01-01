@@ -48,3 +48,18 @@ export function playbackStepSize(sceneStepSize, { solar = false, speed = 1 } = {
   if (!Number.isFinite(speed) || speed <= 0) throw new RangeError('playback speed must be positive and finite');
   return solar ? sceneStepSize * Math.max(1, speed / 10) / 6000 : sceneStepSize;
 }
+
+
+/** Determine how many fixed physics steps fit in this frame without exceeding its work budget. */
+export function consumePlaybackSteps(accumulator, stepSize, maxSteps = 500) {
+  if (!Number.isFinite(accumulator) || accumulator < 0) throw new RangeError('playback accumulator must be finite and non-negative');
+  if (!Number.isFinite(stepSize) || stepSize <= 0) throw new RangeError('playback step size must be positive and finite');
+  if (!Number.isInteger(maxSteps) || maxSteps < 1) throw new RangeError('playback step budget must be a positive integer');
+  let remaining = accumulator;
+  let steps = 0;
+  while (remaining >= stepSize && steps < maxSteps) {
+    remaining -= stepSize;
+    steps += 1;
+  }
+  return { steps, accumulator: remaining };
+}
