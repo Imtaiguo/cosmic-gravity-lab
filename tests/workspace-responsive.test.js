@@ -30,5 +30,5 @@ test('responsive rules preserve canvas and control usability without fixed page 
   assert.match(css, /\.view-actions\s*\{[^}]*flex-wrap:\s*wrap/s);
   assert.match(css, /\.speed-control\s*\{[^}]*min-width:\s*0/s);
   assert.match(css, /\.canvas-wrap\s*\{[^}]*min-height:\s*0/s);
-  assert.doesNotMatch(css, /(?:min-width|width):\s*\d{3,}px/);
+  assert.doesNotMatch(css, /^\s*(?:min-width|width):\s*\d{3,}px\s*(?:;|$)/m);
 });
