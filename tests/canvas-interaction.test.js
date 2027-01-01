@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bindCanvasInteractions } from '../src/view/canvas-interaction.js';
@@ -95,4 +96,15 @@ test('P toggles playback in 3D and clear releases held movement keys', () => {
     env.controller.updateCameraMovement(1);
     assert.deepEqual(env.state.camera3d.target, before);
   } finally { env.restore(); }
+});
+
+
+test('main entry point delegates pointer and keyboard handling to the interaction controller', () => {
+  const source = readFileSync('src/main.js', 'utf8');
+  assert.match(source, /bindCanvasInteractions\(/);
+  assert.match(source, /canvasInteractions\.updateCameraMovement\(elapsed\)/);
+  assert.match(source, /canvasInteractions\.clear\(\)/);
+  assert.doesNotMatch(source, /addEventListener\('pointerdown'/);
+  assert.doesNotMatch(source, /addEventListener\('pointermove'/);
+  assert.doesNotMatch(source, /addEventListener\('keydown'/);
 });
