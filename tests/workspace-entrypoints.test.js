@@ -44,6 +44,7 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.match(page, /id="kepler-second-law-panel"/);
   assert.match(page, /id="kepler-third-law-panel"/);
   assert.match(page, /id="kepler3-axis"/);
+  assert.match(page, /id="kepler3-measured-period"/);
   assert.match(page, /id="kepler3-eccentricity"/);
   assert.match(page, /id="kepler3-central-mass"/);
   assert.match(page, /id="kepler3-comparison"/);
