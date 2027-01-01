@@ -154,7 +154,7 @@ function loadKeplerSecondLaw({radiusAu=kepler2Experiment.radiusAu,speedRatio=kep
  if(viewMode==='3d')deactivate3D();
  viewMode='2d';$('view-mode').textContent='切换 3D';
  activeScene='kepler2';system=new GravitySystem(state);initialSnapshot=system.snapshot();initialEnergy=system.diagnostics().total;
- dt=1/2400;accumulator=0;trails.clear();selectedId='test-planet';lastBodyCount=system.bodies.length;
+ dt=1/2400;accumulator=0;trails.clear();$('trail-control').checked=true;configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});selectedId='test-planet';lastBodyCount=system.bodies.length;
  camera={x:0,y:0,scale:keplerSecondLawViewScale()};bodySizeScale=1.35;
  $('kepler-lab-panel').hidden=true;$('kepler-second-law-panel').hidden=false;
  $('kepler2-radius').value=String(kepler2Experiment.radiusAu);$('kepler2-radius-value').textContent=kepler2Experiment.radiusAu.toFixed(2)+' AU';
