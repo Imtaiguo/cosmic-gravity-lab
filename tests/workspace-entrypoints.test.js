@@ -225,6 +225,7 @@ test('Kepler controls are initialized by the Kepler workspace module', async () 
   let previewCalls = 0, applyCalls = 0, secondLawCalls = 0;
   const $ = id => elements[id];
   initKeplerWorkspace({ $, refreshKeplerPreview: () => previewCalls++, applyKeplerControls: () => applyCalls++, applyKeplerSecondLawControls: () => secondLawCalls++ });
+  elements['kepler-preset'].onchange({ target: { value: 'parabolic' } });
   assert.equal(elements['kepler-semi-major-input'].disabled, true);
   assert.equal(elements['kepler-periapsis-field'].hidden, false);
   elements['kepler-eccentricity-input'].oninput({ target: { value: '0.4' } });
