@@ -108,7 +108,8 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
     three: { name: 'Three', bodies: [{ id: 'a' }, { id: 'b' }, { id: 'c' }] },
     cluster: { name: 'Cluster', bodies: [{ id: 'a' }] },
     kepler: { name: 'Kepler I', bodies: [] },
-    kepler2: { name: 'Kepler II', bodies: [] }
+    kepler2: { name: 'Kepler II', bodies: [] },
+    kepler3: { name: 'Kepler III', bodies: [] }
   };
   assert.deepEqual(FREE_EXPLORATION_SCENE_KEYS, ['binary', 'three', 'cluster']);
   assert.deepEqual(getFreeExplorationScenes(registry).map(([key]) => key), ['binary', 'three', 'cluster']);
@@ -174,6 +175,9 @@ test('workspace context resolves explicit scene overrides without coupling works
   }), {
     workspaceMode: 'kepler',
     requestedScene: 'kepler2'
+  });
+  assert.deepEqual(resolveWorkspaceContext({ requestedScene: 'kepler3', declaredWorkspace: 'solar-system' }), {
+    workspaceMode: 'kepler', requestedScene: 'kepler3'
   });
   assert.deepEqual(resolveWorkspaceContext({
     requestedScene: null,
