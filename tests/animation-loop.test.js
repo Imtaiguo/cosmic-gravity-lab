@@ -40,10 +40,10 @@ test('start is idempotent and stop prevents further frames', () => {
   h.frame(1000);
   assert.equal(h.loop.stop(), true);
   assert.equal(h.loop.stop(), false);
-  const scheduled = h.queue.length;
+  assert.equal(h.queue.length, 1);
   h.frame(1016);
   assert.equal(h.frames.length, 1);
-  assert.equal(h.queue.length, scheduled);
+  assert.equal(h.queue.length, 0);
 });
 
 test('invalid frame configuration is rejected', () => {
