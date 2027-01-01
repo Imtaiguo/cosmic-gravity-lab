@@ -132,7 +132,7 @@ export const KEPLER_ORBIT_LABELS = Object.freeze({
  * Returned points are relative to the central body in the simulation's inertial XY plane.
  * This guide is geometric only; the planet itself remains numerically integrated.
  */
-export function calculateKeplerConicGuide(elements, { samples = 240, maxRadiusFactor = 3 } = {}) {
+export function calculateKeplerConicGuide(elements, { samples = 240, maxRadiusFactor = 2 } = {}) {
   if (!elements || !Number.isFinite(elements.eccentricity) || !Number.isFinite(elements.angularMomentum)
     || !Number.isFinite(elements.mu) || elements.mu <= 0 || elements.angularMomentum <= 0
     || !Number.isInteger(samples) || samples < 24 || !Number.isFinite(maxRadiusFactor) || maxRadiusFactor <= 1) {
