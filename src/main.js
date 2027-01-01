@@ -29,7 +29,7 @@ const { workspaceMode } = resolveWorkspaceContext({
 const $=id=>document.getElementById(id),canvas=$('universe'),ctx=canvas.getContext('2d');
 const playbackState=createPlaybackState();
 const sceneRuntime=createSceneRuntimeState();
-let system,initialSnapshot,selectedId=null,sceneRuntime.activeScene='binary',trails=new Map(),lastFrame=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},bodySizeScale=1.35,camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
+let system,initialSnapshot,selectedId=null,trails=new Map(),lastFrame=0,frameCount=0,fpsStamp=0,camera={x:0,y:0,scale:1.35},bodySizeScale=1.35,camera3d={targetId:null,target:{x:0,y:0,z:0},distance:55},drag=null,viewMode='2d',orbit={yaw:0,pitch:.28},solarRenderer=null,solarRendererPromise=null;
 let dt=.008,stressRestore=null,simulationEpoch=null,keplerExperiment={semiMajorAxisAu:1,eccentricity:0,orientationDeg:0,periapsisAu:1},keplerTrailSampleInterval=1/365.25/500;
 let kepler2SweepHistory=[],kepler2SweepStartTime=0,kepler2SectorDuration=0,kepler2TheoreticalArealVelocity=0,kepler2Experiment={radiusAu:1,speedRatio:.8};
 let keplerPreviewGuide=null;
