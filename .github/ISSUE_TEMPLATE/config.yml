@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 项目协作手册
+    url: https://github.com/Imtaiguo/cosmic-gravity-lab/blob/main/docs/collaboration.md
+    about: 提交任务前，请先阅读协作流程和科学内容标准。
