@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="沿着人类仰望星空的足迹，探索天文学如何一步步改变我们对宇宙的认识。">
+<title>天文学发展史 · Cosmic Gravity Lab</title>
+<link rel="stylesheet" href="../src/styles/design-tokens.css">
+<link rel="stylesheet" href="../src/styles/shared-components.css">
+<link rel="stylesheet" href="../src/styles/astronomy-history.css">
+</head>
+<body class="history-page">
+<header class="history-nav">
+  <a class="history-brand" href="../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
+  <nav aria-label="平台导航"><a href="../">平台首页</a><a href="../explore/">自由探索</a><a href="../solar-system/">太阳系探索</a><a href="../kepler/">开普勒实验室</a><a href="./" aria-current="page">天文学历史</a></nav>
+</header>
+<main>
+  <section class="history-hero">
+    <div class="hero-stars" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="history-eyebrow"><i></i> A JOURNEY THROUGH HUMANITY'S COSMIC STORY</span>
+      <p class="hero-overline">COSMIC HISTORY · 天文学发展史</p>
+      <h1>我们如何<br><em>认识宇宙</em></h1>
+      <p class="hero-description">从古代文明记录第一颗星辰，到望远镜凝视遥远星系。沿着人类探索天空的足迹，重新走过那些改变宇宙观的时刻。</p>
+      <a class="history-primary" href="#timeline">开启时间之旅 <span aria-hidden="true">↓</span></a>
+      <span class="hero-footnote">一段跨越数千年的探索 · 从仰望，到理解</span>
+    </div>
+    <div class="cosmic-dial" aria-hidden="true">
+      <span class="dial-orbit orbit-one"></span><span class="dial-orbit orbit-two"></span><span class="dial-orbit orbit-three"></span>
+      <span class="dial-sun"></span><span class="dial-planet planet-one"></span><span class="dial-planet planet-two"></span><span class="dial-planet planet-three"></span>
+      <span class="dial-caption">THE KNOWN<br>UNIVERSE</span>
+    </div>
+    <div class="hero-bottom"><span>01 — THE BEGINNING</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+  </section>
+
+  <section class="history-intro" aria-labelledby="intro-title">
+    <div><span class="section-kicker">A STORY OF DISCOVERY</span><h2 id="intro-title">每一次仰望，<br>都让宇宙变得不同。</h2></div>
+    <p>天文学并不是一套从一开始就完整的知识。它来自长期观测、数学推演、技术革新，也来自一代代人对旧解释的追问。沿着时间前进，看看人类如何一次次改变自己对天空的理解。</p>
+  </section>
+
+  <section class="timeline-section" id="timeline" aria-labelledby="timeline-title">
+    <div class="section-heading"><div><span class="section-kicker">THE GRAND TIMELINE</span><h2 id="timeline-title">穿越天文学的历史长河</h2><p>选择一个时代，沿着关键发现进入对应的历史章节。</p></div><span class="timeline-count">数千年 · 持续探索</span></div>
+    <div class="era-filters" role="group" aria-label="按历史阶段筛选">
+      <button class="era-filter is-active" type="button" data-filter="all" aria-pressed="true">全部时代</button>
+      <button class="era-filter" type="button" data-filter="ancient" aria-pressed="false">古代观测</button>
+      <button class="era-filter" type="button" data-filter="revolution" aria-pressed="false">观念革命</button>
+      <button class="era-filter" type="button" data-filter="modern" aria-pressed="false">现代天文学</button>
+      <button class="era-filter" type="button" data-filter="space" aria-pressed="false">太空时代</button>
+    </div>
+    <div class="timeline-track" id="timeline-track">
+      <article class="era-card era-ancient" data-era="ancient">
+        <div class="era-art art-ancient"><span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-horizon"></span><span class="art-observatory"></span></div>
+        <div class="era-meta"><span>01 / ANCIENT SKY</span><span>远古—古代</span></div>
+        <h3>仰望星空的文明</h3><p>历法、星表与天象记录：不同文明如何把天空变成可以理解的秩序？</p>
+        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+      </article>
+      <article class="era-card era-ancient" data-era="ancient">
+        <div class="era-art art-geocentric"><span class="geo-ring ring-a"></span><span class="geo-ring ring-b"></span><span class="geo-earth"></span><span class="geo-dot"></span></div>
+        <div class="era-meta"><span>02 / GEOCENTRIC MODEL</span><span>古典时代—中世纪</span></div>
+        <h3>地心宇宙的秩序</h3><p>从古希腊几何模型到托勒密体系，人们如何解释行星复杂的视运动？</p>
+        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+      </article>
+      <article class="era-card era-revolution" data-era="revolution">
+        <div class="era-art art-heliocentric"><span class="helio-orbit orbit-a"></span><span class="helio-orbit orbit-b"></span><span class="helio-sun"></span><span class="helio-earth"></span></div>
+        <div class="era-meta"><span>03 / HELIOCENTRIC REVOLUTION</span><span>16—17世纪</span></div>
+        <h3>日心说与观念革命</h3><p>哥白尼提出新体系，伽利略带来望远镜证据，宇宙中心的位置被重新思考。</p>
+        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+      </article>
+      <article class="era-card era-revolution" data-era="revolution">
+        <div class="era-art art-kepler"><span class="kepler-sun"></span><span class="kepler-ellipse"></span><span class="kepler-planet"></span><span class="kepler-focus"></span></div>
+        <div class="era-meta"><span>04 / CELESTIAL MECHANICS</span><span>17世纪</span></div>
+        <h3>开普勒与牛顿</h3><p>椭圆轨道、行星运动定律与万有引力，天体运动逐渐拥有统一的数学解释。</p>
+        <a href="../kepler/" class="era-link">进入开普勒实验室 <span>↗</span></a>
+      </article>
+      <article class="era-card era-modern" data-era="modern">
+        <div class="era-art art-modern"><span class="modern-galaxy"></span><span class="modern-star"></span><span class="modern-glow"></span></div>
+        <div class="era-meta"><span>05 / MODERN ASTRONOMY</span><span>18—20世纪</span></div>
+        <h3>走向星系与时空</h3><p>恒星、星系、相对论与宇宙膨胀：人类发现太阳系只是浩瀚宇宙的一隅。</p>
+        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+      </article>
+      <article class="era-card era-space" data-era="space">
+        <div class="era-art art-space"><span class="space-planet"></span><span class="space-satellite"></span><span class="space-beam"></span></div>
+        <div class="era-meta"><span>06 / SPACE AGE</span><span>20世纪至今</span></div>
+        <h3>走出地球，凝望深空</h3><p>人造卫星、载人航天与空间望远镜，让探索从地面观测延伸到宇宙深处。</p>
+        <a href="#exhibitions" class="era-link">探索这一时代 <span>↗</span></a>
+      </article>
+    </div>
+    <p class="timeline-hint"><span aria-hidden="true">←</span> 在时间长河中横向浏览 <span aria-hidden="true">→</span></p>
+    <p class="filter-empty" id="filter-empty" hidden>这个筛选条件下暂时没有展项。</p>
+  </section>
+
+  <section class="exhibition-section" id="exhibitions">
+    <div class="section-heading"><div><span class="section-kicker">ENTER THE EXHIBITION</span><h2>从一个问题，走进一段历史</h2><p>未来的专题展厅将把历史故事、原始资料与互动模型连接起来。</p></div><span class="exhibition-note">展厅正在逐步建设</span></div>
+    <div class="exhibition-grid">
+      <article class="exhibition-card exhibition-featured"><div class="exhibition-visual visual-geocentric"><span>EARTH</span><i></i></div><div class="exhibition-copy"><span class="exhibition-tag">历史模型 · 筹备中</span><h3>如果地球是宇宙中心？</h3><p>走进地心体系，理解古人如何用本轮与均轮解释行星逆行。</p><span class="exhibition-status">互动模型建设中</span></div></article>
+      <article class="exhibition-card"><div class="exhibition-visual visual-kepler"><span>KEPLER</span><i></i></div><div class="exhibition-copy"><span class="exhibition-tag">科学发现 · 筹备中</span><h3>圆形轨道为何不够？</h3><p>从第谷的观测资料出发，追寻开普勒发现椭圆轨道的过程。</p><span class="exhibition-status">史料与实验设计中</span></div></article>
+      <article class="exhibition-card"><div class="exhibition-visual visual-newton"><span>GRAVITY</span><i></i></div><div class="exhibition-copy"><span class="exhibition-tag">科学思想 · 筹备中</span><h3>地上的苹果与天上的月亮</h3><p>探索牛顿如何尝试用同一套引力规律理解地面与天体运动。</p><span class="exhibition-status">互动模型建设中</span></div></article>
+    </div>
+  </section>
+
+  <section class="history-bridge">
+    <div><span class="section-kicker">FROM HISTORY TO EXPERIMENT</span><h2>理解发现，也亲自探索。</h2><p>历史告诉我们科学思想如何诞生，实验则让我们亲自观察这些规律如何运作。</p></div>
+    <a href="../kepler/" class="history-primary">前往开普勒实验室 <span>↗</span></a>
+  </section>
+</main>
+<footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../">返回平台首页 ↑</a></footer>
+<script type="module" src="../src/astronomy-history.js"></script>
+</body>
+</html>
