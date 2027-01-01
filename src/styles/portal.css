@@ -31,3 +31,29 @@
   .system-card{min-height:245px}
   .platform-principles{grid-template-columns:1fr;gap:22px}
 }
+
+/* Two-part portal information architecture: history first, simulation workspaces second. */
+.learning-paths{padding-top:54px}
+.history-path{position:relative;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:36px;min-height:270px;padding:34px 40px;overflow:hidden;border:1px solid rgba(214,177,111,.28);border-radius:16px;background:linear-gradient(112deg,rgba(55,43,31,.48),rgba(16,25,40,.88) 68%),radial-gradient(circle at 82% 50%,rgba(199,157,91,.13),transparent 35%)}
+.history-path-copy{position:relative;z-index:1;max-width:660px}
+.history-path .eyebrow{color:#d6b77d}
+.history-path h2{margin:13px 0 8px;font-size:clamp(27px,3vw,36px);letter-spacing:-.04em}
+.history-path-copy>p{max-width:620px;color:var(--muted);font-size:12px;line-height:1.9;margin:8px 0}
+.history-path-copy .history-path-lead{color:#e3d2b2;font-size:14px}
+.history-path-action{display:inline-flex;align-items:center;gap:34px;margin-top:16px;padding:12px 16px;border:1px solid rgba(214,183,125,.48);border-radius:8px;color:#f0d8a9;text-decoration:none;font-size:12px;transition:background .18s,border-color .18s}
+.history-path-action:hover{background:rgba(214,183,125,.1);border-color:rgba(214,183,125,.8)}
+.history-path-action b{font-size:15px}
+.history-path-art{position:relative;min-height:190px;display:grid;place-items:center;isolation:isolate}
+.history-path-art:before{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff0c8,#d4a65f 48%,#80522d 72%);box-shadow:0 0 48px rgba(218,172,103,.2);z-index:1}
+.history-orbit{position:absolute;border:1px solid rgba(218,188,137,.35);border-radius:50%;transform:rotate(-25deg)}
+.history-orbit-a{width:250px;height:95px}
+.history-orbit-b{width:190px;height:150px;transform:rotate(48deg)}
+.history-star{position:absolute;color:#f0d8a9;text-shadow:0 0 15px rgba(240,216,169,.7)}
+.history-star-a{top:28px;right:23%;font-size:20px}
+.history-star-b{bottom:26px;left:17%;font-size:16px}
+.history-art-caption{position:absolute;right:0;bottom:0;color:rgba(226,203,163,.62);font:9px/1.8 var(--font-mono);letter-spacing:.18em;text-align:right}
+.systems{padding:58px 0 62px}
+.system-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.system-card{min-height:278px}
+@media(max-width:1000px){.system-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.history-path{grid-template-columns:1fr .55fr;padding:30px}}
+@media(max-width:760px){.learning-paths{padding-top:36px}.history-path{grid-template-columns:1fr;gap:8px;padding:25px 22px}.history-path-art{min-height:145px}.history-art-caption{right:4px}.system-grid{grid-template-columns:1fr}.systems{padding-top:42px}.system-card{min-height:235px}}
