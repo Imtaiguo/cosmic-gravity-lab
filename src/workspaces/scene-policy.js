@@ -1,5 +1,5 @@
 export const FREE_EXPLORATION_SCENE_KEYS = Object.freeze(['binary', 'three', 'cluster']);
-const SUPPORTED_STARTUP_SCENES = Object.freeze(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2']);
+const SUPPORTED_STARTUP_SCENES = Object.freeze(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3']);
 
 export function getFreeExplorationScenes(sceneRegistry) {
   const allowed = new Set(FREE_EXPLORATION_SCENE_KEYS);
@@ -14,7 +14,7 @@ export function resolveStartupScene(requestedScene, sceneRegistry) {
 
 export const WORKSPACE_SCENE_KEYS = Object.freeze({
   'solar-system': Object.freeze(['solar']),
-  kepler: Object.freeze(['kepler', 'kepler2'])
+  kepler: Object.freeze(['kepler', 'kepler2', 'kepler3'])
 });
 
 export function getWorkspaceScenes(workspace, sceneRegistry) {
