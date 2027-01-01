@@ -37,3 +37,12 @@ test("history is a standalone feature section, not a fourth workspace card", () 
   assert.match(css, /\.history-path\s*\{/);
   assert.match(css, /\.system-grid\s*\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
 });
+
+
+test("homepage hero has layered deep-space atmosphere without replacing its gravity illustration", () => {
+  assert.match(css, /\.hero::before\s*\{/);
+  assert.match(css, /\.hero::after\s*\{/);
+  assert.match(css, /radial-gradient\(1\.2px 1\.2px at/);
+  assert.match(css, /\.hero-gravity-art\s*\{/);
+  assert.match(css, /prefers-reduced-motion/);
+});
