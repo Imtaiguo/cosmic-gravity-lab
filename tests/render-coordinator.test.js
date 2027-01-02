@@ -6,7 +6,7 @@ import { renderFrame } from '../src/view/render-coordinator.js';
 test('3D mode delegates to the Solar System renderer when it is ready', () => {
   const calls = [];
   const renderer = { render: (...args) => calls.push(args) };
-  const state = { bodies: [{ id: 'earth' }], camera: { distance: 10 }, orbit: { yaw: .2 }, selectedId: 'earth', trails: new Map() };
+  const state = { bodies: [{ id: 'earth' }], camera: { distance: 10, freeFlight: { active: true } }, orbit: { yaw: .2 }, selectedId: 'earth', trails: new Map() };
   const result = renderFrame({
     viewMode: '3d', solarRenderer: renderer, ...state,
     showTrails: true, showLabels: false,
@@ -52,5 +52,5 @@ test('Solar System renderer exposes the final rendered camera pose on every fram
   assert.match(source, /this\.camera\.position\.x\.toFixed\(3\)/);
   assert.match(source, /this\.camera\.rotation\.y\)\.toFixed\(1\)/);
   assert.match(source, /this\.camera\.rotation\.x\)\.toFixed\(1\)/);
-  assert.ok(source.indexOf('this.debugOverlay.textContent=') < source.indexOf('this.renderer.render(this.scene,this.camera)'));
+  assert.ok(source.indexOf('this.debugOverlay.textContent=`${this.debugMode}') < source.indexOf('this.renderer.render(this.scene,this.camera)'));
 });
