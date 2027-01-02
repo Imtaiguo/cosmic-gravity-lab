@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  adaptiveFlightSpeed, adjustFlightSpeedMultiplier, applyFreeFlightLook,
-  clampPointerDelta, freeFlightForward, freeFlightRight, stepFreeFlight
+  adaptiveFlightSpeed, adjustFlightSpeedMultiplier, applyFreeFlightLook, createFreeFlightState,
+  clampPointerDelta, freeFlightForward, freeFlightRight, restoreOrbitCameraPose, stepFreeFlight
 } from '../src/view/free-flight.js';
 
 const makeFlight = () => ({
@@ -80,4 +80,23 @@ test('wheel speed multiplier is bounded', () => {
   assert.equal(flight.speedMultiplier, 20);
   for (let i = 0; i < 200; i++) adjustFlightSpeedMultiplier(flight, 1);
   assert.equal(flight.speedMultiplier, .1);
+});
+
+test('orbit-to-FPS and FPS-to-orbit transitions preserve the exact camera pose', () => {
+  const target = { x: 2.4, y: -1.3, z: .7 };
+  const orbit = { yaw: .83, pitch: -.31 };
+  const distance = 7.5;
+  const flight = createFreeFlightState(target, distance, orbit);
+  const restored = restoreOrbitCameraPose(flight, distance);
+  const cp = Math.cos(restored.orbit.pitch);
+  const cameraPosition = {
+    x: restored.target.x + distance * cp * Math.sin(restored.orbit.yaw),
+    y: restored.target.y - distance * cp * Math.cos(restored.orbit.yaw),
+    z: restored.target.z + distance * Math.sin(restored.orbit.pitch)
+  };
+  assert.ok(Math.abs(cameraPosition.x - flight.position.x) < 1e-12);
+  assert.ok(Math.abs(cameraPosition.y - flight.position.y) < 1e-12);
+  assert.ok(Math.abs(cameraPosition.z - flight.position.z) < 1e-12);
+  assert.ok(Math.abs(restored.orbit.yaw - orbit.yaw) < 1e-12);
+  assert.ok(Math.abs(restored.orbit.pitch - orbit.pitch) < 1e-12);
 });
