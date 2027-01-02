@@ -49,18 +49,29 @@ test("simulation state and simulation time live together in the canvas status to
   }
 });
 
-test("help remains beside reset and back breadcrumbs return directly to Science Laboratories", () => {
+test("workspace breadcrumbs follow the Newton laboratory hierarchy", () => {
   for (const path of ["explore/index.html", "solar-system/index.html", "kepler/index.html", "newton/orbital-speed/index.html"]) {
     const page = readPage(path);
     const toolbar = page.slice(page.indexOf('<div class="stage-toolbar">'), page.indexOf('<div class="canvas-wrap"'));
     assert.match(toolbar, /id="reset-scene"[\s\S]*?id="help-btn"/);
   }
   assert.match(readPage("kepler/index.html"), /class="workspace-back-link" href="\.\.\/laboratories\/">← 返回科学实验室/);
-  for (const path of pages.map(([path]) => path).filter(path => path.startsWith("newton/") && path !== "newton/index.html")) {
-    assert.match(readPage(path), /class="[^"]*workspace-back-link" href="\.\.\/\.\.\/laboratories\/">← 返回科学实验室/);
-  }
-});
 
+  const newtonExperiments = [
+    "newton/cavendish/index.html",
+    "newton/energy-conservation/index.html",
+    "newton/gravity-assist/index.html",
+    "newton/inverse-square/index.html",
+    "newton/lagrange-points/index.html",
+    "newton/orbital-speed/index.html",
+    "newton/shell-theorem/index.html",
+    "newton/tidal-forces/index.html"
+  ];
+  for (const path of newtonExperiments) {
+    assert.match(readPage(path), /class="[^"]*workspace-back-link" href="\.\.\/">← 返回牛顿引力实验室</, path + " must return to the Newton laboratory hub");
+  }
+  assert.match(readPage("newton/index.html"), /class="workspace-back-link" href="\.\.\/laboratories\/">← 返回科学实验室/, "Newton hub must return to Science Laboratories");
+});
 test("workspace navigation styling is explicit, self-contained, and responsive", () => {
   const css = readFileSync(new URL("../src/styles/shared-components.css", import.meta.url), "utf8");
   assert.match(css, /\.workspace-platform-header \.platform-top-nav\s*\{/);
