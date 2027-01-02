@@ -94,3 +94,14 @@ test('torsion balance diagram exposes independently movable source masses and ar
   assert.match(reversed, /id="cav-source-pair" transform="rotate\(180 260 168\)"/);
   assert.match(normal, /id="cav-arm-moving"/);
 });
+
+
+test('source-mass labels remain upright when the masses switch sides', () => {
+  const profile = calculateCavendishExperiment();
+  const normal = renderCavendishDiagram(profile, { sourceSide: 1 });
+  const reversed = renderCavendishDiagram(profile, { sourceSide: -1 });
+  assert.match(normal, /transform="rotate\(0 148 47\)"/);
+  assert.match(normal, /transform="rotate\(0 372 292\)"/);
+  assert.match(reversed, /transform="rotate\(180 148 47\)"/);
+  assert.match(reversed, /transform="rotate\(180 372 292\)"/);
+});
