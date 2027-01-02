@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../src/styles/portal.css", import.meta.url), "utf8");
+const platformCss = readFileSync(new URL("../src/styles/platform-architecture.css", import.meta.url), "utf8");
 
 test("portal presents the six platform sections in the agreed architecture", () => {
   const sectionIds = ["section-history","section-universe","section-laboratories","section-learning","section-playground","section-copilot"];
@@ -42,8 +43,8 @@ test("history is represented as the first independent section of the six-section
   assert.ok(history >= 0 && universe > history);
   assert.match(html, /<h3>天文学历史博物馆<\/h3>/);
   assert.match(html, /沿着天文学发展的历史长河/);
-  assert.match(css, /\.platform-directory-card\s*\{/);
-  assert.match(css, /\.platform-directory-grid\s*\{/);
+  assert.match(platformCss, /\.platform-directory-card\s*\{/);
+  assert.match(platformCss, /\.platform-directory-grid\s*\{/);
 });
 
 test("homepage hero has layered deep-space atmosphere without replacing its gravity illustration", () => {
