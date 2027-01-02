@@ -66,7 +66,7 @@ test('Kepler simulation inspector remains visible and reports selected-body prop
   assert.match(source, /drawKeplerPreviewGuide\(\)/);
   assert.match(source, /当前模拟尚未改变/);
   assert.match(source, /initKeplerWorkspace\(\{/);
-  assert.match(source, /\['kepler','kepler2','kepler3'\]\.includes\(sceneRuntime\.activeScene\)/);
+  assert.match(source, /\['kepler','kepler2','kepler3','escape'\]\.includes\(sceneRuntime\.activeScene\)/);
 });
 
 test('Kepler workspace styles do not suppress the law experiment panels', () => {
