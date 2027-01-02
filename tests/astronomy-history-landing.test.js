@@ -144,3 +144,38 @@ test("the second geocentric exhibition tells the full historical development and
   assert.match(landing, /href="\.\/eras\/geocentric-order\/" class="era-link"/);
   assert.match(landing, /href="\.\/eras\/heliocentric-revolution\/" class="era-link"/);
 });
+
+
+test("all ten era rooms follow the sequential previous/next/return navigation rule", () => {
+  const rooms = [
+    ["first-sky", "next"],
+    ["geocentric-order", "middle"],
+    ["heliocentric-revolution", "middle"],
+    ["galileo-telescope", "middle"],
+    ["kepler-orbits", "middle"],
+    ["newton-gravity", "middle"],
+    ["stellar-astrophysics", "middle"],
+    ["relativity-expanding-universe", "middle"],
+    ["space-age-black-holes", "middle"],
+    ["multimessenger-astronomy", "last"]
+  ];
+  for (const [slug, position] of rooms) {
+    const file = new URL("../astronomy-history/eras/" + slug + "/index.html", import.meta.url);
+    assert.equal(existsSync(file), true, "missing era room: " + slug);
+    const page = readFileSync(file, "utf8");
+    assert.match(page, /class="era-nav-return"[^>]*href="\.\.\/\.\.\/#timeline"/, "missing history return: " + slug);
+    if (position === "next") {
+      assert.doesNotMatch(page, /class="era-nav-link era-nav-previous"/, "first room must not have a previous-era link");
+      assert.match(page, /class="era-nav-link era-nav-next"/, "first room needs next-era navigation");
+    } else if (position === "middle") {
+      assert.match(page, /class="era-nav-link era-nav-previous"/, "middle room needs previous-era navigation: " + slug);
+      assert.match(page, /class="era-nav-link era-nav-next"/, "middle room needs next-era navigation: " + slug);
+    } else {
+      assert.match(page, /class="era-nav-link era-nav-previous"/, "last room needs previous-era navigation");
+      assert.doesNotMatch(page, /class="era-nav-link era-nav-next"/, "last room must not have a next-era link");
+    }
+  }
+  for (const slug of ["heliocentric-revolution", "galileo-telescope", "kepler-orbits", "newton-gravity"]) {
+    assert.ok(landing.includes('href="./eras/' + slug + '/" class="era-link"'), "missing timeline destination: " + slug);
+  }
+});
