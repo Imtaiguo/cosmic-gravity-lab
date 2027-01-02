@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateTidalProfile } from '../src/workspaces/tidal-forces.js';
+import { calculateTidalProfile, calculateDisruptionState } from '../src/workspaces/tidal-forces.js';
 
 test('tidal differential acceleration is positive and increases as separation shrinks', () => {
   const near = calculateTidalProfile({ distancePrimaryRadii: 2.5 });
@@ -46,4 +46,24 @@ test('Newton tidal experiment is a standalone fourth scene', async () => {
   assert.match(page, /id="tide-diagram"/);
   assert.match(page, /id="tide-curve"/);
   assert.doesNotMatch(page, /id="inverse-square-panel"|id="circular-orbit-panel"|id="energy-chart"/);
+});
+
+test('tidal disruption stages progress continuously toward the rigid Roche region', () => {
+  const distant = calculateDisruptionState(calculateTidalProfile({ distancePrimaryRadii: 6 }));
+  const near = calculateDisruptionState(calculateTidalProfile({ distancePrimaryRadii: 2 }));
+  const deep = calculateDisruptionState(calculateTidalProfile({ distancePrimaryRadii: 1.4 }));
+  assert.equal(distant.stage, 'stable');
+  assert.ok(near.progress > distant.progress);
+  assert.ok(deep.progress > near.progress);
+  assert.equal(deep.stage, 'debris');
+  assert.ok(deep.progress <= 1 && deep.progress >= 0);
+});
+
+test('tidal page exposes approach, reset, stage and accessible progress controls', async () => {
+  const { readFileSync } = await import('node:fs');
+  const page = readFileSync('newton/tidal-forces/index.html', 'utf8');
+  assert.match(page, /id="tide-approach"/);
+  assert.match(page, /id="tide-reset"/);
+  assert.match(page, /id="tide-disruption-stage"/);
+  assert.match(page, /id="tide-disruption-meter"[^>]*role="progressbar"/);
 });

@@ -80,28 +80,52 @@ export function calculateTidalProfile({
 
 const byId = ($, id) => $(id);
 
-function renderTidalDiagram(profile, satelliteRadiusKm) {
-  const strength = Math.max(0, Math.min(1, Math.log10(profile.tidalToSelfGravity + 1) / 2));
-  const stretch = 1 + strength * 0.65;
-  const bodyX = 190, bodyY = 112, bodyRx = 34, bodyRy = 24;
-  const satelliteX = 410, satelliteY = 112;
-  const moonRx = 17 * stretch, moonRy = 17 / stretch;
-  return '<svg viewBox="0 0 520 230" role="img" aria-label="中心天体与卫星两侧潮汐引力差示意图">' +
-    '<defs><radialGradient id="tide-primary"><stop offset="0" stop-color="#f5d58b"/><stop offset="1" stop-color="#b66f37"/></radialGradient></defs>' +
-    '<circle cx="' + bodyX + '" cy="' + bodyY + '" r="54" fill="none" stroke="#55728e" stroke-dasharray="4 5" opacity=".55"/>' +
-    '<circle cx="' + bodyX + '" cy="' + bodyY + '" r="34" fill="url(#tide-primary)"/>' +
-    '<ellipse cx="' + satelliteX + '" cy="' + satelliteY + '" rx="' + moonRx + '" ry="' + moonRy + '" fill="#79cbe5" stroke="#c3f1ff" stroke-width="1.5"/>' +
-    '<line x1="225" y1="112" x2="390" y2="112" stroke="#8fa8c1" stroke-dasharray="4 4"/>' +
-    '<path d="M390 112 l-8 -4 v8 z" fill="#8fa8c1"/>' +
-    '<path d="M432 112 l20 0 m-7 -6 l7 6 -7 6" stroke="#f4bd65" stroke-width="2" fill="none"/>' +
-    '<path d="M388 112 l-20 0 m7 -6 l-7 6 7 6" stroke="#72c7e8" stroke-width="2" fill="none"/>' +
-    '<text x="190" y="183" fill="#f4d59b" font-size="12" text-anchor="middle">中心天体</text>' +
-    '<text x="410" y="183" fill="#a9e6f5" font-size="12" text-anchor="middle">卫星</text>' +
-    '<text x="410" y="28" fill="#f4bd65" font-size="11" text-anchor="middle">近侧受到更强引力</text>' +
-    '<text x="410" y="211" fill="#8fa8c1" font-size="10" text-anchor="middle">示意形变 × ' + stretch.toFixed(2) + '</text>' +
-    '<text x="190" y="28" fill="#8fa8c1" font-size="10" text-anchor="middle">引力随距离变化</text></svg>';
+export function calculateDisruptionState(profile) {
+  const start = profile.rocheFluidRadii + 0.55;
+  const finish = Math.max(profile.rocheRigidRadii * 0.88, 1.01);
+  const progress = Math.max(0, Math.min(1, (start - profile.distancePrimaryRadii) / Math.max(0.01, start - finish)));
+  let stage = 'stable';
+  let label = '稳定状态';
+  if (progress >= 0.78) { stage = 'debris'; label = '碎片流 · 环状扩散'; }
+  else if (progress >= 0.56) { stage = 'fragmenting'; label = '持续瓦解 · 大块分离'; }
+  else if (progress >= 0.34) { stage = 'cracking'; label = '越过流体估计边界 · 裂纹出现'; }
+  else if (progress >= 0.12) { stage = 'stretching'; label = '潮汐拉伸 · 接近洛希极限'; }
+  return { progress, stage, label };
 }
 
+function renderTidalDiagram(profile) {
+  const { progress, stage, label } = calculateDisruptionState(profile);
+  const stretch = 1 + progress * 1.05;
+  const moonX = 500, moonY = 158;
+  const fragmentScale = progress >= 0.56 ? 0.55 : 1;
+  const rx = 27 * stretch * fragmentScale, ry = 25 / (1 + progress * 0.7) * fragmentScale;
+  const cracks = progress >= 0.34
+    ? '<path d="M490 137 l-7 12 9 5 -8 13 M507 133 l-5 13 8 8 -7 13 M497 157 l-10 5 5 10" fill="none" stroke="#18364b" stroke-width="2.2" stroke-linecap="round"/>'
+    : '';
+  const fragmentPositions = [
+    [moonX - 48 - progress * 22, moonY - 22 - progress * 15],
+    [moonX - 20 - progress * 15, moonY + 35 + progress * 20],
+    [moonX + 23 + progress * 28, moonY - 34 - progress * 17],
+    [moonX + 54 + progress * 40, moonY + 18 + progress * 28],
+    [moonX + 5 + progress * 14, moonY - 55 - progress * 26],
+    [moonX - 68 - progress * 28, moonY + 8 + progress * 13]
+  ];
+  const fragments = progress >= 0.56
+    ? fragmentPositions.map(([x,y],i) => '<path d="M' + (x-5).toFixed(1) + ' ' + (y-3).toFixed(1) + ' l8 -5 7 8 -9 7 z" fill="' + (i%2 ? '#91d8eb' : '#c0e7ef') + '" stroke="#e1f8ff" stroke-width="1"/>').join('')
+    : '';
+  const ring = progress >= 0.78
+    ? '<ellipse cx="350" cy="158" rx="215" ry="108" fill="none" stroke="#86cfe3" stroke-width="2" stroke-dasharray="2 9" opacity=".55"/><ellipse cx="350" cy="158" rx="195" ry="96" fill="none" stroke="#d2b78a" stroke-width="1.5" stroke-dasharray="1 12" opacity=".6"/>'
+    : '';
+  return '<svg viewBox="0 0 700 310" role="img" aria-label="卫星随着接近洛希极限逐渐拉伸、开裂并形成碎片流">' +
+    '<defs><radialGradient id="tide-primary"><stop offset="0" stop-color="#f5d58b"/><stop offset="1" stop-color="#a95e32"/></radialGradient><radialGradient id="tide-moon"><stop offset="0" stop-color="#b8e8f1"/><stop offset="1" stop-color="#5798b2"/></radialGradient></defs>' +
+    '<ellipse cx="350" cy="158" rx="260" ry="126" fill="none" stroke="#3c5871" stroke-dasharray="3 8" opacity=".45"/>' + ring +
+    '<circle cx="175" cy="158" r="78" fill="none" stroke="#526f89" stroke-dasharray="5 7" opacity=".5"/><circle cx="175" cy="158" r="65" fill="url(#tide-primary)" stroke="#f7d99b" stroke-width="1.5"/>' +
+    '<path d="M245 158 H438" stroke="#8ca9c0" stroke-dasharray="5 7" opacity=".65"/><path d="M430 151 l10 7 -10 7" fill="none" stroke="#8ca9c0"/>' +
+    '<ellipse cx="' + moonX + '" cy="' + moonY + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '" fill="url(#tide-moon)" stroke="#d5f5ff" stroke-width="2"/>' + cracks + fragments +
+    '<text x="175" y="260" fill="#f4d59b" font-size="14" text-anchor="middle">中心天体</text><text x="500" y="260" fill="#b9eaf5" font-size="14" text-anchor="middle">卫星</text>' +
+    '<text x="350" y="28" fill="#e9f4ff" font-size="15" text-anchor="middle">' + label + '</text>' +
+    '<text x="350" y="292" fill="#91a9bf" font-size="11" text-anchor="middle">教学可视化 · 形变与碎片运动为示意模型</text></svg>';
+}
 function renderTidalCurve(profile) {
   const values = profile.samples.map(point => point.tidalRatio);
   const max = Math.max(...values, 0.01);
@@ -122,7 +146,7 @@ export function initTidalForcesWorkspace({ $ }) {
   const ids = [
     'tide-primary-mass','tide-primary-radius','tide-satellite-density','tide-satellite-radius','tide-distance',
     'tide-primary-mass-value','tide-primary-radius-value','tide-satellite-density-value','tide-satellite-radius-value','tide-distance-value',
-    'tide-diagram','tide-curve','tide-near-delta','tide-far-delta','tide-self-gravity','tide-ratio','tide-roche-fluid','tide-roche-rigid','tide-insight'
+    'tide-diagram','tide-curve','tide-near-delta','tide-approach','tide-reset','tide-disruption-stage','tide-disruption-progress','tide-disruption-meter','tide-far-delta','tide-self-gravity','tide-ratio','tide-roche-fluid','tide-roche-rigid','tide-insight'
   ];
   if (ids.some(id => !byId($, id))) return null;
 
@@ -146,7 +170,11 @@ export function initTidalForcesWorkspace({ $ }) {
       $('tide-ratio').textContent = profile.tidalToSelfGravity.toFixed(3) + ' ×';
       $('tide-roche-fluid').textContent = profile.rocheFluidRadii.toFixed(2) + ' Rₚ';
       $('tide-roche-rigid').textContent = profile.rocheRigidRadii.toFixed(2) + ' Rₚ';
-      $('tide-diagram').innerHTML = renderTidalDiagram(profile, Number($('tide-satellite-radius').value));
+      const disruption = calculateDisruptionState(profile);
+      $('tide-diagram').innerHTML = renderTidalDiagram(profile);
+      $('tide-disruption-stage').textContent = disruption.label;
+      $('tide-disruption-progress').style.width = (disruption.progress * 100).toFixed(1) + '%';
+      $('tide-disruption-meter').setAttribute('aria-valuenow', String(Math.round(disruption.progress * 100)));
       $('tide-curve').innerHTML = renderTidalCurve(profile);
       const message = profile.rocheRegion === 'inside-rigid'
         ? '当前距离已进入经典刚性体洛希极限以内。模型提示潮汐作用非常强，但真实破坏仍取决于材料强度、内部结构与自转。'
@@ -161,9 +189,52 @@ export function initTidalForcesWorkspace({ $ }) {
     }
   };
 
-  for (const id of ['tide-primary-mass','tide-primary-radius','tide-satellite-density','tide-satellite-radius','tide-distance']) {
+  let animationTimer = null;
+  const stopApproach = () => {
+    if (animationTimer !== null) clearInterval(animationTimer);
+    animationTimer = null;
+    $('tide-approach').disabled = false;
+    $('tide-approach').textContent = '▶ 开始靠近中心天体';
+  };
+  const approach = () => {
+    stopApproach();
+    const rawStartDistance = Number($('tide-distance').value);
+    const primaryRadiusM = Number($('tide-primary-radius').value) * EARTH_RADIUS_M;
+    const satelliteRadiusM = Number($('tide-satellite-radius').value) * 1000;
+    const nonOverlap = 1 + satelliteRadiusM / primaryRadiusM + 0.025;
+    const startDistance = Math.max(rawStartDistance, nonOverlap + 0.01);
+    $('tide-distance').value = startDistance.toFixed(3);
+    const rigidLimit = calculateTidalProfile({
+      primaryMassEarth: Number($('tide-primary-mass').value),
+      primaryRadiusEarth: Number($('tide-primary-radius').value),
+      satelliteDensity: Number($('tide-satellite-density').value),
+      satelliteRadiusKm: Number($('tide-satellite-radius').value),
+      distancePrimaryRadii: Math.max(startDistance, nonOverlap + 0.01)
+    }).rocheRigidRadii;
+    const targetDistance = Math.min(startDistance, Math.max(1.05, nonOverlap, rigidLimit * 0.88));
+    const durationMs = 5200;
+    const startedAt = Date.now();
+    $('tide-approach').disabled = true;
+    $('tide-approach').textContent = '正在靠近…';
+    animationTimer = setInterval(() => {
+      const t = Math.min(1, (Date.now() - startedAt) / durationMs);
+      const eased = t * t * (3 - 2 * t);
+      const distance = startDistance + (targetDistance - startDistance) * eased;
+      $('tide-distance').value = distance.toFixed(3);
+      update();
+      if (t >= 1) stopApproach();
+    }, 35);
+  };
+  for (const id of ['tide-primary-mass','tide-primary-radius','tide-satellite-density','tide-satellite-radius']) {
     $(id).addEventListener('input', update);
   }
+  $('tide-distance').addEventListener('input', () => { stopApproach(); update(); });
+  $('tide-approach').addEventListener('click', approach);
+  $('tide-reset').addEventListener('click', () => {
+    stopApproach();
+    $('tide-distance').value = '3';
+    update();
+  });
   update();
-  return { update };
+  return { update, approach, stopApproach };
 }
