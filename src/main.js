@@ -18,6 +18,7 @@ import { createSolarRendererLifecycle } from './render/solar-renderer-lifecycle.
 import { resolveWorkspaceContext } from './workspaces/context.js';
 import { initSolarSystemWorkspace } from './workspaces/solar-system.js';
 import { initKeplerWorkspace } from './workspaces/kepler.js';
+import { initNewtonWorkspace } from './workspaces/newton.js';
 import { initFreeExplorationWorkspace } from './workspaces/explore.js';
 import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 import { mapSolarPosition, SOLAR_BODY_STYLES } from './render/solar-system-2d.js';
@@ -113,7 +114,7 @@ function loadEscapeVelocity({centralMass=Number($('escape-central-mass').value),
  sceneRuntime.activeScene='escape';installSceneRuntimeState(createSceneRuntime(state));
  dt=1/2400;playbackState.accumulator=0;trails.clear();$('trail-control').checked=true;configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});
  selectedId='test-planet';lastBodyCount=system.bodies.length;camera={x:0,y:0,scale:1};bodySizeScale=1.35;fitKeplerFirstLawView();
- $('kepler-lab-panel').hidden=true;$('kepler-second-law-panel').hidden=true;$('kepler-third-law-panel').hidden=true;$('escape-velocity-panel').hidden=false;
+ setHiddenIfPresent($,['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel'],true);$('escape-velocity-panel').hidden=false;
  $('escape-central-mass').value=String(centralMass);$('escape-central-mass-value').textContent=Number(centralMass).toFixed(2)+' M☉';
  $('escape-radius').value=String(radiusAu);$('escape-radius-value').textContent=Number(radiusAu).toFixed(2)+' AU';
  $('escape-speed-ratio').value=String(speedRatioToEscape);$('escape-speed-ratio-value').textContent=Number(speedRatioToEscape*100).toFixed(1)+'%';
@@ -470,12 +471,8 @@ function loadOrbitalScene(date=$('ephemeris-date').value){
 }
 
 if(workspaceMode==='solar-system') initSolarSystemWorkspace({ $, loadOrbitalScene });
-if(workspaceMode==='kepler'){initKeplerWorkspace({ $, refreshKeplerPreview, applyKeplerControls, applyKeplerSecondLawControls, defaultSemiMajorAxisAu: keplerState.firstLaw.semiMajorAxisAu });initKeplerThirdLawWorkspace({ $, applyControls:applyKeplerThirdLawControls });
- $('escape-central-mass').oninput=e=>$('escape-central-mass-value').textContent=Number(e.target.value).toFixed(2)+' M☉';
- $('escape-radius').oninput=e=>$('escape-radius-value').textContent=Number(e.target.value).toFixed(2)+' AU';
- $('escape-speed-ratio').oninput=e=>$('escape-speed-ratio-value').textContent=Number(e.target.value*100).toFixed(1)+'%';
- $('escape-apply').onclick=()=>{try{loadEscapeVelocity();toast('已应用逃逸速度实验条件');}catch(error){toast('实验参数无效：'+(error?.message||'请检查输入'));}};
-}
+if(workspaceMode==='kepler'){initKeplerWorkspace({ $, refreshKeplerPreview, applyKeplerControls, applyKeplerSecondLawControls, defaultSemiMajorAxisAu: keplerState.firstLaw.semiMajorAxisAu });initKeplerThirdLawWorkspace({ $, applyControls:applyKeplerThirdLawControls });}
+if(workspaceMode==='newton') initNewtonWorkspace({ $, loadEscapeVelocity, toast });
 if(workspaceMode==='free-exploration') initFreeExplorationWorkspace({ $, startStressTest, restoreStressTest, addBodyAt });bindCoreControls({
  $, actions: {
   toggleRun,
