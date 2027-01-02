@@ -368,3 +368,8 @@
 .geocentric-chapter-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 @media(max-width:900px){.geocentric-chapter-navigation{grid-template-columns:1fr 1fr}.geocentric-chapter-navigation .era-nav-return{grid-column:1/-1;justify-self:end}}
 @media(max-width:700px){.geocentric-room .era-story-section p{margin-bottom:18px;font-size:16px;line-height:1.95}.geocentric-cover-art{width:min(70vw,260px);grid-row:1}.geocentric-room-cover .person-room-copy{grid-row:2}.geocentric-explainer{grid-template-columns:1fr;padding:18px}.geocentric-diagram{max-width:250px}.geocentric-chapter-navigation{grid-template-columns:1fr}.geocentric-chapter-navigation .era-nav-return{grid-column:auto;justify-self:start}}
+
+/* Sequential navigation shared by every middle exhibition. */
+.era-sequential-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:900px){.era-sequential-navigation{grid-template-columns:1fr 1fr}.era-sequential-navigation .era-nav-return{grid-column:1/-1;justify-self:end}}
+@media(max-width:700px){.era-sequential-navigation{grid-template-columns:1fr}.era-sequential-navigation .era-nav-return{grid-column:auto;justify-self:start}}
