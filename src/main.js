@@ -79,22 +79,22 @@ function exitFreeFlight(){
  if(!freeFlight.active)return;
  freeFlight.active=false;
  freeFlight.velocity={x:0,y:0,z:0};
- orbit={yaw:freeFlight.yaw,pitch:freeFlight.pitch};
+ orbit={yaw:Math.PI-freeFlight.yaw,pitch:-freeFlight.pitch};
  const forward=freeFlightForward(freeFlight.yaw,freeFlight.pitch),distance=Math.max(.025,camera3d.distance||55);
  camera3d.target={x:freeFlight.position.x+forward.x*distance,y:freeFlight.position.y+forward.y*distance,z:freeFlight.position.z+forward.z*distance};
  camera3d.targetId=null;
  delete camera3d.freeFlight;
  $('canvas-wrap').classList.remove('free-roam','pointer-locked');
- $('free-flight-hint').textContent='';
+ if($('free-flight-hint'))$('free-flight-hint').textContent='';
  if(document.pointerLockElement)document.exitPointerLock?.();
 }
 function enterFreeFlight(){
  const target=cameraTarget(),distance=Math.max(.025,camera3d.distance||55),cp=Math.cos(orbit.pitch);
  freeFlight.position={x:target.x+distance*cp*Math.sin(orbit.yaw),y:target.y+distance*Math.sin(orbit.pitch),z:target.z-distance*cp*Math.cos(orbit.yaw)};
- freeFlight.velocity={x:0,y:0,z:0};freeFlight.yaw=orbit.yaw;freeFlight.pitch=orbit.pitch;freeFlight.speedMultiplier=1;freeFlight.active=true;
+ freeFlight.velocity={x:0,y:0,z:0};freeFlight.yaw=Math.PI-orbit.yaw;freeFlight.pitch=-orbit.pitch;freeFlight.speedMultiplier=1;freeFlight.active=true;
  camera3d.targetId=null;camera3d.target={...freeFlight.position};camera3d.freeFlight=freeFlight;
  $('canvas-wrap').classList.add('free-roam');$('canvas-wrap').classList.remove('pointer-locked');
- $('free-flight-hint').textContent='点击画布控制视角 · WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · 速度 1.00×';
+ if($('free-flight-hint'))$('free-flight-hint').textContent='点击画布控制视角 · WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · 速度 1.00×';
 }
 function deactivate3D(){exitFreeFlight();if(targetFollow.activeTargetId)unlockTargetFollow({message:false});viewMode='2d';solarRendererLifecycle.deactivate();}
 function cameraTarget(){if(camera3d.targetId){const b=system?.bodies.find(x=>x.id===camera3d.targetId);if(b)return{x:b.x,y:b.y,z:b.z||0};}return camera3d.target;}
@@ -499,8 +499,8 @@ function jumpToTargetTime(useDate=false){if(stressRestore)return toast('压力�
 function selectAt(px,py){if(!system||!Array.isArray(system.bodies))return false;let best=null,bestD=Infinity;for(const b of sortBodiesByDepth(system.bodies)){const p=worldToScreen(b.x,b.y,b.z),d=Math.hypot(px-p.x,py-p.y),hit=d<Math.max(14,b.radius*bodySizeScale+7)*(devicePixelRatio||1),depth=b.z??0,bestDepth=best?.z??-Infinity;if(hit&&(depth>bestDepth||(depth===bestDepth&&d<bestD))){best=b;bestD=d;}}if(best){selectedId=best.id;renderBodyList();renderInspector();draw();return true;}return false;}
 const canvasInteractions=bindCanvasInteractions({
  canvas,wrap:$('canvas-wrap'),webglStage:$('webgl-stage'),$,getViewMode:()=>viewMode,getCamera:()=>camera,getCamera3d:()=>camera3d,getOrbit:()=>orbit,getFreeFlight:()=>freeFlight,getBodies:()=>system?.bodies||[],getBodySizeScale:()=>bodySizeScale,setBodySizeScale:value=>bodySizeScale=value,getSolarRenderer:()=>solarRendererLifecycle.getRenderer(),isSolarSystem2D:()=>sceneRuntime.activeScene==='solar'&&viewMode==='2d',zoomSolar2D:deltaY=>{solar2DZoom=Math.max(.2,Math.min(8,zoom2DScale(solar2DZoom,deltaY)));camera.scale=solar2DBaseScale()*solar2DZoom;},onSolarHover:updateSolarHover,onSolarHoverLeave:()=>{if(hoveredSolarBodyId){hoveredSolarBodyId=null;draw();}},cameraTarget,cameraBasis:()=>calculateCameraBasis(orbit),selectAt,unlockTargetFollow,setTargetFollowDistance:distance=>{if(targetFollow.activeTargetId)targetFollow.setDistance(distance)},draw,toggleRun,toast,
- onFreeFlightHint:message=>{$('free-flight-hint').textContent=message+' · 速度 '+freeFlight.speedMultiplier.toFixed(2)+'×';},
- onFreeFlightSpeed:multiplier=>{$('free-flight-hint').textContent=(document.pointerLockElement?'WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · Esc 释放':'点击画布继续控制视角')+' · 速度 '+multiplier.toFixed(2)+'×';}
+ onFreeFlightHint:message=>{if($('free-flight-hint'))$('free-flight-hint').textContent=message+' · 速度 '+freeFlight.speedMultiplier.toFixed(2)+'×';},
+ onFreeFlightSpeed:multiplier=>{if($('free-flight-hint'))$('free-flight-hint').textContent=(document.pointerLockElement?'WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · Esc 释放':'点击画布继续控制视角')+' · 速度 '+multiplier.toFixed(2)+'×';}
 });
 function updateSolarHover(event){
  if(sceneRuntime.activeScene!=='solar'||viewMode!=='2d')return;
