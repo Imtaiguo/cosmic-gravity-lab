@@ -137,6 +137,7 @@ export function initCavendishWorkspace({ $ }) {
     for (const id of ['cav-source-pair', 'cav-force-pair']) {
       const group = $('cav-diagram').querySelector('#' + id);
       if (!group) continue;
+      group.style.transformBox = 'view-box';
       group.style.transformOrigin = '260px 168px';
       group.style.transition = 'transform 650ms ease';
       group.style.transform = sourceSide < 0 ? 'rotate(180deg)' : 'rotate(0deg)';
