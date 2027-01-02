@@ -35,7 +35,7 @@ export function classifyCircularOrbitRegime(speedRatio, tolerance = 1e-6) {
   }
   if (Math.abs(speedRatio - 1) <= tolerance) return 'circular';
   if (speedRatio < 1) return 'elliptical-slower';
-  if (speedRatio < Math.SQRT2) return 'elliptical-faster';
   if (Math.abs(speedRatio - Math.SQRT2) <= tolerance) return 'parabolic';
+  if (speedRatio < Math.SQRT2) return 'elliptical-faster';
   return 'hyperbolic';
 }
