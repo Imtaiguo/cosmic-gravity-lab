@@ -227,7 +227,7 @@ test("Ptolemy's next-person and history-home navigation use exhibition-style car
   const page = readFileSync(new URL("../astronomy-history/people/ptolemy/index.html", import.meta.url), "utf8");
   assert.match(page, /<nav class="person-story-navigation era-chapter-navigation"/);
   assert.match(page, /class="era-nav-link era-nav-next" href="\.\.\/copernicus\//);
-  assert.match(page, /class="era-nav-link person-story-home-card" href="\.\.\/\.\."[\s\S]*?回到天文学历史首页/);
+  assert.match(page, /class="era-nav-link person-story-home-card" href="\.\.\/\.\.\/"[\s\S]*?回到天文学历史首页/);
   assert.equal((page.match(/class="era-nav-link/g) || []).length, 2, "first person should have exactly two navigation cards");
   assert.doesNotMatch(page, /认识上一位星空探索者/);
   assert.match(styles, /\.person-story-navigation\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
