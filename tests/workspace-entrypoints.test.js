@@ -310,6 +310,7 @@ test('shared entrypoint invokes exactly the initializer belonging to the resolve
   assert.match(source, /if\(workspaceMode==='solar-system'\) initSolarSystemWorkspace\(/);
   assert.match(source, /if\(workspaceMode==='kepler'\)\{initKeplerWorkspace\(/);
   assert.match(source, /initKeplerThirdLawWorkspace\(/);
+  assert.match(source, /if\(workspaceMode==='newton'\) initNewtonWorkspace\(/);
 });
 
 
