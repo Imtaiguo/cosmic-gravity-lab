@@ -158,7 +158,7 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
 
 test('solar-system and Kepler workspaces expose only their own scenes', async () => {
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
-  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape'].map(key => [key, { name: key }]));
+  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape', 'circular'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
   assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
   assert.deepEqual(getWorkspaceScenes('newton', registry).map(([key]) => key), ['circular']);
@@ -310,7 +310,8 @@ test('workspace initializer DOM contracts match the controls present on each pag
     ['explore', 'src/workspaces/explore.js', 'explore/index.html'],
     ['solar-system', 'src/workspaces/solar-system.js', 'solar-system/index.html'],
     ['kepler', 'src/workspaces/kepler.js', 'kepler/index.html'],
-    ['kepler-third-law', 'src/workspaces/kepler-third-law.js', 'kepler/index.html']
+    ['kepler-third-law', 'src/workspaces/kepler-third-law.js', 'kepler/index.html'],
+    ['newton', 'src/workspaces/newton.js', 'newton/index.html']
   ];
 
   for (const [workspace, modulePath, pagePath] of contracts) {
