@@ -53,4 +53,9 @@ test('gravity assist is an independent fifth Newton experiment scene', async () 
   assert.match(page, /id="assist-records"/);
   assert.doesNotMatch(page, /id="inverse-square-panel"|id="circular-orbit-panel"|id="energy-chart"/);
   assert.match(page, /拼接圆锥近似/);
+  assert.match(page, /先读懂实验：我们要研究什么/);
+  assert.match(page, /建议按这个顺序完成实验/);
+  assert.match(page, /参考系决定你看到什么/);
+  assert.match(page, /读数怎么看/);
+  assert.match(page, /Δε =/);
 });
