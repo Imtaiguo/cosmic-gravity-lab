@@ -19,7 +19,25 @@
 <div class="transport"><div class="transport-main"><button class="play-btn" id="play-btn" aria-label="开始模拟">▶</button><button class="step-btn" id="step-btn">单步推进</button><button class="step-btn" id="restart-btn">⟲ 从头开始</button><div class="speed-control"><label for="speed-control">模拟速度</label><input id="speed-control" type="range" min="0.1" max="1000" step="0.1" value="1" aria-label="模拟速度"><output id="speed-value">1.0×</output></div></div><div class="transport-note" id="playback-rate-note">Velocity Verlet · 物理积分</div></div>
 <section class="time-observation" aria-label="时间与观测控制"><div class="time-observation-readout"><span class="eyebrow">TIME & OBSERVATION</span><strong id="simulation-date">相对模拟时间</strong><small id="simulation-time-note">从初始状态计算</small></div><div class="time-target-controls"><label class="time-target-field" id="target-time-label">目标模拟时间 T（场景单位）<input id="target-time" type="number" min="0" step="any" value="0" inputmode="decimal"></label><label class="time-target-field" data-solar-target hidden>目标日期<input id="target-date" type="date"></label><button class="time-jump" id="jump-time">跳转到时间</button><button class="time-jump" id="jump-date" data-solar-target hidden>跳转到日期</button></div></section>
 <div class="metrics-grid"><article class="metric-card"><span>总能量 <i>ENERGY</i></span><strong id="energy-value">—</strong><small id="energy-drift">等待模拟</small></article><article class="metric-card"><span>动量模长 <i>MOMENTUM</i></span><strong id="momentum-value">—</strong><small>系统总线动量</small></article><article class="metric-card"><span>角动量模长 <i>ANGULAR</i></span><strong id="angular-value">—</strong><small>绕原点 z 分量</small></article><article class="metric-card"><span>模拟时间 <i>TIME</i></span><strong id="time-value">0.00</strong><small id="fps-value">60 FPS 目标</small></article></div></section>
-<aside class="sidebar right-panel"><section class="panel-section solar-system-only"><div class="section-head"><span>天体科学信息</span><span class="eyebrow">PLANET DATA</span></div><div id="body-info" class="body-info-empty">选择太阳系中的天体，查看物理与轨道参数。</div></section><section class="panel-section" id="circular-orbit-panel" hidden>
+<aside class="sidebar right-panel"><section class="panel-section solar-system-only"><div class="section-head"><span>天体科学信息</span><span class="eyebrow">PLANET DATA</span></div><div id="body-info" class="body-info-empty">选择太阳系中的天体，查看物理与轨道参数。</div></section><section class="panel-section" id="inverse-square-panel">
+<div class="section-head"><span>万有引力平方反比定律</span><span class="eyebrow">INVERSE-SQUARE LAW</span></div>
+<p class="microcopy">固定两天体质量，改变它们的间距，观察引力如何随距离变化。本实验直接计算牛顿万有引力，不需要运行轨道模拟器。</p>
+<label class="range-row"><span>天体 A 质量 m₁</span><output id="inverse-mass-a-value">1.00 M☉</output><input id="inverse-mass-a" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+<label class="range-row"><span>天体 B 质量 m₂</span><output id="inverse-mass-b-value">1.00 M☉</output><input id="inverse-mass-b" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+<label class="range-row"><span>两天体中心距 r</span><output id="inverse-distance-value">1.00 AU</output><input id="inverse-distance" type="range" min="0.5" max="5" step="0.05" value="1"></label>
+<div class="planet-subhead">实时测量</div><div class="planet-fact-grid">
+<div class="planet-fact"><span>当前引力 F</span><b id="inverse-force">—</b></div>
+<div class="planet-fact"><span>相对 1 AU 的引力</span><b id="inverse-relative-force">—</b></div>
+<div class="planet-fact"><span>距离倍数</span><b id="inverse-distance-factor">—</b></div>
+<div class="planet-fact"><span>理论幂指数</span><b>−2</b></div>
+</div>
+<div class="planet-subhead">引力随距离变化</div>
+<div id="inverse-square-chart" role="img" aria-label="引力与距离的平方反比曲线"></div>
+<p class="microcopy" id="inverse-square-insight">距离变为 2 倍，引力变为 1/4。</p>
+<div class="planet-subhead">动手验证</div>
+<ol class="microcopy"><li>保持质量不变，记录初始引力。</li><li>把距离调成 2 倍、3 倍，观察引力变化。</li><li>尝试改变质量，验证引力与两个质量均成正比。</li></ol>
+</section>
+<section class="panel-section" id="circular-orbit-panel" hidden>
 <div class="section-head"><span>轨道速度与逃逸实验</span><span class="eyebrow">ORBITAL SPEED & ESCAPE</span></div>
 <p class="microcopy">只改变同一颗卫星的初始切向速度，观察轨道如何从圆形变为椭圆，并在临界速度处转为开放轨道。采用理想牛顿二体模型：忽略其他天体、阻力与天体自转。</p>
 <label class="range-row"><span>中心天体质量 M</span><output id="circular-central-mass-value">1.00 M☉</output><input id="circular-central-mass" type="range" min="0.1" max="10" step="0.1" value="1" aria-label="中心天体质量"></label>
@@ -40,24 +58,7 @@
 <div class="planet-subhead">探索路线</div>
 <ol class="microcopy"><li>先将速度设为 100%，观察圆轨道。</li><li>降低或提高速度，比较椭圆轨道的远地点与近地点。</li><li>将速度提高到约 141.4%，寻找逃逸临界。</li><li>继续提高速度，观察双曲线轨道与无穷远剩余速度。</li></ol>
 </section>
-<section class="panel-section" id="inverse-square-panel">
-<div class="section-head"><span>万有引力平方反比定律</span><span class="eyebrow">INVERSE-SQUARE LAW</span></div>
-<p class="microcopy">固定两天体质量，改变它们的间距，观察引力如何随距离变化。本实验直接计算牛顿万有引力，不需要运行轨道模拟器。</p>
-<label class="range-row"><span>天体 A 质量 m₁</span><output id="inverse-mass-a-value">1.00 M☉</output><input id="inverse-mass-a" type="range" min="0.1" max="10" step="0.1" value="1"></label>
-<label class="range-row"><span>天体 B 质量 m₂</span><output id="inverse-mass-b-value">1.00 M☉</output><input id="inverse-mass-b" type="range" min="0.1" max="10" step="0.1" value="1"></label>
-<label class="range-row"><span>两天体中心距 r</span><output id="inverse-distance-value">1.00 AU</output><input id="inverse-distance" type="range" min="0.5" max="5" step="0.05" value="1"></label>
-<div class="planet-subhead">实时测量</div><div class="planet-fact-grid">
-<div class="planet-fact"><span>当前引力 F</span><b id="inverse-force">—</b></div>
-<div class="planet-fact"><span>相对 1 AU 的引力</span><b id="inverse-relative-force">—</b></div>
-<div class="planet-fact"><span>距离倍数</span><b id="inverse-distance-factor">—</b></div>
-<div class="planet-fact"><span>理论幂指数</span><b>−2</b></div>
-</div>
-<div class="planet-subhead">引力随距离变化</div>
-<div id="inverse-square-chart" role="img" aria-label="引力与距离的平方反比曲线"></div>
-<p class="microcopy" id="inverse-square-insight">距离变为 2 倍，引力变为 1/4。</p>
-<div class="planet-subhead">动手验证</div>
-<ol class="microcopy"><li>保持质量不变，记录初始引力。</li><li>把距离调成 2 倍、3 倍，观察引力变化。</li><li>尝试改变质量，验证引力与两个质量均成正比。</li></ol>
-</section>
+
 <section class="panel-section solar-system-only"><div class="section-head"><span>目标跟随</span><span class="eyebrow">TARGET TRACKING</span></div><div id="target-follow-ui"><p class="target-follow-status">选择一个天体即可锁定跟随。</p></div></section><section class="panel-section"><div class="section-head"><span>模拟属性</span><span class="eyebrow">INSPECTOR</span></div><div id="inspector" class="inspector-empty">选择画布中的天体<br>或从左侧列表选择一个对象。</div></section>
 <section class="panel-section"><div class="section-head"><span>显示选项</span><span class="eyebrow">VISUALS</span></div><label class="check-row"><input type="checkbox" id="trail-control" checked><span>显示运动轨迹</span></label><label class="check-row"><input type="checkbox" id="vector-control"><span>显示速度矢量</span></label><label class="check-row"><input type="checkbox" id="gravity-control"><span>显示引力连线</span></label><label class="check-row"><input type="checkbox" id="labels-control" checked><span>显示天体名称</span></label><label class="range-row"><span>轨迹长度</span><output id="trail-value">500</output><input id="trail-length" type="range" min="80" max="1200" step="20" value="500"></label></section>
 <section class="panel-section"><div class="section-head"><span>场景数据</span><span class="eyebrow">SCENE DATA</span></div><div class="data-actions"><button class="wide-btn" id="save-scene">保存场景</button><button class="wide-btn secondary" id="export-scene">导出 JSON</button><button class="wide-btn secondary" id="import-scene">导入 JSON</button><input type="file" id="file-input" accept="application/json,.json" hidden></div><p class="microcopy">场景数据仅保存在当前浏览器中。导出的 JSON 可以分享或再次导入。</p></section></aside></main>
