@@ -358,3 +358,26 @@ test('legacy escape scene links resolve to the unified Newton experiment', () =>
  assert.match(main,/circular-escape-ratio-readout/);
  assert.match(main,/circular-energy-state/);
 });
+
+\ntest('Newton inverse-square experiment is available as a separate theory panel', () => {
+  const page = read('newton/index.html');
+  for (const id of ['inverse-square-panel','inverse-mass-a','inverse-mass-b','inverse-distance','inverse-force','inverse-relative-force','inverse-square-chart']) {
+    assert.match(page, new RegExp('id="' + id + '"'));
+  }
+  assert.match(page, /直接计算牛顿万有引力，不需要运行轨道模拟器/);
+});
+
+test('inverse-square force follows mass proportionality and inverse distance squared', async () => {
+  const { calculateInverseSquareForce, buildInverseSquareCurve } = await import('../src/workspaces/inverse-square-law.js');
+  const f1 = calculateInverseSquareForce({ massA: 1, massB: 1, distanceAu: 1 });
+  assert.equal(calculateInverseSquareForce({ massA: 1, massB: 1, distanceAu: 2 }), f1 / 4);
+  assert.equal(calculateInverseSquareForce({ massA: 2, massB: 1, distanceAu: 1 }), f1 * 2);
+  assert.equal(calculateInverseSquareForce({ massA: 1, massB: 3, distanceAu: 1 }), f1 * 3);
+  assert.equal(buildInverseSquareCurve({ samples: 10 }).length, 11);
+  assert.throws(() => calculateInverseSquareForce({ massA: 1, massB: 1, distanceAu: 0 }), RangeError);
+});
+
+test('Newton workspace initializes the independent inverse-square experiment controls', () => {
+  const source = read('src/main.js');
+  assert.match(source, /initInverseSquareLawWorkspace\(\{ \$ \}\)/);
+});
