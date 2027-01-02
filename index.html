@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="src/styles/design-tokens.css?v=20270102-dark-theme">
 <link rel="stylesheet" href="src/styles/portal.css?v=20270102-dark-theme">
 <link rel="stylesheet" href="src/styles/shared-components.css">
+<link rel="stylesheet" href="src/styles/platform-architecture.css">
 </head>
 <body class="portal">
 <canvas class="deep-space-canvas" aria-hidden="true"></canvas>
@@ -43,6 +44,9 @@
 </script>
 <header class="portal-nav">
   <a class="portal-brand" href="./"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
+  <nav class="platform-top-nav" aria-label="六大探索板块">
+    <a href="astronomy-history/">历史博物馆</a><a href="universe/">宇宙探索</a><a href="laboratories/">科学实验室</a><a href="learning/">知识学习</a><a href="playground/">宇宙游乐场</a><a href="copilot/">Cosmic Copilot</a>
+  </nav>
 </header>
 <main>
   <section class="hero">
@@ -133,6 +137,17 @@
     </div>
   </section>
 
+  <section class="platform-directory" aria-labelledby="platform-directory-title">
+  <div class="platform-directory-heading"><span class="eyebrow">SIX WAYS TO EXPLORE</span><h2 id="platform-directory-title">一座宇宙，六种探索方式</h2><p>从认识人类如何理解宇宙，到观察天体、验证规律、系统学习、体验科学游戏，并在未来与智能科学伙伴协作。</p></div>
+  <div class="platform-directory-grid">
+    <a class="platform-directory-card" href="astronomy-history/"><span>01 · HISTORY</span><h3>历史博物馆</h3><p>沿着十个时代展厅，认识人类宇宙观的演变与重要探索者。</p><b class="is-open">已有内容 · 进入展厅 ↗</b></a>
+    <a class="platform-directory-card" href="universe/"><span>02 · EXPLORE</span><h3>宇宙探索</h3><p>观察真实太阳系，或自由构建引力系统。</p><b class="is-open">已有内容 · 进入探索 ↗</b></a>
+    <a class="platform-directory-card" href="laboratories/"><span>03 · LABORATORIES</span><h3>科学实验室</h3><p>进入开普勒与牛顿实验室，亲手研究天体运动规律。</p><b class="is-open">已有内容 · 进入实验 ↗</b></a>
+    <a class="platform-directory-card" href="learning/"><span>04 · LEARNING</span><h3>知识学习</h3><p>建立从基础天文学到现代天体物理的系统课程。</p><b class="is-building">课程体系建设中 ↗</b></a>
+    <a class="platform-directory-card" href="playground/"><span>05 · PLAYGROUND</span><h3>宇宙游乐场</h3><p>通过真实物理驱动的模拟游戏探索宇宙。</p><b class="is-planned">规划中 · 查看方向 ↗</b></a>
+    <a class="platform-directory-card" href="copilot/"><span>06 · COSMIC COPILOT</span><h3>Cosmic Copilot</h3><p>面向学习、实验与科学分析的智能 Agent 工作空间。</p><b class="is-planned">技术方案待定 ↗</b></a>
+  </div>
+</section>
   <section class="journey" aria-labelledby="journey-title">
     <div class="journey-heading">
       <span class="eyebrow">TWO PATHS · ONE UNIVERSE</span>
