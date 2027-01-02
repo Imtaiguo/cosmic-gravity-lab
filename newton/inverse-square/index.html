@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18"><meta name="description" content="独立探究牛顿万有引力平方反比定律。"><title>万有引力平方反比定律 · 牛顿实验室</title>
+<link rel="stylesheet" href="../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../src/styles/main.css"><link rel="stylesheet" href="../../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../../src/styles/kepler.css"><link rel="stylesheet" href="../../src/styles/shared-components.css">
+<style>body{min-height:100vh;background:#080d18;color:#e8f0fa}.inverse-page{width:min(900px,calc(100% - 32px));margin:36px auto 72px}.inverse-back{display:inline-block;color:#8ed5eb;text-decoration:none;margin:8px 0 22px}.inverse-page .panel-section{display:block;border:1px solid #263b52;border-radius:16px;padding:24px;background:#101c2c}.inverse-page .panel-section .section-head{margin-bottom:14px}.inverse-page .planet-fact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:560px){.inverse-page .panel-section{padding:16px}}</style></head>
+<body><header class="topbar"><a class="brand" href="../../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统"><a href="../../explore/">自由探索</a><a href="../../solar-system/">太阳系探索</a><a href="../../kepler/">开普勒实验室</a><a href="../" aria-current="page">牛顿实验室</a><a href="../../astronomy-history/">天文学历史</a></nav></div></header>
+<main class="inverse-page"><a class="inverse-back" href="../">← 返回牛顿实验室 · 选择其他场景</a><h1>万有引力平方反比定律</h1><p class="microcopy">独立探究场景 · 研究引力大小如何随质量与距离变化。</p><section class="panel-section" id="inverse-square-panel">
+<div class="section-head"><span>万有引力平方反比定律</span><span class="eyebrow">INVERSE-SQUARE LAW</span></div>
+<p class="microcopy">固定两天体质量，改变它们的间距，观察引力如何随距离变化。本实验直接计算牛顿万有引力，不需要运行轨道模拟器。</p>
+<label class="range-row"><span>天体 A 质量 m₁</span><output id="inverse-mass-a-value">1.00 M☉</output><input id="inverse-mass-a" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+<label class="range-row"><span>天体 B 质量 m₂</span><output id="inverse-mass-b-value">1.00 M☉</output><input id="inverse-mass-b" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+<label class="range-row"><span>两天体中心距 r</span><output id="inverse-distance-value">1.00 AU</output><input id="inverse-distance" type="range" min="0.5" max="5" step="0.05" value="1"></label>
+<div class="planet-subhead">实时测量</div><div class="planet-fact-grid">
+<div class="planet-fact"><span>当前引力 F</span><b id="inverse-force">—</b></div>
+<div class="planet-fact"><span>相对 1 AU 的引力</span><b id="inverse-relative-force">—</b></div>
+<div class="planet-fact"><span>距离倍数</span><b id="inverse-distance-factor">—</b></div>
+<div class="planet-fact"><span>理论幂指数</span><b>−2</b></div>
+</div>
+<div class="planet-subhead">引力随距离变化</div>
+<div id="inverse-square-chart" role="img" aria-label="引力与距离的平方反比曲线"></div>
+<p class="microcopy" id="inverse-square-insight">距离变为 2 倍，引力变为 1/4。</p>
+<div class="planet-subhead">实验记录 · DATA LOG</div>
+<p class="microcopy">每次调整参数后，点击记录。系统保存当时的两天体质量、中心距与引力，最多保留最近 12 组。</p>
+<div class="inverse-record-actions"><button class="wide-btn" id="inverse-record-button">＋ 记录本次测量</button><button class="wide-btn secondary" id="inverse-clear-records">清空记录</button></div>
+<p class="microcopy" id="inverse-record-status" role="status" aria-live="polite">先记录一组基准数据，再改变一个变量。</p>
+<div class="inverse-table-wrap"><table class="inverse-record-table"><thead><tr><th>#</th><th>质量 m₁ / m₂ (M☉)</th><th>距离 (AU)</th><th>引力</th></tr></thead><tbody id="inverse-record-table"><tr><td colspan="4" class="inverse-empty">还没有实验记录。</td></tr></tbody></table></div>
+<div class="planet-subhead">实验任务 · INVESTIGATION</div>
+<div class="inverse-task" id="inverse-distance-task"><div><b>任务一：距离改变，引力如何变化？</b><span id="inverse-distance-task-state">待验证</span></div><p>固定两天体质量，先记录基准值，再把距离改为原来的 2 倍或 3 倍并记录。比较实测引力比与 1/r² 预测。</p></div>
+<div class="inverse-task" id="inverse-mass-task"><div><b>任务二：质量改变，引力如何变化？</b><span id="inverse-mass-task-state">待验证</span></div><p>固定距离，只改变其中一个天体质量并记录。比较引力变化倍数与质量乘积变化倍数。</p></div>
+<div class="planet-subhead">数据分析 · YOUR EVIDENCE</div>
+<p class="microcopy inverse-analysis" id="inverse-investigation-analysis" aria-live="polite">至少记录两组数据，并且每次只改变距离或质量，系统才能识别可比较的实验。</p>
+<p class="microcopy">模型边界：这里使用理想牛顿万有引力公式，假设两天体可视为质点，r 为中心到中心距离；读数是公式计算值，不是带测量误差的真实观测数据。</p>
+</section></main>
+<script type="module">import { initInverseSquareLawWorkspace } from '../../src/workspaces/inverse-square-law.js';const $=id=>document.getElementById(id);initInverseSquareLawWorkspace({$});</script></body></html>

@@ -7,7 +7,7 @@ const workspacePages = [
   ['free exploration', new URL('../explore/index.html', import.meta.url)],
   ['solar system', new URL('../solar-system/index.html', import.meta.url)],
   ['Kepler laboratory', new URL('../kepler/index.html', import.meta.url)],
-  ['Newton laboratory', new URL('../newton/index.html', import.meta.url)]
+  ['Newton laboratory', new URL('../newton/orbital-speed/index.html', import.meta.url)]
 ];
 
 const requiredShellIds = [

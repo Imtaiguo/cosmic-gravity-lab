@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const pages = ['../explore/index.html', '../solar-system/index.html', '../kepler/index.html', '../newton/index.html'];
+const pages = ['../explore/index.html', '../solar-system/index.html', '../kepler/index.html', '../newton/orbital-speed/index.html'];
 
 test('all simulation workspaces load the shared responsive stylesheet before shared component overrides', () => {
   for (const path of pages) {
