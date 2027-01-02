@@ -131,7 +131,7 @@ export function renderGravityAssistDiagram(profile) {
 }
 
 export function renderVelocityVectors(profile) {
-  const scale = 7.5;
+  const maxSpeed = Math.max(1, profile.planetSpeedKmS, profile.heliocentricIncomingSpeed, profile.heliocentricOutgoingSpeed);\n  const scale = 170 / maxSpeed;
   const origin = { x: 250, y: 130 };
   const vectorLine = (vector, color, label, yOffset) => {
     const x = origin.x + vector.x * scale;
@@ -201,7 +201,7 @@ export function initGravityAssistWorkspace({ $ }) {
       $('assist-task-frame').dataset.complete = String(Math.abs(profile.planetFrameIncomingSpeed - profile.planetFrameOutgoingSpeed) < 1e-9);
       $('assist-task-distance').dataset.complete = records.length >= 2 && records.some((item, index) =>
         records.slice(index + 1).some(other => Math.abs(item.periapsis - other.periapsis) > 0.1 &&
-          Math.abs(item.mass - other.mass) < 1e-9 && Math.abs(item.speed - other.speed) < 1e-9));
+          Math.abs(item.mass - other.mass) < 1e-9 && Math.abs(item.radius - other.radius) < 1e-9 &&\n          Math.abs(item.speed - other.speed) < 1e-9));
       $('assist-task-exchange').dataset.complete = records.some(item => item.energy > 0.01) &&
         records.some(item => item.energy < -0.01);
       $('assist-insight').dataset.exchange = profile.energyExchange;
