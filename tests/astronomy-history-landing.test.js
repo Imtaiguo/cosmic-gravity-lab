@@ -196,3 +196,28 @@ test("the first two historical exhibitions include contextual archival images wi
   assert.match(styles, /\.history-evidence-figure img/);
   assert.match(styles, /@media\(max-width:700px\)[\s\S]*?\.history-evidence-figure/);
 });
+
+
+test("Ptolemy has a complete standalone biography and correct first-person navigation", () => {
+  const file = new URL("../astronomy-history/people/ptolemy/index.html", import.meta.url);
+  const next = new URL("../astronomy-history/people/copernicus/index.html", import.meta.url);
+  assert.equal(existsSync(file), true);
+  assert.equal(existsSync(next), true, "the next explorer destination must exist");
+  const page = readFileSync(file, "utf8");
+  for (const chapter of [
+    "一个留下著作，却很少留下私生活的人",
+    "天空并不总按最简单的方式运行",
+    "《天文学大成》：把天空写成数学",
+    "他研究的，不止是行星",
+    "托勒密之后，知识继续旅行",
+    "一个成功的模型，也可能不是宇宙的真实结构"
+  ]) assert.ok(page.includes(chapter), "missing Ptolemy chapter: " + chapter);
+  assert.match(page, /href="\.\.\/copernicus\/"[\s\S]*?认识下一位星空探索者/);
+  assert.match(page, /href="\.\.\/\.\.\/"[\s\S]*?返回天文学历史首页/);
+  assert.doesNotMatch(page, /认识上一位星空探索者/);
+  assert.match(page, /非托勒密生前画像/);
+  assert.match(page, /美国国会图书馆/);
+  assert.match(page, /图西等学者/);
+  assert.match(styles, /\.person-story-navigation/);
+  assert.match(styles, /\.ptolemy-concept-grid/);
+});
