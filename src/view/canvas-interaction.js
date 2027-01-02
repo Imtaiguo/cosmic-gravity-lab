@@ -2,16 +2,16 @@ import { zoom2DScale } from './zoom.js';
 import { applyFreeFlightLook, adjustFlightSpeedMultiplier, stepFreeFlight } from './free-flight.js';
 
 export function bindCanvasInteractions({
-  canvas,wrap,webglStage,$,getViewMode,getCamera,setCamera,getCamera3d,getOrbit,setOrbit,getFreeFlight=()=>null,
+  canvas,wrap,webglStage,$,getViewMode,getCamera,setCamera,getCamera3d,getOrbit,setOrbit,getFreeFlight=()=>null,getBodies=()=>[],
   getBodySizeScale,setBodySizeScale,getSolarRenderer,cameraTarget,cameraBasis,selectAt,unlockTargetFollow,setTargetFollowDistance,
   isSolarSystem2D=()=>false,zoomSolar2D=()=>{},onSolarHover=()=>{},onSolarHoverLeave=()=>{},
   onFreeFlightHint=()=>{},onFreeFlightSpeed=()=>{},draw,toggleRun,toast
 }) {
-  const movementKeys=new Set(),movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyZ','ShiftLeft','ShiftRight']);
+  const movementKeys=new Set(),movementCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','KeyZ','KeyC','ShiftLeft','ShiftRight','AltLeft','AltRight']);
   let drag=null;const wrapElement=wrap,getLockedCanvas=()=>webglStage.querySelector('canvas');
   const clearMovement=()=>{movementKeys.clear();const flight=getFreeFlight();if(flight?.velocity)flight.velocity={x:0,y:0,z:0};};
   document.addEventListener('pointerlockchange',()=>{
-    const locked=document.pointerLockElement===getLockedCanvas();movementKeys.clear();drag=null;
+    const locked=Boolean(getLockedCanvas()&&document.pointerLockElement===getLockedCanvas());movementKeys.clear();drag=null;
     const flight=getFreeFlight();if(flight?.active){wrapElement.classList.toggle('pointer-locked',locked);onFreeFlightHint(locked?'WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · Esc 释放':'点击画布继续控制视角');if(!locked)clearMovement();}
     if(locked)toast('鼠标已接管视角 · 按 Esc 释放鼠标');
   });
@@ -32,7 +32,8 @@ export function bindCanvasInteractions({
   canvas.addEventListener('contextmenu',event=>event.preventDefault());wrapElement.addEventListener('contextmenu',event=>event.preventDefault());
   window.addEventListener('keydown',event=>{
     if(event.code==='KeyP'&&getViewMode()==='3d'){event.preventDefault();toggleRun();return;}
-    if(getViewMode()!=='3d'||!movementCodes.has(event.code)||!getFreeFlight()?.active)return;
+    if(getViewMode()!=='3d'||!movementCodes.has(event.code))return;
+    const flight=getFreeFlight();if(flight?.active&&['KeyC','AltLeft','AltRight'].includes(event.code))return;
     if(event.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
     movementKeys.add(event.code);if(['KeyW','KeyA','KeyS','KeyD','Space'].includes(event.code))event.preventDefault();
   });
@@ -63,8 +64,23 @@ export function bindCanvasInteractions({
   },{passive:false});
   function updateCameraMovement(elapsed){
     const flight=getFreeFlight();if(getViewMode()!=='3d'||!getSolarRenderer()||!flight?.active)return;
-    const moved=stepFreeFlight(flight,getCamera3d().bodies||[],movementKeys,elapsed),camera3d=getCamera3d();
-    camera3d.target={...flight.position};camera3d.targetId=null;if(moved)draw();
+    const camera3d=getCamera3d();
+    if(flight?.active){
+      const moved=stepFreeFlight(flight,getBodies(),movementKeys,elapsed);
+      camera3d.target={...flight.position};camera3d.targetId=null;if(moved)draw();return;
+    }
+    if(getViewMode()!=='3d'||!getSolarRenderer()||!movementKeys.size)return;
+    const basis=cameraBasis();let forward=0,strafe=0,vertical=0;
+    if(movementKeys.has('KeyW'))forward++;if(movementKeys.has('KeyS'))forward--;
+    if(movementKeys.has('KeyD'))strafe++;if(movementKeys.has('KeyA'))strafe--;
+    if(movementKeys.has('Space'))vertical++;if(movementKeys.has('KeyC'))vertical--;
+    if(!forward&&!strafe&&!vertical)return;
+    unlockTargetFollow({message:false});
+    const direction={x:basis.forward.x*forward+basis.right.x*strafe,y:basis.forward.y*forward+basis.right.y*strafe,z:basis.forward.z*forward+basis.right.z*strafe+vertical};
+    const length=Math.hypot(direction.x,direction.y,direction.z)||1;
+    const fast=movementKeys.has('ShiftLeft')||movementKeys.has('ShiftRight'),slow=movementKeys.has('AltLeft')||movementKeys.has('AltRight');
+    const speed=Math.max(.0005,camera3d.distance*.12)*(fast?3:slow?.25:1),target=cameraTarget();
+    camera3d.targetId=null;camera3d.target={x:target.x+direction.x/length*speed*elapsed,y:target.y+direction.y/length*speed*elapsed,z:target.z+direction.z/length*speed*elapsed};
   }
   function clear(){drag=null;clearMovement();}
   return {updateCameraMovement,clear,clearMovement};
