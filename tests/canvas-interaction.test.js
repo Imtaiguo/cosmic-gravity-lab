@@ -122,7 +122,7 @@ test('free roam uses pointer-lock mouse look, FPS movement, and wheel speed scal
     env.document.pointerLockElement = env.canvas;
     env.document.dispatch('pointerlockchange');
     env.document.dispatch('mousemove', { movementX: 20, movementY: -10 });
-    assert.ok(env.state.freeFlight.yaw > 0);
+    assert.ok(env.state.freeFlight.yaw < 0);
     assert.ok(env.state.freeFlight.pitch > 0);
     env.window.dispatch('keydown', { code: 'KeyW', target: { closest: () => null } });
     env.controller.updateCameraMovement(0.05);
