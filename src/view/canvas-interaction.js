@@ -54,11 +54,22 @@ export function bindCanvasInteractions({
     if (getViewMode() === '3d') {
       const flight = getFreeFlight();
       if (flight?.active) {
-        if (event.button === 0 && !isFreeFlightLocked()) {
-          const request = lockedCanvas()?.requestPointerLock?.();
-          if (request && typeof request.catch === 'function') request.catch(() => {
-            onFreeFlightHint('鼠标锁定失败 · 点击画布重试');
-          });
+        if (event.button === 0) {
+          // Keep a look-only fallback ready; a successful Pointer Lock clears it.
+          drag = { mode: 'free-look', pointerId: event.pointerId };
+          if (!isFreeFlightLocked()) {
+            try {
+              const request = lockedCanvas()?.requestPointerLock?.();
+              if (request && typeof request.catch === 'function') request.catch(() => {
+                if (drag?.mode === 'free-look') wrapElement.setPointerCapture?.(event.pointerId);
+                onFreeFlightHint('鼠标锁定失败 · 可按住左键移动鼠标原地转头');
+              });
+              else if (!isFreeFlightLocked()) wrapElement.setPointerCapture?.(event.pointerId);
+            } catch {
+              wrapElement.setPointerCapture?.(event.pointerId);
+              onFreeFlightHint('鼠标锁定失败 · 可按住左键移动鼠标原地转头');
+            }
+          }
         }
         return;
       }
@@ -100,7 +111,13 @@ export function bindCanvasInteractions({
   });
 
   wrapElement.addEventListener('pointermove', event => {
-    if (getFreeFlight()?.active) return;
+    if (getFreeFlight()?.active) {
+      if (drag?.mode === 'free-look' && !isFreeFlightLocked() && (event.buttons & 1)) {
+        applyFreeFlightLook(getFreeFlight(), event.movementX, event.movementY);
+        draw();
+      }
+      return;
+    }
     onSolarHover(event);
     const orbit = getOrbit();
     if (!drag) return;

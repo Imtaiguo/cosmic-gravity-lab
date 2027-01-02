@@ -77,16 +77,20 @@ window.addEventListener('pagehide',event=>{if(!event.persisted)solarRendererLife
 function activate3D(){viewMode='3d';$('canvas-wrap').classList.add('webgl-active');if(solarRendererLifecycle.getRenderer()?.ready){$('canvas-wrap').classList.add('webgl-ready');$('webgl-loading').classList.add('loaded');draw();return;}solarRendererLifecycle.activate();}
 function deactivate3D(){exitFreeCamera();if(targetFollow.activeTargetId)unlockTargetFollow({message:false});viewMode='2d';solarRendererLifecycle.deactivate();}
 function cameraTarget(){if(camera3d.targetId){const b=system?.bodies.find(x=>x.id===camera3d.targetId);if(b)return{x:b.x,y:b.y,z:b.z||0};}return camera3d.target;}
+function resetFreeFlightPose(target={x:0,y:0,z:0},distance=55,viewOrbit=orbit){
+ orbit={...viewOrbit};
+ Object.assign(freeFlight,createFreeFlightState(target,distance,orbit));
+ camera3d.targetId=null;camera3d.distance=distance;camera3d.target={...freeFlight.position};camera3d.freeFlight=freeFlight;
+ $('canvas-wrap').classList.add('free-roam');$('canvas-wrap').classList.remove('pointer-locked');
+ $('free-flight-hint').textContent='点击画布控制视角 · WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · 速度 '+freeFlight.speedMultiplier.toFixed(2)+'×';
+}
 function enterFreeCamera(){
- if(freeFlight.active)return;
+ if(freeFlight.active){camera3d.freeFlight=freeFlight;return;}
  if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');
  unlockTargetFollow({message:false});
  const target=cameraTarget(),distance=Math.max(.025,camera3d.distance||55);
  // Convert the current orbit pose into simulation axes before switching camera modes.
- if(document.pointerLockElement)document.exitPointerLock?.();Object.assign(freeFlight,createFreeFlightState(target,distance,orbit));
- camera3d.targetId=null;camera3d.target={...freeFlight.position};camera3d.freeFlight=freeFlight;
- $('canvas-wrap').classList.add('free-roam');$('canvas-wrap').classList.remove('pointer-locked');
- $('free-flight-hint').textContent='点击画布控制视角 · WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · 速度 1.00×';
+ if(document.pointerLockElement)document.exitPointerLock?.();resetFreeFlightPose(target,distance,orbit);
  activate3D();$('view-mode').textContent='切换 2D';draw();toast('自由漫游已开启：转头只改变视线，WASD 才会移动位置');
 }
 function exitFreeCamera(){
@@ -404,7 +408,7 @@ function renderInspector(){renderBodyInfo();renderTargetFollowUI();const b=syste
 }function updatePlaybackRateLabel(){const speed=Number($('speed-control').value);$('playback-rate-note').textContent=simulationTime.epoch?'太阳系：'+speed.toFixed(1)+'× ≈ '+(speed/10).toFixed(2)+' 模拟日/秒（0.1×–100×）':(['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene))?(['escape','circular'].includes(sceneRuntime.activeScene)?'牛顿引力实验：':'开普勒实验：')+speed.toFixed(1)+'× ≈ '+(speed/10).toFixed(2)+' 模拟日/秒（0.1×–1000×）':'当前 '+speed.toFixed(1)+'× · 场景时间单位/秒';}
 function updateClockReadout(time=system.time){const date=simulationTime.epoch?simulationDateAtTime(simulationTime.epoch,time):null;$('time-value').textContent=time.toFixed(8);$('simulation-date').textContent=date||'相对模拟时间';$('simulation-time-note').textContent=date?'自初始历元推进 '+time.toFixed(8)+' 年（T）':(['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene))?(['escape','circular'].includes(sceneRuntime.activeScene)?'自牛顿引力实验起点推进 ':'自开普勒实验起点推进 ')+time.toFixed(8)+' 年（T）':'T + '+time.toFixed(8)+' · 当前场景时间单位';$('sim-clock').textContent=date?date+' · T '+time.toFixed(8):(['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene))?'T + '+time.toFixed(8)+' 年':'T + '+time.toFixed(8);document.querySelectorAll('[data-solar-target]').forEach(el=>el.hidden=!simulationTime.epoch);$('target-time-label').firstChild.textContent=simulationTime.epoch||['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene)?'目标模拟时间 T（年）':'目标模拟时间 T（场景单位）';$('target-time').min=String(initialSceneState.snapshot?.time||0);if(document.activeElement!==$('target-time'))$('target-time').value=time.toFixed(8);if(simulationTime.epoch){$('target-date').min=simulationTime.epoch.toISOString().slice(0,10);if(document.activeElement!==$('target-date'))$('target-date').value=date;}}
 function updateMetrics(){const d=system.diagnostics();$('energy-value').textContent=format(d.total);$('momentum-value').textContent=format(d.momentum);$('angular-value').textContent=format(d.angularMomentum);updateClockReadout(d.time);updatePlaybackRateLabel();if(initialSceneState.energy!==null){const drift=(d.total-initialSceneState.energy)/(Math.abs(initialSceneState.energy)||1)*100;$('energy-drift').textContent='相对初始值 '+drift.toFixed(3)+'%';}renderKeplerReadout();renderKeplerSecondLawReadout();renderKeplerThirdLawReadout();renderEscapeVelocityReadout();renderCircularOrbitReadout();}
-function resetToInitial(){exitFreeCamera();targetFollow.clear();camera3d.targetId=null;{const restored=restoreSceneForReset(initialSceneState.snapshot);system=restored.system;initialSceneState.energy=restored.energy;}if(sceneRuntime.activeScene==='kepler2')resetKeplerSweepHistory(system.time);if(sceneRuntime.activeScene==='kepler3')resetKeplerThirdLawMeasurement(system.time);if(simulationTime.epoch)$('target-date').value=simulationTime.epoch.toISOString().slice(0,10);else $('target-time').value=String(initialSceneState.snapshot.time||0);initialSceneState.energy=system.diagnostics().total;trails.clear();if(['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene)){configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});}playbackState.running=false;$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');$('g-control').value=system.G;$('soft-control').value=system.softening;$('g-value').textContent=system.G.toFixed(2);$('soft-value').textContent=system.softening.toFixed(1);$('collision-control').checked=system.collision;renderBodyList();renderInspector();updateMetrics();draw();}
+function resetToInitial(){const keepFreeFlight=freeFlight.active;targetFollow.clear();camera3d.targetId=null;{const restored=restoreSceneForReset(initialSceneState.snapshot);system=restored.system;initialSceneState.energy=restored.energy;}if(keepFreeFlight)resetFreeFlightPose({x:0,y:0,z:0},55,{yaw:.45,pitch:.28});if(sceneRuntime.activeScene==='kepler2')resetKeplerSweepHistory(system.time);if(sceneRuntime.activeScene==='kepler3')resetKeplerThirdLawMeasurement(system.time);if(simulationTime.epoch)$('target-date').value=simulationTime.epoch.toISOString().slice(0,10);else $('target-time').value=String(initialSceneState.snapshot.time||0);initialSceneState.energy=system.diagnostics().total;trails.clear();if(['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene)){configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});}playbackState.running=false;$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');$('g-control').value=system.G;$('soft-control').value=system.softening;$('g-value').textContent=system.G.toFixed(2);$('soft-value').textContent=system.softening.toFixed(1);$('collision-control').checked=system.collision;renderBodyList();renderInspector();updateMetrics();draw();}
 function addBodyAt(x=0,y=0){if(['kepler','kepler2','kepler3','escape','circular'].includes(sceneRuntime.activeScene))return toast((['escape','circular'].includes(sceneRuntime.activeScene)?'牛顿引力':'开普勒')+'实验固定为双体系统，请通过实验面板调整初始条件');const id='body-'+Date.now()+'-'+Math.floor(Math.random()*999),b={id,name:'新天体 '+(system.bodies.length+1),mass:40,x,y,vx:0,vy:0,radius:6,color:palette[system.bodies.length%palette.length],type:'planet'};system.bodies.push(b);selectedId=id;renderBodyList();renderInspector();draw();toast('已添加天体；可在右侧调整初始速度');}
 function startStressTest(){
  if(stressRestore)return toast('压力测试已经在运行');
@@ -426,7 +430,7 @@ function restoreStressTest(){
  for(const item of saved.controls){const el=$(item.id);el.min=item.min;el.max=item.max;el.step=item.step;el.value=item.value;}
  $('g-value').textContent=system.G.toFixed(2);$('soft-value').textContent=system.softening.toFixed(system.softening<.001?5:1);$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');
  $('stress-start').disabled=false;$('stress-restore').disabled=true;$('stress-status').textContent='已恢复原场景。可以更换数量重新测试。';
- if(saved.viewMode==='3d'){viewMode='3d';activate3D();$('view-mode').textContent='切换 2D';}else{viewMode='2d';deactivate3D();$('view-mode').textContent='切换 3D';}
+ if(saved.viewMode==='3d'){viewMode='3d';if(sceneRuntime.activeScene==='solar'){if(freeFlight.active){camera3d.freeFlight=freeFlight;$('canvas-wrap').classList.add('free-roam');activate3D();}else enterFreeCamera();}else activate3D();$('view-mode').textContent='切换 2D';}else{viewMode='2d';deactivate3D();$('view-mode').textContent='切换 3D';}
  trails=saved.trails;renderSceneList();renderBodyList();renderInspector();updateMetrics();draw();toast('已恢复压力测试前的场景');
 }
 function drawKeplerConicGuide(){
@@ -515,7 +519,7 @@ function updateSolarHover(event){
 }
 
 bindViewModeControls({ $, actions: {
- toggleViewMode:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验使用二维轨道平面显示扫掠面积');viewMode=nextViewMode(viewMode);if(viewMode==='3d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}else{deactivate3D();$('view-mode').textContent='切换 3D';if(sceneRuntime.activeScene==='solar')resetSolar2DView();draw();toast('已切回二维视图 · 距离压缩显示');}},
+ toggleViewMode:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验使用二维轨道平面显示扫掠面积');viewMode=nextViewMode(viewMode);if(viewMode==='3d'){orbit={yaw:.45,pitch:.28};camera3d={targetId:selectedId,target:{x:0,y:0,z:0},distance:55};if(sceneRuntime.activeScene==='solar')enterFreeCamera();else{activate3D();$('view-mode').textContent='切换 2D';toast('已启用真实纹理三维场景');}}else{deactivate3D();$('view-mode').textContent='切换 3D';if(sceneRuntime.activeScene==='solar')resetSolar2DView();draw();toast('已切回二维视图 · 距离压缩显示');}},
  orbitSelected:()=>{if(sceneRuntime.activeScene==='kepler2')return toast('第二定律实验固定使用二维轨道平面');lockTarget(selectedId);},
  enterFreeCamera:()=>enterFreeCamera()
 }});
@@ -527,7 +531,7 @@ function loadOrbitalScene(date=$('ephemeris-date').value){
   installSceneRuntimeState(createSceneRuntime({bodies:data.bodies,G:data.G,softening:data.softening,collision:false}));$('target-date').value=date;selectedId='earth';sceneRuntime.activeScene='solar';dt=1/365.25;playbackState.running=false;trails.clear();viewMode='3d';orbit={yaw:.45,pitch:.28};camera={x:0,y:0,scale:15};bodySizeScale=15;camera3d={targetId:'sun',target:{x:0,y:0,z:0},distance:55};$('canvas-wrap').classList.add('webgl-active');
   $('view-mode').textContent='切换 2D';$('g-control').min='0.1';$('g-control').max='50';$('g-control').step='0.1';$('g-control').value=data.G;$('g-value').textContent=data.G.toFixed(2);$('soft-control').min='0.00001';$('soft-control').max='0.1';$('soft-control').step='0.00001';$('soft-control').value=data.softening;$('soft-value').textContent=data.softening.toFixed(5);$('collision-control').checked=false;
   $('scene-description').textContent='太阳系 · 开普勒轨道根数近似 · '+date+' · AU / year';$('run-state').textContent='模拟已暂停';$('play-btn').textContent='▶';document.querySelector('.status-dot').classList.remove('running');
-  renderSceneList();renderBodyList();renderInspector();updateMetrics();activate3D();draw();toast('已加载太阳和八大行星的轨道状态');
+  renderSceneList();renderBodyList();renderInspector();updateMetrics();enterFreeCamera();draw();toast('已加载太阳和八大行星的轨道状态 · FPS 自由漫游已就绪');
  }catch(error){toast('太阳系加载失败：'+(error?.message||'日期或轨道参数无效'));console.error(error);}
 }
 
@@ -541,7 +545,7 @@ if(workspaceMode==='free-exploration') initFreeExplorationWorkspace({ $, startSt
   jumpToTime:()=>jumpToTargetTime(false),
   jumpToDate:()=>jumpToTargetTime(true),
   reset:resetToInitial,
-  centerView:()=>{if(viewMode==='3d'){exitFreeCamera();unlockTargetFollow({message:false});camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}else if(['kepler','kepler3','escape'].includes(sceneRuntime.activeScene)){fitKeplerFirstLawView();}else if(sceneRuntime.activeScene==='solar'){resetSolar2DView();}else camera={x:0,y:0,scale:sceneRuntime.activeScene==='kepler2'?keplerSecondLawViewScale():(sceneRuntime.activeScene==='jpl')?15:1.35};draw();},
+  centerView:()=>{if(viewMode==='3d'){unlockTargetFollow({message:false});const selected=system?.bodies.find(body=>body.id===selectedId);if(freeFlight.active)resetFreeFlightPose(selected?{x:selected.x,y:selected.y,z:selected.z||0}:{x:0,y:0,z:0},55,{yaw:.45,pitch:.28});else{camera3d.targetId=selectedId;camera3d.target={x:0,y:0,z:0};camera3d.distance=55;}}else if(['kepler','kepler3','escape'].includes(sceneRuntime.activeScene)){fitKeplerFirstLawView();}else if(sceneRuntime.activeScene==='solar'){resetSolar2DView();}else camera={x:0,y:0,scale:sceneRuntime.activeScene==='kepler2'?keplerSecondLawViewScale():(sceneRuntime.activeScene==='jpl')?15:1.35};draw();},
   clearTrails:()=>{trails.clear();draw();},
   gravityInput:e=>{system.G=Number(e.target.value);$('g-value').textContent=system.G.toFixed(2);updateMetrics();},
   softeningInput:e=>{system.softening=Number(e.target.value);$('soft-value').textContent=system.softening.toFixed(1);updateMetrics();},

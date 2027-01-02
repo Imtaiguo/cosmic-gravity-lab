@@ -206,3 +206,58 @@ test('FPS render path bypasses orbit targeting and exposes a camera-pose diagnos
   assert.match(main, /function updateTargetFollow\(elapsed\)\{if\(freeFlight\.active\|\|!targetFollow\.activeTargetId\)return;/);
   assert.doesNotMatch(interaction, /getCamera3d\(\)\.target\s*=\s*\{\s*\.\.\.flight\.position\s*\}/);
 });
+
+
+test('FPS pointer-lock rejection falls back to left-button look without orbit or target mutation', async () => {
+  const env = setup('3d');
+  try {
+    env.state.freeFlight = {
+      active: true, position: { x: 4, y: 5, z: 6 }, velocity: { x: 0, y: 0, z: 0 },
+      yaw: 0, pitch: 0, speedMultiplier: 1
+    };
+    const position = { ...env.state.freeFlight.position };
+    const target = { ...env.state.camera3d.target };
+    env.canvas.requestPointerLock = () => Promise.reject(new Error('not permitted'));
+    env.wrap.dispatch('pointerdown', { clientX: 100, clientY: 100, pointerId: 7, button: 0 });
+    await Promise.resolve();
+    env.wrap.dispatch('pointermove', {
+      clientX: 115, clientY: 90, pointerId: 7, buttons: 1, movementX: -24, movementY: 12
+    });
+    assert.notEqual(env.state.freeFlight.yaw, 0);
+    assert.notEqual(env.state.freeFlight.pitch, 0);
+    assert.deepEqual(env.state.freeFlight.position, position);
+    assert.deepEqual(env.state.camera3d.target, target);
+    assert.deepEqual(env.state.orbit, { yaw: 0, pitch: 0 });
+    assert.ok(env.state.draws > 0);
+  } finally { env.restore(); }
+});
+
+test('active FPS pointerdown never creates an orbit-rotate drag, even without Pointer Lock support', () => {
+  const env = setup('3d');
+  try {
+    env.state.freeFlight = {
+      active: true, position: { x: 1, y: 2, z: 3 }, velocity: { x: 0, y: 0, z: 0 },
+      yaw: 0, pitch: 0, speedMultiplier: 1
+    };
+    env.canvas.requestPointerLock = undefined;
+    env.wrap.dispatch('pointerdown', { clientX: 100, clientY: 100, pointerId: 8, button: 0 });
+    env.wrap.dispatch('pointermove', { clientX: 110, clientY: 100, pointerId: 8, buttons: 1, movementX: 10, movementY: 0 });
+    assert.notEqual(env.state.freeFlight.yaw, 0);
+    assert.deepEqual(env.state.orbit, { yaw: 0, pitch: 0 });
+    assert.deepEqual(env.state.camera3d.target, { x: 0, y: 0, z: 0 });
+  } finally { env.restore(); }
+});
+
+test('main keeps the solar-system FPS entry active through view switching and view resets', () => {
+  const source = readFileSync('src/main.js', 'utf8');
+  assert.match(source, /enterFreeCamera:\(\)=>enterFreeCamera\(\)/);
+  const controls = readFileSync('src/ui/view-mode-controls.js', 'utf8');
+  assert.match(controls, /\$\('free-camera'\)\.onclick = actions\.enterFreeCamera/);
+  assert.match(source, /if\(sceneRuntime\.activeScene==='solar'\)enterFreeCamera\(\)/);
+  assert.match(source, /function loadOrbitalScene[\s\S]*?enterFreeCamera\(\)/);
+  assert.match(source, /function resetFreeFlightPose\(/);
+  assert.match(source, /if\(keepFreeFlight\)resetFreeFlightPose/);
+  const center = source.slice(source.indexOf('centerView:()=>'), source.indexOf('clearTrails:()=>'));
+  assert.match(center, /if\(freeFlight\.active\)resetFreeFlightPose/);
+  assert.doesNotMatch(center, /exitFreeCamera\(\)/);
+});
