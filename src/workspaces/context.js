@@ -3,14 +3,17 @@ const SUPPORTED_SCENES = new Set(['binary', 'three', 'cluster', 'solar', 'kepler
 const DEFAULT_SCENE_BY_WORKSPACE = Object.freeze({
   'free-exploration': 'binary',
   'solar-system': 'solar',
-  kepler: 'kepler'
+  kepler: 'kepler',
+  newton: 'escape'
 });
 
 export function resolveWorkspaceContext({ requestedScene = null, declaredWorkspace = null } = {}) {
   const workspaceMode = requestedScene === 'solar'
     ? 'solar-system'
-    : ['kepler', 'kepler2', 'kepler3', 'escape'].includes(requestedScene)
-      ? 'kepler'
+    : requestedScene === 'escape'
+      ? 'newton'
+      : ['kepler', 'kepler2', 'kepler3'].includes(requestedScene)
+        ? 'kepler'
       : declaredWorkspace || 'free-exploration';
 
   // A malformed URL override must not replace a page's own default scene with
