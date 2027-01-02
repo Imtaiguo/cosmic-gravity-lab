@@ -43,7 +43,8 @@ test("each platform landing page contains the same six-section navigation", () =
       const relative = path === "../astronomy-history/index.html" && label === "历史博物馆" ? "./" : href;
       assert.ok(html.includes(`href="${relative}"`), `${path}: missing ${label} navigation link`);
     }
-    assert.match(html, /href="\.\.\/"[^>]*>← 返回平台首页/);
+    if (path === "../astronomy-history/index.html") assert.match(html, /class="history-brand" href="\.\.\//);
+    else assert.match(html, /class="platform-back" href="\.\.\/"[^>]*>← 返回平台首页/);
   }
 });
 
