@@ -115,7 +115,7 @@ function loadEscapeVelocity({centralMass=Number($('escape-central-mass').value),
  sceneRuntime.activeScene='escape';installSceneRuntimeState(createSceneRuntime(state));
  dt=1/2400;playbackState.accumulator=0;trails.clear();$('trail-control').checked=true;configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});
  selectedId='test-planet';lastBodyCount=system.bodies.length;camera={x:0,y:0,scale:1};bodySizeScale=1.35;fitKeplerFirstLawView();
- setHiddenIfPresent($,['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel'],true);$('escape-velocity-panel').hidden=false;
+ setHiddenIfPresent($,['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel','circular-orbit-panel'],true);$('escape-velocity-panel').hidden=false;
  $('escape-central-mass').value=String(centralMass);$('escape-central-mass-value').textContent=Number(centralMass).toFixed(2)+' M☉';
  $('escape-radius').value=String(radiusAu);$('escape-radius-value').textContent=Number(radiusAu).toFixed(2)+' AU';
  $('escape-speed-ratio').value=String(speedRatioToEscape);$('escape-speed-ratio-value').textContent=Number(speedRatioToEscape*100).toFixed(1)+'%';
@@ -134,7 +134,7 @@ function renderCircularOrbitReadout(){
  if(!central||!satellite)return;
  const elements=calculateKeplerElements(system.bodies,system.G),ratio=elements.speed/elements.circularSpeed;
  const number=(value,digits=5)=>Number.isFinite(value)?value.toFixed(digits):'—';
- const regime=classifyCircularOrbitRegime(ratio,2e-5);
+ const regime=classifyCircularOrbitRegime(Number($('circular-speed-ratio').value),2e-5);
  const labels={circular:'圆形轨道','elliptical-slower':'椭圆轨道 · 从远地点出发','elliptical-faster':'椭圆轨道 · 从近地点出发',parabolic:'临界逃逸 · 抛物线',hyperbolic:'超过逃逸速度 · 双曲线'};
  $('circular-current-speed').textContent=number(elements.speed)+' AU/年';
  $('circular-required-speed').textContent=number(elements.circularSpeed)+' AU/年';
@@ -145,11 +145,11 @@ function renderCircularOrbitReadout(){
 }
 function loadCircularOrbitVelocity({centralMass=Number($('circular-central-mass').value),radiusAu=Number($('circular-radius').value),speedRatio=Number($('circular-speed-ratio').value)}={}){
  const state=buildCircularOrbitState({centralMass,radiusAu,speedRatio});
- prepareSceneTransition('newton-circular-orbit');viewMode='2d';$('view-mode').textContent='切换 3D';
+ prepareSceneTransition('kepler-first-law');viewMode='2d';$('view-mode').textContent='切换 3D';
  sceneRuntime.activeScene='circular';installSceneRuntimeState(createSceneRuntime(state));
  dt=1/2400;playbackState.accumulator=0;trails.clear();$('trail-control').checked=true;configureKeplerTrailSampling();recordTrails(system.bodies,system.time,{force:true});
  selectedId='test-planet';lastBodyCount=system.bodies.length;camera={x:0,y:0,scale:1};bodySizeScale=1.35;fitKeplerFirstLawView();
- setHiddenIfPresent($,['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel','escape-velocity-panel'],true);$('circular-orbit-panel').hidden=false;
+ setHiddenIfPresent($,['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel','escape-velocity-panel','circular-orbit-panel'],true);$('circular-orbit-panel').hidden=false;
  $('circular-central-mass').value=String(centralMass);$('circular-central-mass-value').textContent=Number(centralMass).toFixed(2)+' M☉';
  $('circular-radius').value=String(radiusAu);$('circular-radius-value').textContent=Number(radiusAu).toFixed(2)+' AU';
  $('circular-speed-ratio').value=String(speedRatio);$('circular-speed-ratio-value').textContent=Number(speedRatio*100).toFixed(1)+'%';
@@ -404,7 +404,7 @@ function restoreStressTest(){
  trails=saved.trails;renderSceneList();renderBodyList();renderInspector();updateMetrics();draw();toast('已恢复压力测试前的场景');
 }
 function drawKeplerConicGuide(){
- if(!['kepler','kepler3','escape'].includes(sceneRuntime.activeScene)||viewMode!=='2d')return;
+ if(!['kepler','kepler3','escape','circular'].includes(sceneRuntime.activeScene)||viewMode!=='2d')return;
  const central=system.bodies.find(body=>body.id==='central-star');if(!central)return;
  const guide=calculateKeplerConicGuide(calculateKeplerElements(system.bodies,system.G));if(guide.points.length<2)return;
  ctx.save();ctx.beginPath();guide.points.forEach((point,index)=>{const p=worldToScreen(central.x+point.x,central.y+point.y,central.z||0);if(index===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
