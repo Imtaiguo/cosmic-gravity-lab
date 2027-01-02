@@ -24,7 +24,7 @@ test("space astronomy history preserves key dates and contributors", () => {
   for (const term of [
     "莱曼·斯皮策", "斯普特尼克1号", "探索者1号", "里卡尔多·贾科尼",
     "天蝎座X-1", "Uhuru", "钱德拉塞卡", "奥本海默", "斯奈德",
-    "彭罗斯", "霍金", "1990年4月24日", "1993年", "1999年", "2019年4月10日"
+    "彭罗斯", "霍金", "1990年4月24日", "1993年", "1999 ·", "2019年4月10日"
   ]) assert.ok(page.includes(term), `missing historical detail: ${term}`);
 });
 
