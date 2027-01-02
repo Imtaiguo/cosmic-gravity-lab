@@ -14,7 +14,7 @@ const navTargets = [
 ];
 
 test("homepage presents all six platform sections with current descriptions and destinations", () => {
-  assert.match(homepage, /aria-label="六大探索板块"/);
+  assert.match(homepage, /aria-label="探索旅程导航"/);
   assert.match(homepage, /SIX SECTIONS · ONE UNIVERSE/);
   const homepageSections = [
     ["section-history", "astronomy-history/", "天文学历史博物馆"],
