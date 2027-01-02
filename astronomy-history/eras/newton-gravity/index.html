@@ -1,42 +1,110 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="牛顿与万有引力展厅正在整理史料。">
-<title>牛顿与万有引力 · 即将开放 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第六展厅：牛顿与万有引力。从伽利略、开普勒到牛顿，理解运动定律与万有引力如何把天地连接为统一的物理世界。">
+<title>牛顿与万有引力 · 天文学发展史 · Cosmic Gravity Lab</title>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.newton-room .hero-art{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 52%,#293957,#111b2d 55%,#080d18)}
+.newton-room .gravity-scene{position:relative;width:min(90%,420px);aspect-ratio:1.55}
+.newton-room .gravity-orbit{position:absolute;left:10%;top:9%;width:78%;height:80%;border:1px solid #c9b17f88;border-radius:50%;transform:rotate(-20deg)}
+.newton-room .gravity-earth{position:absolute;left:47%;top:43%;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#c7e1dc,#4d8391 42%,#203b5a 76%,#101b31);box-shadow:0 0 34px #6a9eaf55}
+.newton-room .gravity-moon{position:absolute;left:15%;top:17%;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4e8ce,#a5a5a1 70%,#626775);box-shadow:0 0 14px #ddd4c488}
+.newton-room .gravity-apple{position:absolute;right:10%;bottom:15%;width:22px;height:24px;border-radius:45% 45% 50% 50%;background:radial-gradient(circle at 32% 25%,#f0c18a,#ad543b 75%);transform:rotate(-16deg)}
+.newton-room .gravity-apple:before{content:"";position:absolute;left:52%;top:-7px;width:2px;height:9px;background:#b9a37c;transform:rotate(24deg)}
+.newton-room .gravity-label{position:absolute;left:4%;bottom:1%;font-size:10px;letter-spacing:.14em;color:#c8d2df}
+.newton-room .story-grid,.newton-room .law-grid,.newton-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.newton-room .story-card,.newton-room .law-card,.newton-room .timeline article{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.newton-room .story-card small,.newton-room .law-card small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.14em;margin-bottom:8px}
+.newton-room .story-card h3,.newton-room .law-card h3{margin:0 0 8px}.newton-room .story-card p,.newton-room .law-card p,.newton-room .timeline p{margin:0}
+.newton-room .formula{padding:17px 18px;border:1px solid #c9a66b55;border-radius:12px;background:#c9a66b12;text-align:center;color:#f0d9a7;font-family:Georgia,serif;font-size:clamp(20px,3vw,28px);letter-spacing:.025em;overflow-wrap:anywhere}
+.newton-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.newton-room .timeline strong{display:block;color:#e5c58d;margin-bottom:5px}
+.newton-room .diagram{position:relative;height:180px;display:grid;place-items:center;overflow:hidden;margin:12px 0 16px;border-radius:12px;background:radial-gradient(circle,#1b2b45,#0a1221)}
+.newton-room .diagram .path{position:absolute;width:74%;height:54%;border:1px solid #d8c08d;border-radius:50%;transform:rotate(-18deg)}
+.newton-room .diagram .center{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff0bd,#e9ad50 65%,#8c4f2d);box-shadow:0 0 24px #e7b35b77;left:21%;top:42%}
+.newton-room .diagram .satellite{position:absolute;width:11px;height:11px;border-radius:50%;background:#b4d3df;right:16%;top:23%;box-shadow:0 0 12px #b4d3df88}
+.newton-room .diagram .arrow{position:absolute;left:45%;top:32%;font-size:23px;color:#e8c98d}
+.newton-room .source-list ul{padding-left:22px}.newton-room .source-list li{margin:10px 0}
+@media(max-width:680px){.newton-room .story-grid,.newton-room .law-grid,.newton-room .timeline{grid-template-columns:1fr}.newton-room .hero-art{min-height:250px}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room ancient-room">
-  <a class="person-room-back" href="../kepler-orbits/">← 回到上一时代</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 06 / 10</span>
-      <h1>牛顿与万有引力</h1>
-      <span class="person-room-era">17世纪后期</span>
-      <p class="person-room-tagline">从落体到月球，从地面到行星，牛顿试图用同一套运动定律与万有引力，把天地连接进一个数学体系。</p>
-    </div>
-    <div class="era-room-art" aria-hidden="true">✧</div>
-  </section>
-  <section class="era-story-section">
-    <span class="section-kicker">THE NEXT CHAPTER IS IN PREPARATION</span>
-    <h2>下一段故事，正在整理史料</h2>
-    <p>这一展厅正在整理历史文献、原始观测与现代研究。正式开放时，我们会交代当时的问题从何而来、关键人物如何工作、证据怎样改变旧模型，以及这一时代留下了什么新的宇宙图景。</p>
-  </section>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../kepler-orbits/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 05 / 10</span><strong>回到上一时代：开普勒与行星运动</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../stellar-astrophysics/"><span class="era-nav-direction">NEXT EXHIBITION · 07 / 10</span><strong>探索下一时代：星光的秘密：天体物理学的诞生</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room ancient-room newton-room">
+<a class="person-room-back" href="../kepler-orbits/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy"><span class="person-room-kicker">PART I · THROUGH THE AGES · 06 / 10</span><p>ONE LAW FOR HEAVEN AND EARTH</p><h1>牛顿与万有引力</h1><span class="person-room-era">17世纪后期 · 统一天地的运动规律</span><p class="person-room-tagline">苹果落向地面，月球却没有落下来吗？牛顿试图说明：它们都在引力作用下改变运动，只是月球始终在向前运动，因此不断绕地球转行。</p></div><div class="hero-art" role="img" aria-label="地球、月球与地面苹果处于同一个引力世界的概念图"><div class="gravity-scene"><span class="gravity-orbit"></span><span class="gravity-earth"></span><span class="gravity-moon"></span><span class="gravity-apple"></span><span class="gravity-label">THE SAME GRAVITY · EARTH AND SKY</span></div></div></section>
+
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · TWO WORLDS?</span><h2>地上的物体会下落，天上的星体会运行——它们真的属于两套物理吗？</h2>
+<p>在很长一段欧洲自然哲学传统中，地面附近的运动与天体运动被放在不同的解释框架里。亚里士多德式自然哲学强调不同元素具有不同的“自然运动”；天界则常被理解为遵循特殊而完美的圆周秩序。这样的区分并非所有时代、所有文化都完全相同，但它深刻影响了欧洲中世纪和早期近代关于运动的讨论。</p>
+<p>哥白尼改变了宇宙的几何布局，伽利略用望远镜带来新的天体证据，开普勒则从第谷的观测资料中提炼出行星运动三定律。可是，一个关键问题仍然悬而未决：为什么行星会沿椭圆运行？为什么行星越靠近太阳运动越快？又是什么让月球留在地球附近，而不是沿直线飞走？</p>
+<p>十七世纪的自然哲学家逐渐意识到，描述运动的数学规律与解释运动的物理原因必须连接起来。牛顿的工作，正是在这样的集体问题背景中展开。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · BEFORE NEWTON</span><h2>牛顿不是从零开始：一条由许多人铺出的道路</h2>
+<p>伽利略对落体运动、惯性思想和抛体轨迹的研究，削弱了传统上对地面运动的解释。开普勒的三定律则为行星轨道提供了精确的数学描述。笛卡尔等自然哲学家尝试用物质与运动解释宇宙，惠更斯研究圆周运动和向心加速度；胡克、雷恩与哈雷也参与了关于行星受力和轨道的讨论。</p>
+<p>尤其重要的是反平方关系：如果行星受到指向太阳的向心作用，而且这种作用随距离平方增大而减弱，那么它能否产生开普勒所描述的轨道？反过来，椭圆轨道和面积定律又能告诉我们，中心作用力应当具有什么性质？这成为当时天体力学的一道核心难题。</p>
+<div class="story-grid"><article class="story-card"><small>GALILEO · MOTION ON EARTH</small><h3>惯性与落体</h3><p>伽利略的研究帮助人们用数学描述地面运动，为统一运动理论提供重要基础。</p></article><article class="story-card"><small>KEPLER · PLANETARY ORBITS</small><h3>三条轨道规律</h3><p>椭圆、面积定律和周期关系，为寻找行星运动的动力学原因提供了约束。</p></article><article class="story-card"><small>HOOKE · WREN · HALLEY</small><h3>共同面对的难题</h3><p>多位学者讨论中心力与反平方关系；关键挑战是给出严格的数学证明，而不只是提出猜想。</p></article><article class="story-card"><small>HUYGENS · CIRCULAR MOTION</small><h3>向心加速度</h3><p>关于圆周运动的数学分析，让轨道运动与力的定量联系逐渐清晰。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · ISAAC NEWTON</span><h2>牛顿：把数学、实验与自然哲学连在一起</h2>
+<p>艾萨克·牛顿（1642—1727，按当时英格兰历法出生年份记为1642；按今天通行的公历换算为1643）出生于英格兰林肯郡伍尔索普。1661年进入剑桥大学三一学院学习。1665—1666年，瘟疫使剑桥大学暂时关闭，牛顿回到家乡，在这段时期发展了许多重要的数学、光学与运动研究思路。</p>
+<p>牛顿并非只研究引力。他通过棱镜实验研究白光的组成和颜色，发展反射望远镜，也在数学上推进了后来微积分发展的重要方法。他的研究横跨光学、数学、力学、天文学与自然哲学；这些领域在他心中并不是互不相干的知识抽屉。</p>
+<p>关于“苹果落地”的故事，牛顿晚年确实向访谈者讲述过苹果引发思考的回忆。但这不等于他在苹果落地的一刻就完成了万有引力定律，更不能替代之后多年的数学推导、学术交流和证据整合。苹果故事适合作为一个问题的入口，而不是完整发现史。</p>
+<div class="note">历史辨析：牛顿关于苹果的回忆有历史来源，但流行版本常把长期研究压缩成一个瞬间。牛顿对引力问题的数学推进，与他后来和胡克的通信、哈雷的提问及《原理》的写作过程密切相关。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · THE LAWS OF MOTION</span><h2>先理解运动：物体为什么会改变速度和方向？</h2>
+<p>在1687年出版的《自然哲学的数学原理》（Philosophiæ Naturalis Principia Mathematica，通常简称《原理》）中，牛顿系统陈述了运动定律，并以数学方式研究受力物体的运动。今天常见的简洁公式是后世教学中逐步标准化的表达，不应误以为《原理》原文就以现代教科书的符号和代数形式书写。</p>
+<div class="law-grid">
+<article class="law-card"><small>LAW I · INERTIA</small><h3>第一定律：惯性定律</h3><p>若物体所受合外力为零，它将保持静止，或沿直线做匀速运动。运动状态改变需要力，而不是维持运动本身需要持续推动。</p></article>
+<article class="law-card"><small>LAW II · CHANGE OF MOTION</small><h3>第二定律：运动变化与合力</h3><p>物体动量的变化率与所受合外力相关，变化方向沿合力方向。在质量恒定的常见情形下，可写成下面熟悉的形式。</p></article>
+<article class="law-card"><small>LAW III · ACTION AND REACTION</small><h3>第三定律：作用与反作用</h3><p>两个物体相互作用时，彼此施加的力大小相等、方向相反。它们作用在不同物体上，因此不会在同一个物体的受力分析中相互抵消。</p></article>
+</div>
+<div class="formula">\(\vec F_{\rm net}=m\vec a\)</div>
+<p>牛顿第二定律把力与运动状态变化定量连接起来。第一定律说明没有合力时的运动状态，第三定律则说明相互作用的力成对出现。三条定律共同构成经典力学的重要基础。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · THE UNIVERSAL LAW</span><h2>万有引力：任何两个有质量的物体都相互吸引</h2>
+<p>牛顿提出，任何两个物体之间都存在引力。引力大小与两个物体的质量乘积成正比，与它们质心之间距离的平方成反比；方向沿两物体质心的连线。对于球对称天体，在天体外部可以把它的引力效果视作集中于质心。</p>
+<div class="formula">\(F=G\frac{m_1m_2}{r^2}\)</div>
+<p>这里的 \(m_1\) 与 \(m_2\) 是两个物体的质量，\(r\) 是它们质心之间的距离，\(G\) 是万有引力常数。距离变为原来的两倍，其他条件不变时，引力变为四分之一；其中一个物体的质量增加一倍，引力也增加一倍。</p>
+<p>这条定律并不意味着地球和苹果受到的力一样大。两者相互施加的力大小相等，但地球质量远大于苹果，因此同样的力使苹果产生明显加速度，而地球的加速度极其微小。作用与反作用，与两个物体各自运动变化的大小，是两个不同的问题。</p>
+<div class="diagram" role="img" aria-label="一个中心天体与沿轨道运动的卫星示意图"><span class="path"></span><span class="center"></span><span class="satellite"></span><span class="arrow">↘</span></div>
+<p>万有引力的“普遍”意味着同一形式的规律不只适用于地球附近，也适用于月球、行星、彗星和其他天体。它把不同尺度、不同位置的物体纳入同一套数学描述。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · THE MOON AND THE APPLE</span><h2>月球为什么没有掉下来？它其实一直在“下落”</h2>
+<p>月球并不是不受地球引力作用。引力持续改变月球速度的方向，使它的轨迹不断弯曲。若没有地球引力，月球会沿当时的切线方向近似直线运动；正因为地球不断把它拉向自身，月球才持续绕地球运行。</p>
+<p>可以把轨道运动想象成一种持续的自由落体：月球不断向地球“落去”，却同时拥有足够的切向速度，在地球表面弯曲的空间几何（这里指轨道路径的几何形状，而非广义相对论的时空曲率）上始终错过地面。牛顿将这一思想与地面附近物体的重力加速度联系起来，探索地面重力与月球向心加速度是否符合随距离平方反比变化的关系。</p>
+<p>这类比较后来常被称为月球检验或月球论证。它把天体运动和地面重力放进同一个数量关系中，是统一天地的关键思路之一。不过，牛顿早期计算所用地球尺寸等数据精度有限，相关论证的发展并不是一个没有误差、一次完成的瞬间证明。</p>
+<p class="note">概念边界：月球的轨道运动可在牛顿力学中描述为引力造成的向心加速度。这里用“不断下落”作直观比喻，不代表月球正在沿径向坠向地球。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · HALLEY AND THE PRINCIPIA</span><h2>哈雷的一次拜访，推动一本改变科学史的著作问世</h2>
+<p>1684年，埃德蒙·哈雷前往剑桥拜访牛顿，询问：如果行星受到一个指向太阳、大小与距离平方成反比的中心力作用，它会沿什么轨道运行？牛顿回答说是椭圆，并表示自己曾经算过，却一时找不到相关稿件。哈雷鼓励他重新整理证明，并帮助推动研究成果出版。</p>
+<p>牛顿随后写下相关论文，逐渐扩展为《原理》。这本书并非牛顿一个人在真空中突然写出的孤立杰作：它回应了当时天体力学的共同难题，也吸收了伽利略、开普勒、惠更斯等人的研究成果；胡克关于中心力与反平方关系的讨论，以及哈雷的推动，也构成了这段历史的重要背景。围绕优先权的争论后来持续存在，不能把所有贡献简单抹去。</p>
+<p>《原理》于1687年出版。哈雷承担了重要的协调和出版工作，并在出版经费与组织上给予支持。它把运动定律、数学推导和天体系统结合起来，展示了同一套力学原理如何解释地面物体、月球、行星和彗星的运动。</p>
+<div class="timeline"><article><strong>1665—1666 · 瘟疫时期</strong><p>牛顿在伍尔索普集中思考数学、光学与运动问题；后来的苹果回忆与这段时期相关。</p></article><article><strong>1679—1680 · 与胡克通信</strong><p>围绕轨道运动、中心力与反平方关系展开讨论。</p></article><article><strong>1684 · 哈雷拜访</strong><p>哈雷提出轨道问题，推动牛顿整理相关数学证明。</p></article><article><strong>1687 · 《自然哲学的数学原理》</strong><p>《原理》出版，系统呈现运动定律与万有引力理论。</p></article><article><strong>1705 · 哈雷彗星预言</strong><p>哈雷运用牛顿理论研究彗星轨道，预言一颗彗星将再次返回；其后观测证实了预言。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 07 · A NEW COSMIC PICTURE</span><h2>从行星到彗星：同一套规律解释更多天空现象</h2>
+<p>牛顿理论的重要力量，在于它能够把不同天体的运动放进同一框架。太阳的引力影响行星，地球的引力影响月球，木星和土星的引力影响各自的卫星，彗星也沿受引力支配的轨道运行。海洋潮汐、地球形状以及天体之间的相互扰动，都成为引力理论可以研究的问题。</p>
+<p>牛顿并没有让所有天文计算从此变得简单。月球运动尤其复杂，多天体之间的相互作用也会让理想的两体椭圆轨道出现偏离。牛顿力学为后续天体力学提供了统一基础，但精确预测仍需要持续观测、数学方法与数值计算的发展。</p>
+<p>万有引力理论也并非没有争议。牛顿给出了引力的数学规律，却没有给出一个令所有同时代哲学家满意的引力机制解释。有人难以接受物体隔着空无一物的空间彼此作用；牛顿本人也谨慎地区分数学上建立的规律与尚未确定的引力原因。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">EPILOGUE · THE NEXT QUESTION</span><h2>宇宙有了统一的力学，但星光还藏着另一类秘密</h2>
+<p>牛顿的工作让天文学进入天体力学时代：人们不再只记录天体在哪里、如何移动，还能用力学解释轨道为何弯曲、周期为何不同，以及不同天体如何彼此影响。</p>
+<p>然而，望远镜收集到的星光还有许多未解之谜。光的颜色和光谱能告诉我们什么？恒星由什么构成？它们有多热，又如何运动？十八、十九世纪，光学、化学和精密测量逐渐结合，天文学将从研究天体的位置和运动，进一步走向研究天体的物理性质。</p>
+<blockquote class="ancient-room-quote">牛顿让天地共享一套运动规律。下一段历史，人类将开始读懂星光本身携带的信息。</blockquote></section>
+
+<section class="era-source-list source-list"><span class="section-kicker">SOURCES & FURTHER READING</span><h2>史料与延伸阅读</h2>
+<p>本展厅将牛顿的原始著作、科学史研究和现代教学资料分开使用。公式采用现代SI制常见写法；《原理》的历史论述则尽量保留其时代语境。</p>
+<ul>
+<li><a href="https://plato.stanford.edu/entries/newton-principia/" target="_blank" rel="noreferrer">Stanford Encyclopedia of Philosophy · Newton’s Philosophiae Naturalis Principia Mathematica ↗</a></li>
+<li><a href="https://plato.stanford.edu/entries/newton/" target="_blank" rel="noreferrer">Stanford Encyclopedia of Philosophy · Isaac Newton ↗</a></li>
+<li><a href="https://newtonproject.ox.ac.uk/texts/introduction" target="_blank" rel="noreferrer">The Newton Project, University of Oxford · Introduction to the Texts ↗</a></li>
+<li><a href="https://www.newton.ac.uk/about/isaac-newton/isaac-newtons-life/" target="_blank" rel="noreferrer">Isaac Newton Institute · Isaac Newton’s Life ↗</a></li>
+<li><a href="https://science.nasa.gov/earth/earth-observatory/planetary-motion/" target="_blank" rel="noreferrer">NASA Earth Observatory · Planetary Motion: The History of an Idea ↗</a></li>
+<li><a href="https://library.wadham.ox.ac.uk/newton.html" target="_blank" rel="noreferrer">Wadham College Library · Newton’s Principia (1687) ↗</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Newton/" target="_blank" rel="noreferrer">MacTutor History of Mathematics · Isaac Newton ↗</a></li>
+</ul>
+<div class="note">历史说明：牛顿的引力理论并非由苹果故事单独产生，也不是凭空出现。它建立在此前关于运动、轨道、中心力和天文观测的长期研究之上；哈雷、胡克、雷恩等人的工作与争论都是理解这一时代不可忽略的背景。</div></section>
+
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航"><a class="era-nav-link era-nav-previous" href="../kepler-orbits/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 05 / 10</span><strong>回到上一时代：开普勒与行星运动</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a><a class="era-nav-link era-nav-next" href="../stellar-astrophysics/"><span class="era-nav-direction">NEXT EXHIBITION · 07 / 10</span><strong>探索下一时代：星光的秘密：天体物理学的诞生</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a><a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav>
 </main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · 牛顿与万有引力</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+<footer class="history-footer"><span>COSMIC GRAVITY LAB · NEWTON AND UNIVERSAL GRAVITATION</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
+</body></html>
