@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="通过均匀实心球与理想薄球壳，探索牛顿壳层定理和球对称天体的引力场。">
+<title>牛顿壳层定理实验 · 牛顿引力实验室</title>
+<link rel="stylesheet" href="../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../src/styles/main.css"><link rel="stylesheet" href="../../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../../src/styles/shared-components.css">
+<style>
+body{min-height:100vh;background:#080d18;color:#e8f0fa}.shell-page{width:min(1160px,calc(100% - 32px));margin:34px auto 72px}.shell-back{display:inline-block;color:#8ed5eb;text-decoration:none;margin:8px 0 22px}.shell-intro{max-width:920px;color:#a9b9cb;line-height:1.8}.shell-guide{margin:20px 0;padding:20px;border:1px solid #31506a;border-radius:16px;background:linear-gradient(145deg,rgba(22,43,63,.92),rgba(10,20,34,.96))}.shell-guide h2,.shell-card h2{font-size:1rem;margin:0 0 12px;color:#e5f3ff}.shell-guide p{color:#b4c7d9;line-height:1.8;margin:8px 0}.shell-formula{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.shell-formula span{padding:9px 13px;border:1px solid #35536d;border-radius:9px;background:#0b1b2b;color:#d7efff;font-family:ui-monospace,monospace}.shell-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.shell-step{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.35)}.shell-step b{font-size:.82rem;color:#dcecff}.shell-step p{margin:6px 0 0;font-size:.76rem;color:#9fb2c7;line-height:1.65}.shell-layout{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.5fr);gap:18px;margin-top:18px}.shell-card{border:1px solid #29435d;border-radius:16px;padding:20px;background:linear-gradient(155deg,rgba(23,43,63,.96),rgba(12,22,36,.98));min-width:0}.shell-control{margin:17px 0}.shell-control label{display:flex;justify-content:space-between;gap:12px;color:#b9cbdc;font-size:.82rem}.shell-control output{color:#a9dff2;font:600 .8rem ui-monospace,monospace}.shell-control input,.shell-control select{display:block;width:100%;margin-top:9px}.shell-control select{padding:10px;border:1px solid #35536d;border-radius:8px;background:#0b1b2b;color:#e5f3ff}.shell-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}.shell-fact{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.38);min-width:0}.shell-fact span{display:block;color:#8fa8c1;font-size:.72rem}.shell-fact b{display:block;margin-top:6px;font:600 .95rem ui-monospace,monospace;overflow-wrap:anywhere;color:#dcecff}.shell-visual{display:grid;gap:12px}.shell-visual svg{display:block;width:100%;height:auto}.shell-insight{padding:13px;border-left:2px solid #72c7e8;background:rgba(54,139,167,.09);color:#c5d9e9;font-size:.83rem;line-height:1.75;margin-top:14px}.shell-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.shell-task{padding:13px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.3)}.shell-task b{color:#dcecff;font-size:.82rem}.shell-task p{color:#9fb2c7;font-size:.75rem;line-height:1.65;margin:7px 0 0}.shell-note{margin-top:18px;color:#8194aa;font-size:.75rem;line-height:1.75}.shell-reset{border:1px solid #52748e;border-radius:8px;padding:9px 13px;background:#17344c;color:#e8f5ff;font:600 .78rem system-ui,sans-serif;cursor:pointer}.shell-reset:hover{background:#214a65}
+@media(max-width:850px){.shell-layout{grid-template-columns:1fr}}@media(max-width:650px){.shell-card,.shell-guide{padding:15px}.shell-steps,.shell-tasks{grid-template-columns:1fr}.shell-facts{gap:7px}.shell-fact{padding:9px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="../../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统"><a href="../../explore/">自由探索</a><a href="../../solar-system/">太阳系探索</a><a href="../../kepler/">开普勒实验室</a><a href="../" aria-current="page">牛顿实验室</a><a href="../../astronomy-history/">天文学历史</a></nav></div></header>
+<main class="shell-page">
+<a class="shell-back" href="../">← 返回牛顿实验室 · 选择其他场景</a>
+<h1>牛顿壳层定理实验</h1>
+<p class="microcopy">独立探究场景 · 从球形对称性出发，理解天体内部与外部的引力规律。</p>
+<p class="shell-intro">如果一个天体不是点，而是一个有大小的球体，我们还能把它当成质点计算引力吗？牛顿壳层定理给出了一个令人惊讶的答案：对球对称的质量分布，在球体外部，它产生的引力与把全部质量放在球心完全相同；而在理想薄球壳内部，任意位置的合引力都为零。</p>
+
+<section class="shell-guide" aria-labelledby="shell-guide-title">
+<h2 id="shell-guide-title">先读懂实验：我们要研究什么？</h2>
+<p>这个实验不是简单地把探测器放进一个星球里，而是比较不同球形质量分布如何塑造引力场。请先切换“均匀实心球”和“理想薄球壳”，再拖动探测器从球心向外移动，观察引力强度曲线。</p>
+<div class="shell-formula"><span>实心球内部：g(r) = GM r / R³</span><span>球体外部：g(r) = GM / r²</span><span>薄球壳内部：g(r) = 0</span></div>
+<p>这里 M 是球体总质量，R 是球体半径，r 是探测器到球心的距离。对均匀实心球，内部半径 r 以内的质量按 r³ 增长；外层球壳对内部探测器的合引力为零，因此内部引力强度与 r 成正比。对理想薄球壳，壳内各方向的引力贡献完全抵消。</p>
+<div class="shell-steps">
+<article class="shell-step"><b>01 · 先研究实心球</b><p>把探测器放在球心、半径一半处、表面和外部。观察内部引力如何从零线性增加，到表面达到最大值。</p></article>
+<article class="shell-step"><b>02 · 再切换球壳</b><p>把探测器留在球壳内部，观察引力读数变成零。移动到球壳外部，确认外部仍遵循反平方规律。</p></article>
+<article class="shell-step"><b>03 · 比较外部结果</b><p>比较两种球体在相同总质量和半径下的外部曲线，思考为什么外部引力不依赖内部质量如何分层。</p></article>
+</div>
+</section>
+
+<div class="shell-layout">
+<section class="shell-card" aria-label="壳层定理实验参数">
+<h2>实验条件 · MODEL PARAMETERS</h2>
+<div class="shell-control"><label for="shell-body-type"><span>球形质量分布</span></label><select id="shell-body-type"><option value="solid">均匀密度实心球</option><option value="shell">理想薄球壳</option></select></div>
+<div class="shell-control"><label for="shell-mass"><span>天体总质量</span><output id="shell-mass-value">1.0 M⊕</output></label><input id="shell-mass" type="range" min="0.1" max="10" step="0.1" value="1"></div>
+<div class="shell-control"><label for="shell-radius"><span>天体半径</span><output id="shell-radius-value">1.00 R⊕</output></label><input id="shell-radius" type="range" min="0.5" max="3" step="0.05" value="1"></div>
+<div class="shell-control"><label for="shell-probe-radius"><span>探测器距球心</span><output id="shell-probe-radius-value">1.50 R</output></label><input id="shell-probe-radius" type="range" min="0" max="3" step="0.01" value="1.5"></div>
+<button class="shell-reset" id="shell-reset" type="button">恢复默认实验条件</button>
+<div class="shell-facts">
+<div class="shell-fact"><span>当前位置引力强度</span><b id="shell-gravity">—</b></div>
+<div class="shell-fact"><span>相对表面引力</span><b id="shell-normalized">—</b></div>
+<div class="shell-fact"><span>包围质量占总质量</span><b id="shell-enclosed-mass">—</b></div>
+<div class="shell-fact"><span>探测器所在区域</span><b id="shell-region">—</b></div>
+</div>
+</section>
+<section class="shell-card">
+<h2>引力场剖面 · GRAVITY INSIDE & OUTSIDE</h2>
+<div class="shell-visual"><div id="shell-diagram" aria-label="球体与探测器位置示意图"></div><div id="shell-curve" aria-label="引力强度随距离变化曲线"></div></div>
+<p class="shell-insight" id="shell-insight" aria-live="polite">调整参数，观察球形天体内部和外部的引力变化。</p>
+</section>
+</div>
+
+<section class="shell-card" style="margin-top:18px">
+<h2>完成探究 · CHECK YOUR UNDERSTANDING</h2>
+<div class="shell-tasks">
+<article class="shell-task"><b>任务 A · 找到实心球内部规律</b><p>选择均匀实心球，把探测器从球心向表面移动。为什么引力不是越靠近球心越强？</p></article>
+<article class="shell-task"><b>任务 B · 验证球壳内部抵消</b><p>选择理想薄球壳，在壳内不同位置移动探测器。为什么每个位置的合引力都为零？</p></article>
+<article class="shell-task"><b>任务 C · 比较球体外部</b><p>在相同总质量与半径下比较两种模型。为什么外部引力曲线完全重合？</p></article>
+</div>
+<p class="shell-note">模型边界：本实验采用牛顿引力与严格球对称假设。实心球假设密度均匀；薄球壳假设全部质量集中在半径 R 的无厚度球面上。探测器质量忽略，不考虑自转、非球形结构、密度不均匀造成的局部偏差及广义相对论效应。对任意球对称但非均匀的实心天体，外部仍等效于球心点质量；内部引力则由半径 r 以内包围的质量决定，本实验暂不模拟任意分层密度剖面。包围质量读数在薄球壳内部为零，在壳外为全部质量；这与壳层内部引力为零相符，但完整的抵消结论依赖球对称性，而不是只看包围质量。</p>
+</section>
+</main>
+<script type="module">import { initShellTheoremWorkspace } from '../../src/workspaces/shell-theorem.js';const $=id=>document.getElementById(id);initShellTheoremWorkspace({$});</script>
+</body></html>
