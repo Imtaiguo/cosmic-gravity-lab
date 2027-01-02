@@ -40,7 +40,7 @@ test("each platform landing page contains the same six-section navigation", () =
     const html = read(path);
     assert.match(html, /aria-label="六大探索板块"/, `${path}: missing platform navigation`);
     for (const [label, href] of navTargets) {
-      const relative = path === "../astronomy-history/index.html" ? href.replace("../", "./") : href;
+      const relative = path === "../astronomy-history/index.html" && label === "历史博物馆" ? "./" : href;
       assert.ok(html.includes(`href="${relative}"`), `${path}: missing ${label} navigation link`);
     }
     assert.match(html, /href="\.\.\/"[^>]*>← 返回平台首页/);
