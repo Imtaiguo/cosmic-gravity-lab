@@ -86,9 +86,9 @@ export function renderLagrangeDiagram(system, probe = null) {
     const mag = Math.min(48, a.magnitude * 8);
     const norm = a.magnitude ? mag / a.magnitude : 0;
     probeMarkup = '<circle cx="' + px(probe.x) + '" cy="' + py(probe.y) + '" r="7" fill="#f5c778" stroke="#fff0c9" stroke-width="2"/>' +
-      '<line x1="' + px(probe.x) + '" y1="' + py(probe.y) + '" x2="' + (px(probe.x) + a.x * norm).toFixed(2) + '" y2="' + (py(probe.y) - a.y * norm).toFixed(2) + '" stroke="#f5c778" stroke-width="3" stroke-linecap="round"/>';
+      '<line x1="' + px(probe.x) + '" y1="' + py(probe.y) + '" x2="' + (px(probe.x) + a.x * norm).toFixed(2) + '" y2="' + (py(probe.y) - a.y * norm).toFixed(2) + '" stroke="#f5c778" stroke-width="3" stroke-linecap="round" marker-end="url(#lagrange-arrow)"/>';
   }
-  return '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="旋转参考系中的五个拉格朗日点示意图">' +
+  return '<svg viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="旋转参考系中的五个拉格朗日点示意图">' +\n    '<defs><marker id="lagrange-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#f5c778" stroke-width="1.2"/></marker></defs>' +
     '<defs><radialGradient id="lagrange-primary"><stop stop-color="#fff1b5"/><stop offset="1" stop-color="#e5a84d"/></radialGradient></defs>' +
     '<line x1="40" y1="' + cy + '" x2="720" y2="' + cy + '" stroke="#38516a" stroke-dasharray="5 7"/>' +
     '<path d="M' + px(system.primary1.x) + ' ' + py(0) + ' L' + px(system.points.L4.x) + ' ' + py(system.points.L4.y) + ' L' + px(system.primary2.x) + ' ' + py(0) + ' L' + px(system.points.L5.x) + ' ' + py(system.points.L5.y) + ' Z" fill="rgba(93,170,202,.06)" stroke="#35536d" stroke-dasharray="4 7"/>' +
