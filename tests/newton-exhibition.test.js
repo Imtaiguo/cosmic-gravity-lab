@@ -34,7 +34,8 @@ test("Newton exhibition accurately distinguishes the historical contributions", 
   assert.match(page, /雷恩/);
   assert.match(page, /哈雷/);
   assert.match(page, /1687年出版/);
-  assert.match(page, /苹果落地.*并不等于他在苹果落地的一刻就完成了万有引力定律/);
+  // Match the historical claim, not one exact connective phrase.
+  assert.match(page, /苹果落地.*不等于他在苹果落地的一刻就完成了万有引力定律/);
   assert.match(page, /Newton Project/);
   assert.match(page, /Stanford Encyclopedia of Philosophy/);
 });
