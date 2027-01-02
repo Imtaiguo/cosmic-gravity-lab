@@ -359,7 +359,8 @@ test('legacy escape scene links resolve to the unified Newton experiment', () =>
  assert.match(main,/circular-energy-state/);
 });
 
-\ntest('Newton inverse-square experiment is available as a separate theory panel', () => {
+
+test('Newton inverse-square experiment is available as a separate theory panel', () => {
   const page = read('newton/index.html');
   for (const id of ['inverse-square-panel','inverse-mass-a','inverse-mass-b','inverse-distance','inverse-force','inverse-relative-force','inverse-square-chart']) {
     assert.match(page, new RegExp('id="' + id + '"'));
