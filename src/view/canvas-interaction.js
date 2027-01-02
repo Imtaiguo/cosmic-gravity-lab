@@ -63,7 +63,7 @@ export function bindCanvasInteractions({
     draw();
   },{passive:false});
   function updateCameraMovement(elapsed){
-    const flight=getFreeFlight();if(getViewMode()!=='3d'||!getSolarRenderer()||!flight?.active)return;
+    const flight=getFreeFlight();if(getViewMode()!=='3d'||!getSolarRenderer())return;
     const camera3d=getCamera3d();
     if(flight?.active){
       const moved=stepFreeFlight(flight,getBodies(),movementKeys,elapsed);
@@ -79,7 +79,7 @@ export function bindCanvasInteractions({
     const direction={x:basis.forward.x*forward+basis.right.x*strafe,y:basis.forward.y*forward+basis.right.y*strafe,z:basis.forward.z*forward+basis.right.z*strafe+vertical};
     const length=Math.hypot(direction.x,direction.y,direction.z)||1;
     const fast=movementKeys.has('ShiftLeft')||movementKeys.has('ShiftRight'),slow=movementKeys.has('AltLeft')||movementKeys.has('AltRight');
-    const speed=Math.max(.0005,camera3d.distance*.12)*(fast?3:slow?.25:1),target=cameraTarget();
+    const speed=Math.max(.0005,camera3d.distance*.12)*(fast ? 3 : slow ? .25 : 1),target=cameraTarget();
     camera3d.targetId=null;camera3d.target={x:target.x+direction.x/length*speed*elapsed,y:target.y+direction.y/length*speed*elapsed,z:target.z+direction.z/length*speed*elapsed};
   }
   function clear(){drag=null;clearMovement();}
