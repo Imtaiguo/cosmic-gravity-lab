@@ -6,7 +6,7 @@ const landing = readFileSync(new URL("../astronomy-history/index.html", import.m
 const styles = readFileSync(new URL("../src/styles/astronomy-history.css", import.meta.url), "utf8");
 
 test("history landing navigation includes a working Newton laboratory entry", () => {
-  assert.match(landing, /<a href="\.\.\/newton\/">牛顿实验室<\/a>/);
+  assert.match(landing, /<a href="\.\.\/newton\/">牛顿引力实验室<\/a>/);
 });
 
 test("history landing page presents ten distinct chronological eras", () => {
