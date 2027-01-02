@@ -324,3 +324,18 @@
   .ancient-room .ancient-evidence-strip span{font-size:13px}
   .ancient-room .ancient-room-sources>p,.ancient-room .ancient-room-sources a{font-size:13px}
 }
+
+/* The exhibition's continuous historical narrative is the primary reading layer. */
+.ancient-room .era-story-section p{
+  margin:0 0 20px;
+  color:#c7d0dc;
+  font-size:18px;
+  line-height:2;
+}
+@media(max-width:700px){
+  .ancient-room .era-story-section p{
+    margin-bottom:18px;
+    font-size:16px;
+    line-height:1.95;
+  }
+}
