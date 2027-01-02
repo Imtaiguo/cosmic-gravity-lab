@@ -136,7 +136,9 @@ test('exploration startup honors explicit scene links and ignores incompatible s
 
 test('free exploration uses the platform navigation and hides solar-system and Kepler-only controls', () => {
   const explore = read('explore/index.html');
-  const nav = explore.match(/<nav class="platform-top-nav"[\\s\\S]*?<\\/nav>/)?.[0] ?? '';
+  const navStart = explore.indexOf('<nav class="platform-top-nav"');
+  const navEnd = explore.indexOf('</nav>', navStart);
+  const nav = navStart >= 0 && navEnd >= 0 ? explore.slice(navStart, navEnd + 6) : '';
   assert.ok(nav, 'free exploration is missing platform navigation');
   for (const [label, href] of [
     ['天文博物馆', '../astronomy-history/'],
@@ -148,12 +150,12 @@ test('free exploration uses the platform navigation and hides solar-system and K
     assert.ok(nav.includes('href="' + href + '"'), 'missing platform destination ' + label);
     assert.ok(nav.includes('>' + label + '</a>'), 'missing platform label ' + label);
   }
-  assert.match(nav, /href="\\.\\.\\/universe\/" aria-current="page">宇宙探索/);
+  assert.ok(nav.includes('href="../universe/" aria-current="page">宇宙探索</a>'));
   assert.doesNotMatch(nav, /自由探索|太阳系探索|开普勒实验室|牛顿引力实验室|天文学历史/);
-  assert.match(explore, /src\\/styles\\/shared-components\\.css/);
-  assert.match(explore, /src\\/styles\\/workspace-navigation\\.css/);
-  assert.match(explore, /src\\/styles\\/explore\\.css/);
-  assert.match(explore, /class="panel-section solar-system-only"/);
+  assert.ok(explore.includes('src/styles/shared-components.css'));
+  assert.ok(explore.includes('src/styles/workspace-navigation.css'));
+  assert.ok(explore.includes('src/styles/explore.css'));
+  assert.ok(explore.includes('class="panel-section solar-system-only"'));
   const workspaceCss = read('src/styles/explore.css');
   assert.match(workspaceCss, /solar-system-only/);
   assert.match(workspaceCss, /kepler-lab-panel/);
