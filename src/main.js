@@ -85,7 +85,7 @@ function enterFreeCamera(){
  // Orbit camera coordinates are rendered as (simulation X, simulation Z, simulation Y).
  // Convert its current pose into simulation coordinates before switching camera modes.
  freeFlight.position={x:target.x+distance*cp*Math.sin(orbit.yaw),y:target.y-distance*cp*Math.cos(orbit.yaw),z:target.z+distance*Math.sin(orbit.pitch)};
- freeFlight.velocity={x:0,y:0,z:0};freeFlight.yaw=Math.PI-orbit.yaw;freeFlight.pitch=-orbit.pitch;freeFlight.speedMultiplier=1;freeFlight.active=true;
+ freeFlight.velocity={x:0,y:0,z:0};freeFlight.yaw=Math.PI-orbit.yaw;freeFlight.pitch=-orbit.pitch;freeFlight.speedMultiplier=1;if(document.pointerLockElement)document.exitPointerLock?.();freeFlight.active=true;
  camera3d.targetId=null;camera3d.target={...freeFlight.position};camera3d.freeFlight=freeFlight;
  $('canvas-wrap').classList.add('free-roam');$('canvas-wrap').classList.remove('pointer-locked');
  $('free-flight-hint').textContent='点击画布控制视角 · WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · 速度 1.00×';
