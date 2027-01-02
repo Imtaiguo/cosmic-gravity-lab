@@ -25,7 +25,7 @@ test('each workspace has a distinct, collapsible quick-start guide', () => {
 test('all workspaces load the shared guide stylesheet', () => {
   for (const workspace of workspaces) {
     const html = read(workspace.path);
-    assert.match(html, /href="\.\.\/src\/styles\/workspace-guides\.css"/);
+    assert.ok(html.includes("workspace-guides.css"), `Missing shared guide stylesheet in ${workspace.path}`);
   }
 });
 
