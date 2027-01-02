@@ -73,3 +73,10 @@ test('investigation UI records trials and completes controlled-variable tasks', 
   elements['inverse-clear-records'].onclick();
   assert.match(elements['inverse-record-table'].innerHTML, /还没有实验记录/);
 });
+
+
+test('optional inverse-square initializer safely skips pages without its controls', () => {
+  const elements = { 'inverse-mass-a': null, 'inverse-mass-b': null, 'inverse-distance': null };
+  const $ = id => elements[id] ?? null;
+  assert.doesNotThrow(() => initInverseSquareLawWorkspace({ $ }));
+});
