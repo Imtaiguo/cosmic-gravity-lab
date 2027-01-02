@@ -6,5 +6,6 @@ three:{name:'三体问题',description:'三个质量相近的天体，初始条�
 cluster:{name:'随机星团',description:'一组相互吸引的恒星，观察引力如何重塑星团。',G:.65,softening:4,bodies:Array.from({length:18},(_,i)=>{const a=i*2.399,r=45+(i%6)*28;return body('s'+i,'恒星 '+(i+1),80+(i%4)*30,Math.cos(a)*r,Math.sin(a)*r,-Math.sin(a)*.8,Math.cos(a)*.8,4+i%3,['#ffd166','#8ecbff','#d9a5ff','#ff9b85'][i%4],'star')})},
 kepler:{name:'开普勒第一定律',description:'改变初始速度和方向，观察双体引力下的轨道形状。',G:4*Math.PI*Math.PI,softening:0,bodies:[]},
 kepler2:{name:'开普勒第二定律',description:'比较行星在等时间间隔内扫过的面积，验证面积速度保持恒定。',G:4*Math.PI*Math.PI,softening:0,bodies:[]},
-kepler3:{name:'开普勒第三定律',description:'改变轨道半长轴与中心天体质量，定量验证公转周期平方与半长轴立方的关系。',G:4*Math.PI*Math.PI,softening:0,bodies:[]}
+kepler3:{name:'开普勒第三定律',description:'改变轨道半长轴与中心天体质量，定量验证公转周期平方与半长轴立方的关系。',G:4*Math.PI*Math.PI,softening:0,bodies:[]},
+escape:{name:'逃逸速度实验',description:'改变中心天体质量、初始距离与速度，寻找引力束缚与逃逸的临界边界。',G:4*Math.PI*Math.PI,softening:0,bodies:[]}
 };

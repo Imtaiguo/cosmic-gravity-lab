@@ -66,7 +66,7 @@ test('Kepler simulation inspector remains visible and reports selected-body prop
   assert.match(source, /drawKeplerPreviewGuide\(\)/);
   assert.match(source, /当前模拟尚未改变/);
   assert.match(source, /initKeplerWorkspace\(\{/);
-  assert.match(source, /\['kepler','kepler2','kepler3'\]\.includes\(sceneRuntime\.activeScene\)/);
+  assert.match(source, /\['kepler','kepler2','kepler3','escape'\]\.includes\(sceneRuntime\.activeScene\)/);
 });
 
 test('Kepler workspace styles do not suppress the law experiment panels', () => {
@@ -124,9 +124,9 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
 
 test('solar-system and Kepler workspaces expose only their own scenes', async () => {
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
-  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3'].map(key => [key, { name: key }]));
+  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
-  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
+  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3', 'escape']);
   assert.deepEqual(getWorkspaceScenes('unknown', registry), []);
 });
 
@@ -308,4 +308,18 @@ test('scene import validation accepts complete physical snapshots and rejects in
   assert.equal(isValidSceneSnapshot({ bodies: [{ mass: 0, x: 0, y: 0, vx: 0, vy: 1 }] }), false);
   assert.equal(isValidSceneSnapshot({ bodies: [{ mass: 1, x: 0, y: 0, vx: Infinity, vy: 1 }] }), false);
   assert.equal(isValidSceneSnapshot(null), false);
+});
+
+test('Kepler laboratory exposes the dedicated escape-velocity experiment panel', () => {
+ const page=read('kepler/index.html');
+ assert.match(page,/id="escape-velocity-panel"/);
+ assert.match(page,/id="escape-central-mass"/);
+ assert.match(page,/id="escape-radius"/);
+ assert.match(page,/id="escape-speed-ratio"/);
+ assert.match(page,/id="escape-apply"/);
+ const policy=read('src/workspaces/scene-policy.js');
+ assert.match(policy,/escape/);
+ const main=read('src/main.js');
+ assert.match(main,/function loadEscapeVelocity/);
+ assert.match(main,/renderEscapeVelocityReadout/);
 });

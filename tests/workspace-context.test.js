@@ -46,3 +46,8 @@ test('missing scene overrides preserve the page default resolution contract', ()
     declaredWorkspace: null
   }), { workspaceMode: 'free-exploration', requestedScene: null });
 });
+
+test('escape experiment scene belongs to the Kepler workspace', () => {
+ assert.deepEqual(resolveWorkspaceContext({requestedScene:'escape',declaredWorkspace:'free-exploration'}),
+  {workspaceMode:'kepler',requestedScene:'escape'});
+});
