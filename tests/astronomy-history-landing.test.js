@@ -112,7 +112,7 @@ test("the first ancient-sky era has a complete independent exhibition and sequen
     assert.ok(page.includes(chapter), "missing first-era story section: " + chapter);
   }
   assert.match(page, /href="\.\.\/geocentric-order\/"[\s\S]*?探索下一时代/);
-  assert.match(page, /href="\.\.\/#timeline"/);
+  assert.match(page, /href="\.\.\/\.\.\/#timeline"/);
   assert.doesNotMatch(page, /回到上一时代/);
   assert.match(page, /UNESCO Astronomy Heritage/);
   assert.match(page, /The Metropolitan Museum of Art/);
