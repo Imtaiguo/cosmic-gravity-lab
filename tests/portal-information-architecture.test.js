@@ -5,40 +5,45 @@ import { readFileSync } from "node:fs";
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const css = readFileSync(new URL("../src/styles/portal.css", import.meta.url), "utf8");
 
-test("portal separates astronomy history into Part 1 and simulation workspaces into Part 2", () => {
-  const partOne = html.indexOf('class="history-path"');
-  const partTwo = html.indexOf('class="systems"');
-  assert.ok(partOne >= 0 && partTwo > partOne, "history must appear as Part 1 before workspaces");
-  assert.match(html, /PART 1 · LEARN THE STORY/);
-  assert.match(html, /PART 2 · EXPLORE THE UNIVERSE/);
-  assert.match(html, /认识宇宙/);
-  assert.match(html, /探索宇宙/);
-  assert.match(html, /href="astronomy-history\/"/);
+test("portal presents the six platform sections in the agreed architecture", () => {
+  const sectionIds = ["section-history","section-universe","section-laboratories","section-learning","section-playground","section-copilot"];
+  const positions = sectionIds.map(id => html.indexOf(`id="${id}"`));
+  assert.ok(positions.every(position => position >= 0), "all six platform sections must be present");
+  assert.ok(positions.every((position, index) => index === 0 || position > positions[index - 1]), "sections must follow the agreed order");
+  assert.match(html, /SIX SECTIONS · ONE UNIVERSE/);
+  for (const href of ["astronomy-history/","universe/","laboratories/","learning/","playground/","copilot/"]) {
+    assert.ok(html.includes(`href="${href}"`), `missing section destination: ${href}`);
+  }
+  assert.doesNotMatch(html, /TWO PATHS · ONE UNIVERSE|PART 1 · LEARN THE STORY|PART 2 · EXPLORE THE UNIVERSE/);
 });
 
-test("the four simulation workspaces appear as peer cards with local numbering", () => {
-  const start = html.indexOf('<div class="system-grid">');
-  const end = html.indexOf("</div>", start);
-  const grid = html.slice(start, html.indexOf("</section>", start));
-  assert.equal((grid.match(/class="system-card/g) || []).length, 4);
-  assert.match(grid, /01 \/ CREATE/);
-  assert.match(grid, /02 \/ OBSERVE/);
-  assert.match(grid, /03 \/ EXPERIMENT/);
-  assert.match(grid, /04 \/ INVESTIGATE/);
-  assert.doesNotMatch(grid, /astronomy-history|DISCOVER HISTORY/);
-  assert.ok(end > start);
+test("the six homepage section cards identify their destinations and current status", () => {
+  const cards = [
+    ["section-history", "astronomy-history/", "已开放"],
+    ["section-universe", "universe/", "已开放"],
+    ["section-laboratories", "laboratories/", "已开放"],
+    ["section-learning", "learning/", "课程体系建设中"],
+    ["section-playground", "playground/", "规划中"],
+    ["section-copilot", "copilot/", "规划中"]
+  ];
+  for (const [id, href, status] of cards) {
+    const start = html.indexOf(`id="${id}"`);
+    assert.ok(start >= 0, `missing ${id}`);
+    const card = html.slice(start, html.indexOf("</a>", start));
+    assert.ok(card.includes(`href="${href}"`), `${id} has the wrong destination`);
+    assert.ok(card.includes(status), `${id} has no current status`);
+  }
 });
 
-test("history remains a standalone feature section, separate from the four workspace cards", () => {
-  assert.ok(html.includes('<a class="history-path" href="astronomy-history/" aria-labelledby="history-path-title">'));
-  assert.ok(html.includes('<span class="history-path-action">走进天文学发展史'));
-  assert.match(html, /<span class="history-path-action">走进天文学发展史/);
-  assert.doesNotMatch(html, /<a class="history-path-action"/);
-  assert.doesNotMatch(html, /class="system-card history-system-card"/);
-  assert.match(css, /\.history-path\s*\{/);
-  assert.match(css, /\.system-grid\s*\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+test("history is represented as the first independent section of the six-section overview", () => {
+  const history = html.indexOf('id="section-history"');
+  const universe = html.indexOf('id="section-universe"');
+  assert.ok(history >= 0 && universe > history);
+  assert.match(html, /<h3>天文学历史博物馆<\/h3>/);
+  assert.match(html, /沿着天文学发展的历史长河/);
+  assert.match(css, /\.platform-directory-card\s*\{/);
+  assert.match(css, /\.platform-directory-grid\s*\{/);
 });
-
 
 test("homepage hero has layered deep-space atmosphere without replacing its gravity illustration", () => {
   assert.match(css, /\.hero::before\s*\{/);
@@ -69,11 +74,11 @@ test("portal renders a full-viewport three-layer starfield with scroll parallax"
   assert.match(css, /\.celestial-grid\{position:fixed;inset:0/);
 });
 
-test("hero gravity artwork spans the viewport and history artwork shows a scale-spanning dashed arc", () => {
+test("hero gravity artwork spans the viewport above the six-section overview", () => {
   assert.match(html, /class="gravity-field" preserveAspectRatio="xMidYMid slice"/);
   assert.match(css, /\.hero-gravity-art\{position:absolute;z-index:1;top:-28px;left:50%;width:100vw/);
-  assert.match(html, /class="history-scale-arc"/);
-  assert.match(html, /stroke-dasharray="3 8"/);
+  assert.match(html, /id="platform-directory-title"/);
+  assert.match(html, /id="section-history"/);
   assert.doesNotMatch(html, /history-orbit history-orbit-a/);
 });
 
