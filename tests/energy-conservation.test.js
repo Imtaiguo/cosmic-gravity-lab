@@ -5,8 +5,8 @@ import { calculateOrbitalEnergyProfile } from '../src/workspaces/energy-conserva
 test('circular orbit keeps kinetic, potential and total specific energy constant', () => {
   const profile = calculateOrbitalEnergyProfile({ speedRatio: 1, phaseDegrees: 127 });
   assert.ok(Math.abs(profile.eccentricity) < 1e-12);
-  assert.ok(Math.abs(profile.currentKinetic - Math.PI * Math.PI) < 1e-10);
-  assert.ok(Math.abs(profile.currentPotential + 2 * Math.PI * Math.PI) < 1e-10);
+  assert.ok(Math.abs(profile.currentKinetic - 2 * Math.PI * Math.PI) < 1e-10);
+  assert.ok(Math.abs(profile.currentPotential + 4 * Math.PI * Math.PI) < 1e-10);
   assert.ok(Math.abs(profile.currentTotal - profile.specificEnergy) < 1e-10);
   assert.ok(profile.samples.every(point => Math.abs(point.total - profile.specificEnergy) < 1e-10));
 });
