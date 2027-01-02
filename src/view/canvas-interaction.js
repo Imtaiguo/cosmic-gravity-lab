@@ -64,10 +64,6 @@ export function bindCanvasInteractions({
       }
       if (event.button === 0) {
         selectAt(x, y);
-        if (!document.pointerLockElement) {
-          const request = lockedCanvas()?.requestPointerLock?.();
-          if (request && typeof request.catch === 'function') request.catch(() => {});
-        }
         drag = { mode: 'rotate', x: event.clientX, y: event.clientY, yaw: orbit.yaw, pitch: orbit.pitch };
       } else if (event.button === 2 || event.shiftKey || event.button === 1) {
         drag = { mode: 'camera-pan', x: event.clientX, y: event.clientY, target: { ...cameraTarget() }, distance: camera3d.distance };
@@ -107,11 +103,6 @@ export function bindCanvasInteractions({
     if (getFreeFlight()?.active) return;
     onSolarHover(event);
     const orbit = getOrbit();
-    if (getViewMode() === '3d' && document.pointerLockElement) {
-      orbit.yaw -= event.movementX * .0025;
-      orbit.pitch = Math.max(-1.52, Math.min(1.52, orbit.pitch - event.movementY * .0025));
-      draw(); return;
-    }
     if (!drag) return;
     if (drag.mode === 'rotate') {
       orbit.yaw = drag.yaw - (event.clientX - drag.x) * .008;
