@@ -106,6 +106,29 @@ test('P toggles playback in 3D and clear releases held movement keys', () => {
 });
 
 
+test('ordinary 3D orbit observation does not request pointer lock or use locked mouse deltas', () => {
+  const env = setup('3d');
+  try {
+    env.wrap.dispatch('pointerdown', { clientX: 100, clientY: 100, pointerId: 1, button: 0 });
+    assert.equal(env.document.pointerLockElement, null);
+    assert.equal(env.state.selections, 1);
+
+    env.wrap.dispatch('pointermove', {
+      clientX: 110, clientY: 90, movementX: 500, movementY: 500
+    });
+    assert.equal(env.state.orbit.yaw, -0.08);
+    assert.equal(env.state.orbit.pitch, 0.08);
+
+    // Even if a lock is present externally, movementX/movementY must not drive orbit.
+    env.document.pointerLockElement = env.canvas;
+    const orbit = { ...env.state.orbit };
+    env.wrap.dispatch('pointermove', {
+      clientX: 110, clientY: 90, movementX: 80, movementY: -60
+    });
+    assert.deepEqual(env.state.orbit, orbit);
+  } finally { env.restore(); }
+});
+
 test('main entry point delegates pointer and keyboard handling to the interaction controller', () => {
   const source = readFileSync('src/main.js', 'utf8');
   assert.match(source, /bindCanvasInteractions\(/);
