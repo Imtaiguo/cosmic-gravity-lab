@@ -56,35 +56,61 @@ export function calculateCavendishExperiment({
   };
 }
 
-export function renderCavendishDiagram(profile) {
-  const angle = Math.max(-0.22, Math.min(0.22, profile.observedDeflectionRad * 8));
-  const leftX = 260 - Math.cos(angle) * 112;
-  const leftY = 168 - Math.sin(angle) * 112;
-  const rightX = 260 + Math.cos(angle) * 112;
-  const rightY = 168 + Math.sin(angle) * 112;
-  const leftSourceY = leftY + 44;
-  const rightSourceY = rightY - 44;
-  return '<svg viewBox="0 0 520 330" role="img" aria-label="卡文迪许扭秤俯视示意图">' +
+/**
+ * Idealized damped response after the source masses are moved.
+ * The display angle is intentionally exaggerated by the view layer;
+ * this function returns a physical angular response in radians.
+ */
+export function calculateDampedTorsionAngle({
+  initialAngleRad = 0,
+  targetAngleRad = 0.01,
+  timeSeconds = 0,
+  oscillationPeriodS = 600,
+  dampingRatio = 0.12
+} = {}) {
+  if (![initialAngleRad, targetAngleRad, timeSeconds, oscillationPeriodS, dampingRatio].every(Number.isFinite) ||
+      timeSeconds < 0 || oscillationPeriodS <= 0 || dampingRatio < 0 || dampingRatio >= 1) {
+    throw new RangeError('Invalid damped torsion response parameters');
+  }
+  const omega0 = 2 * Math.PI / oscillationPeriodS;
+  const omegaD = omega0 * Math.sqrt(1 - dampingRatio ** 2);
+  return targetAngleRad + (initialAngleRad - targetAngleRad) *
+    Math.exp(-dampingRatio * omega0 * timeSeconds) *
+    Math.cos(omegaD * timeSeconds);
+}
+
+export function renderCavendishDiagram(profile, {
+  sourceSide = 1,
+  visualAngleRad = 0
+} = {}) {
+  const angleDeg = visualAngleRad * 180 / Math.PI;
+  const sourceRotation = sourceSide < 0 ? 180 : 0;
+  return '<svg viewBox="0 0 520 330" role="img" aria-label="可交互卡文迪许扭秤俯视示意图">' +
+    '<defs><marker id="cav-force-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#f2c477"/></marker></defs>' +
     '<rect width="520" height="330" rx="14" fill="#091522"/>' +
     '<path d="M260 38 V125" stroke="#9bb4c9" stroke-width="2" stroke-dasharray="4 5"/>' +
     '<path d="M252 42 L260 28 L268 42" fill="none" stroke="#9bb4c9" stroke-width="2"/>' +
     '<circle cx="260" cy="168" r="7" fill="#f4d28d"/>' +
-    '<line x1="260" y1="168" x2="' + leftX.toFixed(1) + '" y2="' + leftY.toFixed(1) +
-    '" stroke="#83d5ed" stroke-width="7" stroke-linecap="round"/>' +
-    '<line x1="260" y1="168" x2="' + rightX.toFixed(1) + '" y2="' + rightY.toFixed(1) +
-    '" stroke="#83d5ed" stroke-width="7" stroke-linecap="round"/>' +
-    '<circle cx="' + leftX.toFixed(1) + '" cy="' + leftY.toFixed(1) + '" r="14" fill="#e7b86e" stroke="#fff0c9" stroke-width="2"/>' +
-    '<circle cx="' + rightX.toFixed(1) + '" cy="' + rightY.toFixed(1) + '" r="14" fill="#e7b86e" stroke="#fff0c9" stroke-width="2"/>' +
-    '<circle cx="160" cy="' + leftSourceY.toFixed(1) + '" r="23" fill="#a9b9cb" stroke="#e5eff8" stroke-width="2"/>' +
-    '<circle cx="360" cy="' + rightSourceY.toFixed(1) + '" r="23" fill="#a9b9cb" stroke="#e5eff8" stroke-width="2"/>' +
-    '<path d="M160 ' + (leftSourceY - 32).toFixed(1) + ' L' + (leftX - 8).toFixed(1) + ' ' + (leftY + 12).toFixed(1) +
-    ' M360 ' + (rightSourceY + 32).toFixed(1) + ' L' + (rightX + 8).toFixed(1) + ' ' + (rightY - 12).toFixed(1) +
-    '" stroke="#f2c477" stroke-width="2" stroke-dasharray="5 5" fill="none"/>' +
+    '<g id="cav-source-pair" transform="rotate(' + sourceRotation + ' 260 168)">' +
+      '<circle cx="148" cy="82" r="24" fill="#a9b9cb" stroke="#e5eff8" stroke-width="2"/>' +
+      '<circle cx="372" cy="254" r="24" fill="#a9b9cb" stroke="#e5eff8" stroke-width="2"/>' +
+      '<text x="148" y="47" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
+      '<text x="372" y="292" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
+    '</g>' +
+    '<g id="cav-force-pair" transform="rotate(' + sourceRotation + ' 260 168)">' +
+      '<path d="M148 112 L148 139" stroke="#f2c477" stroke-width="2.5" marker-end="url(#cav-force-arrow)"/>' +
+      '<path d="M372 224 L372 197" stroke="#f2c477" stroke-width="2.5" marker-end="url(#cav-force-arrow)"/>' +
+    '</g>' +
+    '<g id="cav-arm-moving" transform="rotate(' + angleDeg.toFixed(4) + ' 260 168)">' +
+      '<line x1="148" y1="168" x2="372" y2="168" stroke="#83d5ed" stroke-width="8" stroke-linecap="round"/>' +
+      '<circle cx="148" cy="168" r="15" fill="#e7b86e" stroke="#fff0c9" stroke-width="2"/>' +
+      '<circle cx="372" cy="168" r="15" fill="#e7b86e" stroke="#fff0c9" stroke-width="2"/>' +
+      '<text x="148" y="195" fill="#f7dfb7" font-size="11" text-anchor="middle">小球 m</text>' +
+      '<text x="372" y="195" fill="#f7dfb7" font-size="11" text-anchor="middle">小球 m</text>' +
+    '</g>' +
+    '<path d="M260 168 V125" stroke="#f4d28d" stroke-width="3"/>' +
     '<text x="260" y="18" fill="#d9eafa" font-size="13" text-anchor="middle">悬丝 / 扭转轴</text>' +
-    '<text x="260" y="205" fill="#f4d28d" font-size="11" text-anchor="middle">扭秤杆</text>' +
-    '<text x="160" y="' + (leftSourceY + 42).toFixed(1) + '" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
-    '<text x="360" y="' + (rightSourceY + 42).toFixed(1) + '" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
-    '<text x="260" y="304" fill="#91a9c0" font-size="11" text-anchor="middle">小球 m 受到引力，产生微小扭转</text></svg>';
+    '<text x="260" y="315" fill="#91a9c0" font-size="11" text-anchor="middle">杆的偏转角经过放大，便于观察</text></svg>';
 }
 
 export function initCavendishWorkspace({ $ }) {
