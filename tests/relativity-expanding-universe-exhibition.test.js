@@ -48,7 +48,7 @@ test("scientific explanations preserve scale and model distinctions", () => {
 test("eighth exhibition links to the real seventh and ninth exhibitions and timeline", () => {
   assert.match(page, /href="\.\.\/stellar-astrophysics\/"[^>]*>[\s\S]*?回到上一时代/);
   assert.match(page, /href="\.\.\/space-age-black-holes\/"[^>]*>[\s\S]*?探索下一时代/);
-  assert.match(page, /href="\.\.\/\.\/#timeline"/);
+  assert.match(page, /href="\.\.\/#timeline"/);
   assert.match(page, /American Institute of Physics/);
   assert.match(page, /OpenStax/);
   assert.match(page, /NASA/);
