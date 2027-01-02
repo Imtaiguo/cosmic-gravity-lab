@@ -4,7 +4,10 @@ import {
   ROUTH_STABILITY_LIMIT,
   calculateLagrangePoints,
   calculateRotatingFrameAcceleration,
-  effectivePotential
+  effectivePotential,
+  simulateLagrangePerturbation,
+  renderEffectivePotentialContours,
+  renderPerturbationTrajectory
 } from '../src/workspaces/lagrange-points.js';
 
 test('the five Lagrange points are equilibrium locations in the rotating frame', () => {
@@ -44,6 +47,32 @@ test('L4/L5 linear stability depends on the Routh mass-ratio threshold', () => {
   assert.equal(calculateLagrangePoints(0.1).points.L5.stability, 'unstable');
 });
 
+test('effective-potential contour renderer exposes a usable SVG map', () => {
+  const system = calculateLagrangePoints(0.01215);
+  const svg = renderEffectivePotentialContours(system);
+  assert.match(svg, /有效势等高线图/);
+  assert.match(svg, /L1/);
+  assert.match(svg, /<path/);
+});
+
+test('perturbation integration keeps stable triangular-point motion bounded over a short run', () => {
+  const result = simulateLagrangePerturbation({ massRatio: 0.01215, pointName: 'L4', displacement: 0.002, duration: 8, steps: 800 });
+  assert.equal(result.completed, true);
+  assert.ok(result.trajectory.length > 100);
+  assert.ok(result.maxDisplacement < 0.1);
+  const svg = renderPerturbationTrajectory(calculateLagrangePoints(0.01215), result);
+  assert.match(svg, /探测器偏离拉格朗日点后的旋转参考系轨迹/);
+  assert.match(svg, /<polyline/);
+});
+
+test('perturbation integration distinguishes collinear instability and validates limits', () => {
+  const result = simulateLagrangePerturbation({ massRatio: 0.01215, pointName: 'L1', displacement: 0.01, duration: 12, steps: 1200 });
+  assert.ok(result.maxDisplacement > 0.01);
+  assert.equal(result.stability, 'unstable');
+  assert.throws(() => simulateLagrangePerturbation({ massRatio: 0.01215, pointName: 'L6' }), RangeError);
+  assert.throws(() => simulateLagrangePerturbation({ massRatio: 0.01215, displacement: 0 }), RangeError);
+});
+
 test('effective potential and rotating-frame acceleration validate inputs', () => {
   assert.ok(Number.isFinite(effectivePotential({ x: 0, y: 0.5, massRatio: 0.01215 })));
   assert.throws(() => calculateLagrangePoints(0), RangeError);
@@ -61,6 +90,9 @@ test('Newton Lagrange point investigation is a standalone sixth scene with a com
   assert.match(page, /initLagrangeWorkspace/);
   assert.match(page, /先读懂实验/);
   assert.match(page, /建议按顺序完成探究/);
+  assert.match(page, /有效势等高线/);
+  assert.match(page, /偏离平衡点之后/);
+  assert.match(page, /lagrange-run-perturbation/);
   assert.match(page, /探究任务 A/);
   assert.match(page, /ROUTH|稳定条件/);
   assert.doesNotMatch(page, /id="inverse-square-panel"|id="assist-diagram"|id="energy-chart"/);
