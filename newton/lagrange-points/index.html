@@ -89,7 +89,7 @@ body{min-height:100vh;background:#080d18;color:#e8f0fa}.lagrange-page{width:min(
 </section>
 <section class="lagrange-card" style="margin-top:18px">
 <h2>模型与科学边界 · MODEL NOTES</h2>
-<p class="lagrange-note">本实验采用圆形受限三体问题（circular restricted three-body problem）：两个主天体沿圆轨道绕共同质心运动，第三个探针质量可忽略，不影响主天体；在随主天体旋转的坐标系中计算平衡位置。L1—L3 通过共线平衡方程数值求根，L4/L5 使用等边三角形解析位置。L4/L5 的线性稳定判据为 μ < (1 − √(23/27)) / 2，约 0.03852。扰动轨迹使用旋转系运动方程，包含科里奥利加速度项，并以四阶 Runge–Kutta 方法积分；轨迹若离开绘图区或过于接近主天体会提前停止。模型不包含偏心轨道、太阳风、辐射压、其他行星、探测器有限质量与轨道控制，因此不用于真实任务轨道设计。</p>
+<p class="lagrange-note">本实验采用圆形受限三体问题（circular restricted three-body problem）：两个主天体沿圆轨道绕共同质心运动，第三个探针质量可忽略，不影响主天体；在随主天体旋转的坐标系中计算平衡位置。L1—L3 通过共线平衡方程数值求根，L4/L5 使用等边三角形解析位置。L4/L5 的线性稳定判据为 μ &lt; (1 − √(23/27)) / 2，约 0.03852。扰动轨迹使用旋转系运动方程，包含科里奥利加速度项，并以四阶 Runge–Kutta 方法积分；轨迹若离开绘图区或过于接近主天体会提前停止。模型不包含偏心轨道、太阳风、辐射压、其他行星、探测器有限质量与轨道控制，因此不用于真实任务轨道设计。</p>
 </section>
 </main>
 <script type="module">import { initLagrangeWorkspace } from '../../src/workspaces/lagrange-points.js';const $=id=>document.getElementById(id);initLagrangeWorkspace({$});</script>
