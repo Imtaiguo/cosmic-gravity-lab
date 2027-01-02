@@ -26,7 +26,7 @@ test("Copernican exhibition preserves chronological navigation", () => {
 });
 
 test("exhibition distinguishes Copernicus's model from later evidence", () => {
-  assert.match(page, /仍然使用偏心圆和本轮/);
+  assert.match(page, /继续使用偏心圆和本轮/);
   assert.match(page, /恒星视差/);
   assert.match(page, /不是1543年某一天所有人突然改变信念/);
   assert.match(page, /Stanford Encyclopedia of Philosophy/);
