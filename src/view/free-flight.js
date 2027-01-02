@@ -1,7 +1,7 @@
 const MIN_SPEED = 0.025, MAX_SPEED = 8, MIN_MULTIPLIER = 0.1, MAX_MULTIPLIER = 20;
 export function clampPointerDelta(value) { return Math.max(-100, Math.min(100, Number(value) || 0)); }
 export function applyFreeFlightLook(flight, movementX, movementY, sensitivity = 0.0025) {
-  flight.yaw += clampPointerDelta(movementX) * sensitivity;
+  flight.yaw -= clampPointerDelta(movementX) * sensitivity;
   flight.pitch = Math.max(-85 * Math.PI / 180, Math.min(85 * Math.PI / 180, flight.pitch - clampPointerDelta(movementY) * sensitivity));
   return flight;
 }
