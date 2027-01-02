@@ -185,6 +185,13 @@ test("all ten era rooms follow the sequential previous/next/return navigation ru
 });
 
 
+test("completed history timeline does not display obsolete in-progress messaging", () => {
+  assert.doesNotMatch(landing, /THE EXHIBITIONS ARE BEING REWRITTEN/);
+  assert.doesNotMatch(landing, /这些展厅正在重新编写/);
+  assert.equal((landing.match(/class="era-card /g) || []).length, 10);
+  assert.equal((landing.match(/class="era-link"/g) || []).length, 10);
+});
+
 test("the first two historical exhibitions include contextual archival images with attribution", () => {
   const first = readFileSync(new URL("../astronomy-history/eras/first-sky/index.html", import.meta.url), "utf8");
   const second = readFileSync(new URL("../astronomy-history/eras/geocentric-order/index.html", import.meta.url), "utf8");
