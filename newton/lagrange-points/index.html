@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="通过受限三体模型探索五个拉格朗日点、旋转参考系与平衡稳定性。">
+<title>拉格朗日点与引力平衡实验 · 牛顿引力实验室</title>
+<link rel="stylesheet" href="../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../src/styles/main.css"><link rel="stylesheet" href="../../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../../src/styles/kepler.css"><link rel="stylesheet" href="../../src/styles/shared-components.css">
+<style>
+body{min-height:100vh;background:#080d18;color:#e8f0fa}.lagrange-page{width:min(1180px,calc(100% - 32px));margin:34px auto 72px}.lagrange-back{display:inline-block;color:#8ed5eb;text-decoration:none;margin:8px 0 22px}.lagrange-lead{max-width:950px;color:#a9b9cb;line-height:1.85}.lagrange-layout{display:grid;grid-template-columns:minmax(270px,.72fr) minmax(0,1.5fr);gap:18px;margin-top:22px}.lagrange-card{min-width:0;padding:20px;border:1px solid #29435d;border-radius:16px;background:linear-gradient(155deg,rgba(23,43,63,.96),rgba(12,22,36,.98))}.lagrange-card h2{margin:0 0 14px;color:#e5f3ff;font-size:1rem}.lagrange-controls label{display:block;margin:17px 0;color:#c4d5e5;font-size:.82rem}.lagrange-controls output{float:right;color:#a9dff2;font:600 .8rem var(--mono,monospace)}.lagrange-controls input,.lagrange-controls select{display:block;width:100%;margin-top:9px}.lagrange-controls select{padding:10px;background:#0b1422;border:1px solid #293950;border-radius:7px;color:#dce7f5}.lagrange-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.lagrange-fact{padding:11px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.38);min-width:0}.lagrange-fact span{display:block;color:#8fa8c1;font-size:.7rem}.lagrange-fact b{display:block;margin-top:6px;color:#dcecff;font:600 .85rem var(--mono,monospace);overflow-wrap:anywhere}.lagrange-diagram{border:1px solid #263d55;border-radius:12px;background:rgba(4,12,22,.42);padding:8px}.lagrange-diagram svg{display:block;width:100%;height:auto}.lagrange-point-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.lagrange-point{padding:10px 7px;border:1px solid #294158;border-radius:9px;background:rgba(4,12,22,.32);text-align:center}.lagrange-point b{display:block;color:#a9e0f2;font-size:.82rem}.lagrange-point span{display:block;margin-top:5px;color:#9fb2c7;font: .65rem var(--mono,monospace)}.lagrange-insight{margin-top:13px;padding:13px;border-left:2px solid #72c7e8;background:rgba(54,139,167,.09);color:#c5d9e9;font-size:.8rem;line-height:1.75}.lagrange-learning{margin:20px 0 24px;padding:22px;border:1px solid #31516d;border-radius:16px;background:linear-gradient(145deg,rgba(20,43,65,.78),rgba(9,20,34,.88))}.lagrange-learning h2{margin:0 0 10px;color:#e8f4ff;font-size:1.1rem}.lagrange-learning p{color:#b5c8d9;line-height:1.8;font-size:.85rem}.lagrange-concepts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:15px}.lagrange-concept{padding:13px;border:1px solid #2b455e;border-radius:10px;background:rgba(4,12,22,.4)}.lagrange-concept b{color:#e3f1ff;font-size:.82rem}.lagrange-concept p{margin:7px 0 0;color:#a9bdcf;font-size:.74rem;line-height:1.7}.lagrange-steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:17px 0 0;padding:0;list-style:none}.lagrange-steps li{counter-increment:step;padding:12px;border-top:1px solid #38536c;color:#a9bdcf;font-size:.74rem;line-height:1.7}.lagrange-steps li:before{content:"STEP 0" counter(step);display:block;margin-bottom:7px;color:#8ed5eb;font-weight:700;letter-spacing:.08em}.lagrange-steps b{display:block;color:#e0efff;font-size:.79rem}.lagrange-warning{margin-top:14px;padding:12px 14px;border-radius:9px;background:rgba(184,137,65,.1);color:#d8c6a7;font-size:.76rem;line-height:1.75}.lagrange-task-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}.lagrange-task{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.3)}.lagrange-task b{color:#dcecff;font-size:.78rem}.lagrange-task p{margin:6px 0 0;color:#9fb2c7;font-size:.72rem;line-height:1.65}.lagrange-note{margin-top:18px;color:#8194aa;font-size:.74rem;line-height:1.8}.lagrange-reset{border:1px solid #52748e;border-radius:8px;padding:9px 13px;background:#17344c;color:#e8f5ff;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+@media(max-width:900px){.lagrange-layout{grid-template-columns:1fr}.lagrange-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.lagrange-card,.lagrange-learning{padding:15px}.lagrange-concepts,.lagrange-steps,.lagrange-task-list{grid-template-columns:1fr}.lagrange-point-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lagrange-facts{gap:7px}.lagrange-fact{padding:9px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统"><a href="../../explore/">自由探索</a><a href="../../solar-system/">太阳系探索</a><a href="../../kepler/">开普勒实验室</a><a href="../" aria-current="page">牛顿实验室</a><a href="../../astronomy-history/">天文学历史</a></nav></div></header>
+<main class="lagrange-page">
+<a class="lagrange-back" href="../">← 返回牛顿实验室 · 选择其他场景</a>
+<h1>拉格朗日点与引力平衡实验</h1>
+<p class="microcopy">独立探究场景 · 在两个大天体共同引力作用下，寻找能够与它们保持相对固定位置的特殊区域。</p>
+<p class="lagrange-lead">地球和太阳、地球和月球都在彼此绕转。一个小型探测器能否找到特殊位置，让它在随两大天体一起旋转的视角中保持不动？答案是可以：理想的圆形受限三体模型中存在五个拉格朗日点。它们不是“引力消失的地方”，而是引力与旋转参考系中的惯性效应共同形成的平衡位置。</p>
+<section class="lagrange-learning" aria-labelledby="lagrange-guide-title">
+<h2 id="lagrange-guide-title">先读懂实验：拉格朗日点究竟是什么？</h2>
+<p>想象两个大天体绕共同质心做圆周运动。现在放入一艘质量很小的探测器。若我们跟着两个大天体一起旋转，某些特殊位置上，探测器可以与两个大天体保持相同的角速度和固定相对位置。这些位置就是拉格朗日点。</p>
+<div class="lagrange-concepts">
+<article class="lagrange-concept"><b>01 · 不是引力为零</b><p>两个主天体的引力通常都不为零。平衡来自引力与旋转参考系中的离心效应共同作用，而不是简单地把两个引力相互抵消。</p></article>
+<article class="lagrange-concept"><b>02 · 为什么有五个点</b><p>L1、L2、L3 位于两主天体连线上；L4、L5 与两主天体构成等边三角形，分别位于轨道前方和后方。</p></article>
+<article class="lagrange-concept"><b>03 · 平衡不等于稳定</b><p>L1、L2、L3 对小扰动不稳定。L4、L5 只有在质量比低于经典临界值时才具备线性稳定性；实际航天器仍可能需要轨道维持。</p></article>
+</div>
+<h2 style="margin-top:21px">建议按顺序完成探究</h2>
+<ol class="lagrange-steps">
+<li><b>选择一个天体系统</b>先看地月系统，观察五个点分别位于哪里，并注意较小天体的位置。</li>
+<li><b>寻找五个平衡位置</b>对照 L1—L5 坐标，理解三个共线点与两个三角点的几何关系。</li>
+<li><b>移动探测器测试点</b>改变测试点坐标，观察有效加速度箭头。越靠近平衡点，箭头通常越短。</li>
+<li><b>改变质量比</b>切换日地、日木和自定义系统，观察五个点的位置及 L4/L5 稳定条件如何变化。</li>
+</ol>
+<div class="lagrange-warning"><strong>关键提醒：</strong>拉格朗日点是理想模型中的平衡点，不代表航天器放在那里就能永远静止。L1—L3 本身不稳定；L4/L5 的稳定性也取决于质量比和扰动。詹姆斯·韦布空间望远镜运行在日地 L2 附近的晕轮轨道，而不是静止“停”在 L2 点上。</div>
+<div class="lagrange-task-list">
+<article class="lagrange-task"><b>探究任务 A · 几何结构</b><p>找出 L4 与 L5，验证它们和两个主天体构成等边三角形。</p></article>
+<article class="lagrange-task"><b>探究任务 B · 平衡条件</b><p>把测试点移动到 L1 附近，再移动到远离 L1 的位置，比较有效加速度。</p></article>
+<article class="lagrange-task"><b>探究任务 C · 稳定性</b><p>切换不同质量比，观察 L4/L5 是否满足经典线性稳定条件，并解释“平衡”和“稳定”的区别。</p></article>
+</div>
+</section>
+<div class="lagrange-layout">
+<section class="lagrange-card lagrange-controls" aria-label="拉格朗日点系统参数">
+<h2>天体系统 · SYSTEM PARAMETERS</h2>
+<label>选择系统<select id="lagrange-system"><option value="earthMoon" selected>地球—月球</option><option value="sunEarth">太阳—地球</option><option value="sunJupiter">太阳—木星</option><option value="custom">自定义质量比</option></select></label>
+<label>质量比 μ = m₂ / (m₁ + m₂)<output id="lagrange-mass-value">0.01215</output><input id="lagrange-mass-ratio" type="range" min="0.000001" max="0.5" step="0.000001" value="0.01215"></label>
+<h2 style="margin-top:24px">探测器测试位置 · PROBE POSITION</h2>
+<label>横坐标 x<output id="lagrange-probe-x-value">0.49</output><input id="lagrange-probe-x" type="range" min="-1.5" max="1.5" step="0.01" value="0.49"></label>
+<label>纵坐标 y<output id="lagrange-probe-y-value">0.87</output><input id="lagrange-probe-y" type="range" min="-1.2" max="1.2" step="0.01" value="0.87"></label>
+<button class="lagrange-reset" id="lagrange-reset" type="button">重置到地月系统 L4 附近</button>
+<div class="lagrange-facts">
+<div class="lagrange-fact"><span>测试点有效加速度</span><b id="lagrange-acceleration">—</b></div>
+<div class="lagrange-fact"><span>最近的拉格朗日点</span><b id="lagrange-nearest">—</b></div>
+<div class="lagrange-fact" style="grid-column:1/-1"><span>L4 / L5 稳定性判据</span><b id="lagrange-stability">—</b></div>
+</div>
+<p class="lagrange-note">坐标与加速度采用归一化圆形受限三体单位：两主天体间距为 1、总质量为 1、角速度为 1。测试点是无质量探针，不会反过来改变主天体运动。</p>
+</section>
+<section class="lagrange-card">
+<h2>五个拉格朗日点 · THE FIVE EQUILIBRIUM POINTS</h2>
+<div class="lagrange-diagram" id="lagrange-diagram" aria-label="拉格朗日点与探测器位置图"></div>
+<div class="lagrange-point-grid">
+<div class="lagrange-point"><b>L1</b><span id="lagrange-l1-readout">—</span></div>
+<div class="lagrange-point"><b>L2</b><span id="lagrange-l2-readout">—</span></div>
+<div class="lagrange-point"><b>L3</b><span id="lagrange-l3-readout">—</span></div>
+<div class="lagrange-point"><b>L4</b><span id="lagrange-l4-readout">—</span></div>
+<div class="lagrange-point"><b>L5</b><span id="lagrange-l5-readout">—</span></div>
+</div>
+<p class="lagrange-insight" id="lagrange-insight" aria-live="polite">调整系统和探测器位置，观察旋转参考系中的有效加速度。</p>
+<p class="lagrange-note">图中两主天体和五个点的位置按归一化坐标绘制，非真实天体大小或距离比例。箭头显示测试点处旋转参考系中的有效加速度方向，不代表航天器完整运动轨迹。</p>
+</section>
+</div>
+<section class="lagrange-card" style="margin-top:18px">
+<h2>模型与科学边界 · MODEL NOTES</h2>
+<p class="lagrange-note">本实验采用圆形受限三体问题（circular restricted three-body problem）：两个主天体沿圆轨道绕共同质心运动，第三个探针质量可忽略，不影响主天体；在随主天体旋转的坐标系中计算平衡位置。L1—L3 通过共线平衡方程数值求根，L4/L5 使用等边三角形解析位置。L4/L5 的线性稳定判据为 μ &lt; (1 − √(23/27)) / 2，约 0.03852。模型不包含偏心轨道、太阳风、辐射压、其他行星、探测器有限质量与轨道控制，因此不用于真实任务轨道设计。</p>
+</section>
+</main>
+<script type="module">import { initLagrangeWorkspace } from '../../src/workspaces/lagrange-points.js';const $=id=>document.getElementById(id);initLagrangeWorkspace({$});</script>
+</body></html>
