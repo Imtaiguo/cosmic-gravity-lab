@@ -1,42 +1,101 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="第三展厅：哥白尼与日心说革命。展厅正在整理史料。">
-<title>哥白尼与日心说革命 · 即将开放 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第三展厅：哥白尼与日心说革命。从文艺复兴时期的天文学问题、地球运动与行星逆行，到《天体运行论》的出版和长期影响。">
+<title>哥白尼与日心说革命 · 天文学发展史 · Cosmic Gravity Lab</title>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.copernican-room .copernican-art{position:relative;min-height:300px;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(circle at center,rgba(235,190,105,.18),transparent 24%),linear-gradient(145deg,#111b2c,#080d18)}
+.copernican-art .sun{width:38px;height:38px;border-radius:50%;background:#f6cf83;box-shadow:0 0 28px #e9b75c,0 0 75px #e9b75c66;z-index:2}
+.copernican-art .orbit{position:absolute;border:1px solid #b8cce866;border-radius:50%;transform:rotate(-18deg)}
+.copernican-art .o1{width:105px;height:105px}.copernican-art .o2{width:165px;height:165px}.copernican-art .o3{width:230px;height:230px}.copernican-art .o4{width:295px;height:295px}
+.copernican-art .caption{position:absolute;right:18px;bottom:16px;color:#b8c5d8;font-size:10px;letter-spacing:.2em;text-align:right}
+.copernican-room .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.copernican-room .model{padding:18px;border:1px solid #94a3b833;border-radius:16px;background:#0d162b88}
+.copernican-room .model-visual{height:170px;display:grid;place-items:center;position:relative}
+.copernican-room .model-visual .ring{position:absolute;width:140px;height:140px;border:1px solid #b8cce877;border-radius:50%}
+.copernican-room .model-visual .center{width:18px;height:18px;border-radius:50%;background:#e7c47f;box-shadow:0 0 18px #e7c47f88;z-index:1}
+.copernican-room .model-visual.geo .center{background:#76a9db;box-shadow:0 0 18px #76a9db88}
+.copernican-room .model-visual .planet{position:absolute;width:9px;height:9px;border-radius:50%;background:#c8d8ec}
+.copernican-room .model-visual .p1{transform:translate(70px,0)}.copernican-room .model-visual .p2{transform:translate(-70px,0)}.copernican-room .model-visual .p3{transform:translate(0,-70px)}
+.copernican-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.copernican-room .milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.copernican-room .milestone{padding:15px;border:1px solid #94a3b833;border-radius:13px;background:#0d162b77}
+.copernican-room .milestone strong{display:block;color:#e5c58d;margin-bottom:5px}
+.copernican-room .milestone p{margin:0}
+@media(max-width:680px){.copernican-room .comparison,.copernican-room .milestones{grid-template-columns:1fr}.copernican-room .copernican-art{min-height:250px}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room ancient-room">
-  <a class="person-room-back" href="../geocentric-order/">← 回到上一时代</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 03 / 10</span>
-      <h1>哥白尼与日心说革命</h1>
-      <span class="person-room-era">16世纪 · 重新安排宇宙的中心</span>
-      <p class="person-room-tagline">当地心体系越来越精巧，一个新的问题出现了：如果让地球也成为一颗运动的行星，天空的规律会不会呈现出另一种秩序？</p>
-    </div>
-    <div class="era-room-art" aria-hidden="true">✧</div>
-  </section>
-  <section class="era-story-section">
-    <span class="section-kicker">THE NEXT CHAPTER IS IN PREPARATION</span>
-    <h2>下一段故事，正在整理史料</h2>
-    <p>下一展厅将讲述哥白尼如何建立日心体系、这一设想如何在当时的数学与思想环境中形成，以及它为什么没有立刻终结争论。我们会把模型、证据、争议与历史背景放在一起讲清楚，而不是把科学革命简化成一个瞬间的答案。</p>
-  </section>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../geocentric-order/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 02 / 10</span><strong>回到上一时代：地心宇宙的秩序</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../galileo-telescope/"><span class="era-nav-direction">NEXT EXHIBITION · 04 / 10</span><strong>探索下一时代：伽利略与望远镜</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
-</main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · COPERNICAN REVOLUTION</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room ancient-room copernican-room">
+<a class="person-room-back" href="../geocentric-order/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy">
+<span class="person-room-kicker">PART I · THROUGH THE AGES · 03 / 10</span><p class="copernican-overline">THE COPERNICAN REVOLUTION · 重新安排宇宙</p><h1>哥白尼与日心说革命</h1><span class="person-room-era">文艺复兴时期 · 15—16世纪</span>
+<p class="person-room-tagline">当地心体系越来越精巧，一个新的问题出现了：如果地球也在运动，如果我们看到的太阳周年移动其实来自地球绕日运行，天空中的许多谜题会不会因此获得新的解释？</p></div>
+<div class="copernican-art" role="img" aria-label="太阳位于中心附近，行星沿轨道运行的日心体系概念示意图"><span class="sun"></span><i class="orbit o1"></i><i class="orbit o2"></i><i class="orbit o3"></i><i class="orbit o4"></i><span class="caption">A NEW ORDER<br>OF THE HEAVENS</span></div></section>
+
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · 一个成功体系留下的问题</span><h2>当地心模型能够计算天空，人们为什么还要改变它？</h2>
+<p>第二展厅里，我们看到托勒密体系如何把太阳、月亮和行星的运动组织成一套复杂而强大的数学系统。它并不是凭空编造的故事：它建立在长期观测、几何推理和不断修正之上，在许多世纪里为天文学家提供了预测天体位置的方法。</p>
+<p>但一个模型越是被精细使用，它的结构和代价也越容易显现。为了拟合观测，天文学家需要处理偏心圆、本轮、均轮和均衡点等几何构造。它们能够工作，却让人继续追问：这些运动之间是否存在更深的统一关系？行星的排列、周期和逆行现象，是否可以从一个不同的观察位置理解？</p>
+<p>这不是一个人突然推翻了另一个人的故事。哥白尼之前，古希腊的阿里斯塔克斯已经提出过太阳居中的宇宙设想；中世纪以来，多个学术传统也持续讨论、批评和改进托勒密天文学。哥白尼的历史意义，在于他把地球运动与行星系统重新组织成一套完整的数学宇宙模型。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · THE RENAISSANCE CONTEXT</span><h2>一场革命，生长在长期积累的知识之上</h2>
+<p>十五、十六世纪的欧洲正经历文艺复兴。古典著作的抄写、翻译和重新研究，使学者重新接触希腊数学与天文学；来自拜占庭、阿拉伯语和拉丁语学术世界的知识，也共同构成了当时的知识环境。大学教学、历法改革和航海需求，让天体位置的计算具有现实意义。</p>
+<p>托勒密《天文学大成》的传统仍然是重要基础，但它并非没有受到质疑。伊斯兰天文学家曾对托勒密模型的数学与物理一致性提出批评，并发展新的几何工具；欧洲学者也持续编制星表、改进计算。哥白尼继承的是一个跨越多个世纪、不断被检验和修订的知识传统。</p>
+<p>哥白尼（1473—1543）出生于托伦，接受过克拉科夫的教育，后来在意大利学习，并长期在瓦尔米亚地区担任教会职务。他并非现代意义上只在大学实验室工作的职业天文学家，而是在行政、医学、经济事务与天文学研究之间安排时间。他对天体运动的研究持续多年，逐渐形成自己的宇宙体系。</section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · COPERNICUS' QUESTION</span><h2>哥白尼重新安排的，不只是太阳和地球的位置</h2>
+<p>哥白尼逐渐意识到，若把地球看作一颗运动的行星，许多原本分散的天象就可以放在同一个框架里理解。他提出：地球并非宇宙的绝对中心；太阳位于行星系统中心附近；地球每天自转，并在一年中绕太阳公转；月亮则继续绕地球运行。</p>
+<p>这改变了观察者的位置。地球上的人不再站在静止宇宙的中心，而是乘坐一颗行星观察其他行星。太阳看起来一年中沿黄道移动，可以理解为地球绕太阳公转的结果；天空每天整体转动的表象，可以由地球自转解释。</p>
+<p>哥白尼的日心体系也不是现代太阳系模型的完整版本。他仍然坚持天体运动应由匀速圆周运动构成，因此继续使用偏心圆和本轮等几何装置。它没有一下子消除所有复杂性，也没有立刻比托勒密体系在每一项位置预测上都更准确。它最深刻的变化，是把行星的运动关系组织成一个以太阳为中心的整体。</p>
+<div class="comparison"><article class="model"><h3>地心体系 · 观察者在中心</h3><div class="model-visual geo" role="img" aria-label="地球位于中心的概念示意"><span class="ring"></span><span class="center"></span><i class="planet p1"></i><i class="planet p2"></i><i class="planet p3"></i></div><p>地球静止在中心。太阳和行星的复杂视运动，需要通过组合圆周运动等几何结构来描述。</p></article>
+<article class="model"><h3>日心体系 · 地球也是行星</h3><div class="model-visual" role="img" aria-label="太阳位于中心附近的概念示意"><span class="ring"></span><span class="center"></span><i class="planet p1"></i><i class="planet p2"></i><i class="planet p3"></i></div><p>太阳位于行星系统中心附近。地球自转并绕太阳公转，其他行星也围绕太阳运行。</p></article></div>
+<p class="note">以上是帮助比较两种宇宙安排的概念图，不按比例，也不是托勒密或哥白尼某一颗行星的精确轨道图。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · A DIFFERENT EXPLANATION</span><h2>逆行不再是行星真的掉头</h2>
+<p>回想火星的逆行：从地球看，火星有时会在背景恒星之间减速、停顿，再短暂向西移动。地心模型需要用本轮等几何结构描述这种回环。哥白尼体系提供了另一种解释：地球和火星都在绕太阳运行，当地球在轨道上超过火星时，火星相对于遥远恒星的视位置就会暂时向后移动。</p>
+<p>这有点像在跑道上观看另一名跑者。两个人都向前跑，但当内圈的你超过外圈的跑者时，对方相对于远处背景看起来会向后退。火星并没有真的反转自己的公转方向，逆行是观察位置随时间改变所产生的视运动。</p>
+<p>日心体系还把行星的排列和周期联系起来。水星、金星位于地球轨道以内，因此从地球看，它们总在太阳附近；火星、木星和土星位于地球轨道之外，它们的逆行则与地球从内侧追越它们的几何关系有关。一个观察者位置的改变，让几种看似不同的现象拥有了统一解释。</p>
+<p class="note"><strong>可以记住：</strong>逆行是相对运动造成的视运动，不代表行星在太阳系中突然掉头。哥白尼体系解释了逆行的几何原因，但当时的模型仍然保留本轮等结构。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · THE MOVING EARTH</span><h2>如果地球在运动，为什么我们感觉不到？</h2>
+<p>把地球从静止中心变成一颗运动的行星，会带来一连串难题。若地球每天自转，为什么地面上的物体不会被甩出去？若地球绕太阳运行，为什么我们没有看到恒星位置每年发生明显变化？如果一块石头从高处落下，地球在它下落期间继续运动，石头为什么没有落在远离原位置的地方？</p>
+<p>这些问题在当时并非无关紧要的挑剔，而是对新模型提出的真实挑战。哥白尼用相对运动和地球运动的整体性回应部分反对意见：我们、地面和近地物体共同参与地球运动，因此日常经验不一定能直接暴露这种运动。至于恒星视差，当时没有观测到，并不必然意味着地球静止，也可能说明恒星比此前想象的遥远得多。</p>
+<p>今天我们知道，地球确实存在周年视差，但恒星距离极其遥远，肉眼难以测出这种微小角度。直到十九世纪，恒星周年视差才被可靠测量。哥白尼时代缺少的，不只是一个简单答案，而是足以区分不同宇宙模型的观测精度和运动理论。</section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · THE BOOK OF 1543</span><h2>《天体运行论》：一个新宇宙模型终于印刷出来</h2>
+<p>哥白尼的日心思想曾以手稿形式在少数学者之间流传，其中包括通常被称为《短论》（Commentariolus）的简要提纲。经过多年计算和修订，他最终完成了更系统的著作《天体运行论》（De revolutionibus orbium coelestium）。这部著作于1543年在纽伦堡出版，也就是哥白尼去世的那一年。</p>
+<p>全书以数学方式讨论天体运动，开篇便为地球运动和太阳中心体系辩护，随后展开地球运动、岁差、月球和行星运动等内容。它不是一篇只提出口号的宣言，而是一部艰深的数学天文学著作。读者需要理解几何模型、观测参数和计算方法，才能真正跟上它的论证。</p>
+<p>出版过程也有值得注意的细节。纽伦堡印刷本前置了一篇未署名的读者序言，通常认为由安德烈亚斯·奥西安德（Andreas Osiander）撰写，其中把天文学假说描述为便于计算天体运动的数学方案，而不必然断言它们就是宇宙的物理真实。学界对这篇序言的作用和哥白尼本人对它的态度有长期讨论，因此不宜把出版故事简化成一个确定无疑的戏剧场景。</p>
+<figure class="history-evidence-figure"><img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Copernicus_de_revolutionibus.jpg" alt="哥白尼《天体运行论》早期版本的书籍页面" loading="lazy" decoding="async"><figcaption><strong>《天体运行论》：1543年出版的宇宙新模型</strong><span>Nicolaus Copernicus, De revolutionibus orbium coelestium；版本图像资料可参见 <a href="https://commons.wikimedia.org/wiki/Category:De_revolutionibus_orbium_coelestium" target="_blank" rel="noreferrer">Wikimedia Commons ↗</a>。</span></figcaption></figure></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · NOT AN INSTANT REVOLUTION</span><h2>新模型出版了，争论却没有结束</h2>
+<p>《天体运行论》出版后，并没有立刻让欧洲学者一致接受日心说。有人赞赏它的数学结构，却暂时不判断地球是否真的运动；有人继续使用传统地心模型；也有人采用哥白尼体系计算行星位置，却保留对其物理真实性的怀疑。新的宇宙图景需要面对旧有的自然哲学、观测证据和日常经验。</p>
+<p>哥白尼体系当时仍有难以回答的问题。它没有提供恒星视差的直接观测证据；它保留匀速圆周运动的传统，因此仍需要本轮；在行星位置预测方面，它并没有立即全面压倒托勒密体系。它的优势更多体现在对行星排列、逆行和地球运动的统一解释上。</p>
+<p>因此，所谓“哥白尼革命”并不是1543年某一天所有人突然改变信念，而是一个持续数代人的过程。第谷·布拉赫更精密的观测、开普勒对椭圆轨道的发现、伽利略的望远镜观测，以及后来牛顿的运动与引力理论，逐步改变了证据的力量和理论的结构。</p>
+<div class="milestones"><article class="milestone"><strong>约1510—1514年</strong><p>《短论》在少数学者间流传，概述地球运动与日心体系的基本设想。</p></article><article class="milestone"><strong>1543年</strong><p>《天体运行论》出版，系统呈现哥白尼的数学宇宙模型。</p></article><article class="milestone"><strong>1570—1590年代</strong><p>第谷·布拉赫开展高精度裸眼观测，为后续轨道理论积累关键资料。</p></article><article class="milestone"><strong>1609—1610年</strong><p>开普勒发表行星运动新理论；伽利略的望远镜观测为新宇宙图景提供重要证据。</p></article><article class="milestone"><strong>17世纪后期</strong><p>牛顿运动定律与万有引力理论，为行星运动提供统一的物理解释。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">EPILOGUE · A NEW QUESTION FOR THE NEXT GENERATION</span><h2>哥白尼改变了中心，却还没有给出最终的轨道</h2>
+<p>哥白尼最重要的贡献，不是把现代太阳系的全部答案一次性写进一本书，而是改变了我们理解行星运动的出发点：地球不再拥有特殊的静止中心地位，它与其他行星一样，参与太阳系的运动。许多表观天象因此获得了更统一的几何解释。</p>
+<p>但圆周运动的理想仍然束缚着他的模型。行星真实的轨道究竟是什么形状？它们为什么会以不同速度运动？能否用更准确的观测和新的数学关系取代不断叠加的圆？这些问题将在第谷的观测和开普勒的研究中继续展开。</p>
+<blockquote class="ancient-room-quote">当观察者不再站在宇宙中心，宇宙并没有因此失去秩序。人类只是开始用新的位置，重新理解同一片天空。</blockquote></section>
+
+<section class="era-source-list"><span class="section-kicker">SOURCES & FURTHER READING</span><h2>史料与延伸阅读</h2>
+<p>本展厅区分哥白尼本人提出的数学模型、后世逐渐获得的观测证据，以及现代天文学对其历史意义的解释。以下资料可用于继续核对原始著作、学术史研究和科学教育内容。</p>
+<ul>
+<li><a href="https://plato.stanford.edu/entries/copernicus/" target="_blank" rel="noreferrer">Stanford Encyclopedia of Philosophy · Nicolaus Copernicus ↗</a></li>
+<li><a href="https://openstax.org/books/astronomy/pages/2-4-the-birth-of-modern-astronomy" target="_blank" rel="noreferrer">OpenStax Astronomy · The Birth of Modern Astronomy ↗</a></li>
+<li><a href="https://web.astronomicalheritage.net/index.php/show-theme?idtheme=17" target="_blank" rel="noreferrer">UNESCO Astronomy Heritage · Copernican Astronomy ↗</a></li>
+<li><a href="https://science.nasa.gov/earth/earth-observatory/planetary-motion/" target="_blank" rel="noreferrer">NASA Earth Observatory · Planetary Motion: The History of an Idea ↗</a></li>
+<li><a href="https://www2.hao.ucar.edu/education/scientists/nicolaus-copernicus-1473-1543" target="_blank" rel="noreferrer">NSF National Center for Atmospheric Research · Nicolaus Copernicus ↗</a></li>
+<li><a href="https://www.lindahall.org/experience/digital-exhibitions/sun-in-early-modernity/01-the-copernican-revolution/" target="_blank" rel="noreferrer">Linda Hall Library · The Copernican Revolution ↗</a></li>
+</ul>
+<p class="note">历史说明：哥白尼模型仍保留本轮和匀速圆周运动假设；日心体系的广泛接受经历了后续观测、数学与物理理论的长期发展。本页不将其描述为一次性完成的科学革命。</p></section>
+
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
+<a class="era-nav-link era-nav-previous" href="../geocentric-order/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 02 / 10</span><strong>回到上一时代：地心宇宙的秩序</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
+<a class="era-nav-link era-nav-next" href="../galileo-telescope/"><span class="era-nav-direction">NEXT EXHIBITION · 04 / 10</span><strong>探索下一时代：伽利略与望远镜</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
+<a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav></main>
+<footer class="history-footer"><span>COSMIC GRAVITY LAB · THE COPERNICAN REVOLUTION</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
+</body></html>
