@@ -4,41 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="星光的秘密：天体物理学的诞生：人类不再满足于知道星星在哪里，还开始从它们的光中读出温度、成分与运动。">
+<meta name="description" content="第七展厅：星光的秘密。追随光谱学、摄影与恒星分类的发展，了解人类如何从星光读出宇宙的物质、温度与运动。">
 <title>星光的秘密：天体物理学的诞生 · 天文学发展史 · Cosmic Gravity Lab</title>
 <link rel="stylesheet" href="../../../src/styles/design-tokens.css">
 <link rel="stylesheet" href="../../../src/styles/shared-components.css">
 <link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.stellar-room .stellar-hero-art{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden;border:1px solid #9bb4d322;border-radius:20px;background:radial-gradient(ellipse at 50% 50%,#253652 0,#101a2c 58%,#080d18 100%)}
+.stellar-room .stellar-hero-art:before,.stellar-room .stellar-hero-art:after{content:"";position:absolute;width:70%;height:1px;background:linear-gradient(90deg,transparent,#d7c28d,transparent);transform:rotate(-23deg);box-shadow:0 0 18px #d7c28d88}
+.stellar-room .stellar-hero-art:after{transform:rotate(23deg);opacity:.45}
+.stellar-room .spectral-prism{position:relative;z-index:1;width:0;height:0;border-left:86px solid transparent;border-right:86px solid transparent;border-bottom:150px solid #b6d0df55;filter:drop-shadow(0 0 22px #b9d7ef55);transform:rotate(180deg)}
+.stellar-room .spectral-prism:after{content:"";position:absolute;left:-74px;top:37px;width:148px;height:2px;background:#fff8d9;box-shadow:0 0 18px #fff}
+.stellar-room .spectral-ray{position:absolute;z-index:2;right:9%;top:51%;width:42%;height:3px;background:linear-gradient(90deg,#fff5c5,#e7bd75,#a6c7ed,#d8a8d4);transform:rotate(-18deg);box-shadow:0 0 16px #e8c78b}
+.stellar-room .spectral-label{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#c6d4e6;font-size:10px;letter-spacing:.2em}
+.stellar-room .story-grid,.stellar-room .people-grid,.stellar-room .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.stellar-room .story-card,.stellar-room .person-card,.stellar-room .insight-card{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.stellar-room .story-card small,.stellar-room .person-card small,.stellar-room .insight-card small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+.stellar-room .story-card h3,.stellar-room .person-card h3,.stellar-room .insight-card h3{margin:0 0 8px}
+.stellar-room .story-card p,.stellar-room .person-card p,.stellar-room .insight-card p{margin:0}
+.stellar-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.stellar-room .spectrum-panel{margin:20px 0;padding:20px;border:1px solid #94a3b833;border-radius:16px;background:#0a1221}
+.stellar-room .spectrum-panel h3{margin:0 0 8px}
+.stellar-room .spectrum-panel p{margin:8px 0 0;color:#c6d1df;font-size:.94em}
+.stellar-room .spectrum-strip{position:relative;height:54px;margin:14px 0 8px;border-radius:7px;overflow:hidden;background:linear-gradient(90deg,#5d286f 0%,#3653a1 17%,#398eae 32%,#5b9b69 48%,#d2b64b 64%,#c77c42 80%,#9c3e38 100%)}
+.stellar-room .spectrum-strip.absorption:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 8%,#090b12 8.2% 8.8%,transparent 9% 15%);opacity:.95}
+.stellar-room .spectrum-strip.absorption:after{content:"";position:absolute;left:24%;top:0;bottom:0;width:3px;background:#080b12;box-shadow:27px 0 #080b12,61px 0 #080b12,108px 0 #080b12,177px 0 #080b12,230px 0 #080b12}
+.stellar-room .spectrum-strip.emission{background:#080b12}
+.stellar-room .spectrum-strip.emission:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 7%,#8b4dca 7.4% 7.8%,transparent 8.2% 22%,#5d91f1 22.4% 22.8%,transparent 23.2% 39%,#69d5b1 39.4% 39.8%,transparent 40.2% 61%,#f0d56e 61.4% 61.8%,transparent 62.2% 83%,#ef8b59 83.4% 83.8%,transparent 84.2%)}
+.stellar-room .spectrum-strip.shift-blue{background:linear-gradient(90deg,#5d286f 0%,#3653a1 17%,#398eae 32%,#5b9b69 48%,#d2b64b 64%,#c77c42 80%,#9c3e38 100%)}
+.stellar-room .spectrum-strip.shift-blue:after{content:"";position:absolute;left:30%;top:0;bottom:0;width:3px;background:#090b12;box-shadow:27px 0 #090b12,61px 0 #090b12,108px 0 #090b12,177px 0 #090b12,230px 0 #090b12}
+.stellar-room .spectrum-strip.shift-red:after{content:"";position:absolute;left:17%;top:0;bottom:0;width:3px;background:#090b12;box-shadow:27px 0 #090b12,61px 0 #090b12,108px 0 #090b12,177px 0 #090b12,230px 0 #090b12}
+.stellar-room .spectrum-legend{display:flex;justify-content:space-between;color:#9eacc0;font-size:11px}
+.stellar-room .spectrum-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stellar-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.stellar-room .timeline article{padding:16px;border:1px solid #94a3b833;border-radius:13px;background:#0d162b88}
+.stellar-room .timeline strong{display:block;color:#e5c58d;margin-bottom:6px}
+.stellar-room .timeline p{margin:0}
+.stellar-room .sequence{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.stellar-room .sequence span{padding:8px 12px;border:1px solid #c9a66b55;border-radius:9px;color:#f0d9a7;background:#c9a66b0d;font-weight:600;letter-spacing:.08em}
+.stellar-room .sequence b{color:#aab8ca}
+.stellar-room .source-list ul{padding-left:22px}
+.stellar-room .source-list li{margin:10px 0}
+.stellar-room .source-list a{overflow-wrap:anywhere}
+@media(max-width:680px){.stellar-room .story-grid,.stellar-room .people-grid,.stellar-room .insight-grid,.stellar-room .timeline,.stellar-room .spectrum-pair{grid-template-columns:1fr}.stellar-room .stellar-hero-art{min-height:250px}}
+</style>
 </head>
 <body class="history-page">
 <header class="history-nav">
   <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
   <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
 </header>
-<main class="person-room era-room">
-  <a class="person-room-back" href="../../#timeline">← 返回历史长河</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 07 / 10</span>
-      <h1 id="era-title">星光的秘密：天体物理学的诞生</h1>
-      <span class="person-room-era">18—19世纪</span>
-      <p class="person-room-tagline">人类不再满足于知道星星在哪里，还开始从它们的光中读出温度、成分与运动。</p>
-    </div>
-    <div class="era-room-art art-stellar-astrophysics" aria-hidden="true"><span>✦</span></div>
-  </section>
-  <section class="era-story-section"><span class="section-kicker">CHAPTER 01</span><h2>天空开始显露物理性质</h2><p>牛顿用棱镜展示了白光可以分解为不同颜色。到了19世纪，实验室里的光谱研究逐渐与天文观测相遇。天文学家开始意识到，遥远恒星发出的光并非只能用来测量位置和亮度；它还携带着关于物质本身的信息。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 02</span><h2>把星光拆开</h2><p>夫琅禾费对太阳光谱暗线的系统研究、基尔霍夫与本生对光谱与化学元素关系的研究，为天体光谱学奠定基础。威廉·哈金斯等人把光谱仪对准恒星与星云，发现天体光谱中的谱线可以揭示化学成分，也能通过位移研究运动。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 03</span><h2>从位置天文学走向天体物理学</h2><p>摄影技术让微弱天体与光谱能够被长期记录和比较。恒星分类、温度与亮度关系、太阳物理和星云研究逐渐发展起来。天文学开始研究天体内部正在发生什么，天体物理学由此成为现代天文学的重要支柱。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 04</span><h2>新的宇宙图景</h2><p>星光成为来自遥远世界的实验室样本。我们无法把恒星带回地球，却能通过它的光谱研究元素、温度、密度与运动。宇宙从一张位置图，逐渐变成一个可以研究物理过程的世界。</p></section>
-  <section class="era-source-list"><span class="section-kicker">FURTHER READING · 史料与延伸阅读</span><ul><li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/" target="_blank" rel="noreferrer">NASA：光谱学如何揭示天体 ↗</a></li><li><a href="https://history.aip.org/exhibits/cosmology/tools/tools-spectroscopy.htm" target="_blank" rel="noreferrer">美国物理学会：光谱学与天体物理学的诞生 ↗</a></li></ul></section>
-  <p class="person-room-next">这段历史仍在继续。我们会继续补充原始文献、历史观测资料与互动探索，让每个展厅都成为可以慢慢阅读和亲自验证的地方。</p>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../newton-gravity/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 06 / 10</span><strong>回到上一时代：牛顿与万有引力</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../relativity-expanding-universe/"><span class="era-nav-direction">NEXT EXHIBITION · 08 / 10</span><strong>探索下一时代：时空革命：相对论与膨胀宇宙</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
-  <p class="person-room-next"><a class="person-room-back" href="../../#people">再去认识推动这些发现的人 →</a></p>
+<main class="person-room era-room ancient-room stellar-room">
+<a class="person-room-back" href="../newton-gravity/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover">
+  <div class="person-room-copy">
+    <span class="person-room-kicker">PART I · THROUGH THE AGES · 07 / 10</span>
+    <p>READING THE LIGHT OF THE STARS</p>
+    <h1>星光的秘密：天体物理学的诞生</h1>
+    <span class="person-room-era">19世纪 · 从天体位置走向天体本身</span>
+    <p class="person-room-tagline">牛顿让人类理解天体如何运动。此后，另一种革命悄然发生：人们学会把星光展开，读出遥远恒星的物质、温度与运动。</p>
+  </div>
+  <div class="stellar-hero-art" role="img" aria-label="白色星光经过棱镜后展开为不同颜色的光谱"><span class="spectral-prism"></span><span class="spectral-ray"></span><span class="spectral-label">ONE STAR · A THOUSAND CLUES</span></div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">PROLOGUE · A NEW KIND OF QUESTION</span>
+<h2>我们知道星星在哪里，却不知道它们究竟是什么</h2>
+<p>几个世纪以来，天文学最擅长回答的是位置、亮度和运动：行星在天空何处，彗星沿什么轨道运行，恒星如何排列。牛顿力学把天体运动纳入统一规律，但一个更深的问题仍然存在：太阳和遥远恒星由什么物质构成？它们为什么有不同颜色？它们是否正在靠近或远离我们？</p>
+<p>困难看似无法逾越。恒星远在地球之外，人类无法采集一块恒星物质带回实验室。十八世纪法国哲学家孔德甚至把恒星化学成分视为人类永远无法知道的事情之一。十九世纪的光谱学改变了这个判断：我们不必亲自触碰恒星，因为恒星的光已经把线索送到地球。</p>
+<div class="note">本展厅的核心转变：天文学不再只把星光当作观测天体的照明，而是把星光本身当作可以测量、比较和解释的物理证据。</div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">CHAPTER 01 · THE SPECTRUM</span>
+<h2>第一步：把光展开，发现颜色之间藏着细线</h2>
+<p>1666年前后，牛顿用棱镜研究太阳光，说明白光可以分解成不同颜色。十九世纪初，英国科学家威廉·海德·沃拉斯顿在太阳光谱中注意到暗线；约瑟夫·夫琅禾费随后改进仪器，对这些暗线进行了更系统的观测和标记。那些线条后来以他的名字被称为“夫琅禾费线”。</p>
+<p>光谱仪把不同波长的光分开。若把太阳光展开，我们看到的不是一条完全平滑的彩带，而是在连续颜色背景上出现许多狭窄的暗线。它们不是仪器随意留下的划痕，而是光与物质相互作用的痕迹。</p>
+<div class="spectrum-panel">
+<h3>太阳光谱中的吸收线（概念示意）</h3>
+<div class="spectrum-strip absorption" role="img" aria-label="连续彩色光谱上出现多条暗色吸收线"></div>
+<div class="spectrum-legend"><span>短波长 · 蓝紫</span><span>长波长 · 红</span></div>
+<p>暗线的位置可以精确测量。不同元素会在特定波长留下特征线，因此光谱能成为辨认物质的线索。</p>
+</div>
+<div class="note">历史辨析：沃拉斯顿在1802年已注意到太阳光谱中的暗线；夫琅禾费在1814年后进行了更系统的研究和标记。将所有暗线的“首次发现”都归给夫琅禾费，会抹去更早的观测。</div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">CHAPTER 02 · THE LABORATORY MEETS THE SUN</span>
+<h2>1859年：实验室里的火焰，解释了太阳上的暗线</h2>
+<p>德国物理学家古斯塔夫·基尔霍夫与化学家罗伯特·本生在海德堡合作研究光谱。他们观察不同物质被加热时发出的光，发现每种化学元素都有自己独特的谱线组合。更关键的是，某些元素在实验室火焰中发出的亮线，与太阳光谱中的暗线出现在相同波长。</p>
+<p>他们由此建立了理解光谱线的重要方法：稀薄、炽热的气体可以发出特征性的亮线；当连续光穿过温度较低的气体时，气体会优先吸收某些波长，于是背景光谱上出现暗线。发射线和吸收线能够对应同一种元素的特征波长。</p>
+<div class="spectrum-pair">
+<div class="spectrum-panel"><h3>热而稀薄的气体</h3><div class="spectrum-strip emission" role="img" aria-label="黑色背景上出现几条彩色发射线"></div><p>特定波长的光被增强，形成亮线。</p></div>
+<div class="spectrum-panel"><h3>连续光穿过较冷气体</h3><div class="spectrum-strip absorption" role="img" aria-label="彩色连续光谱上出现暗色吸收线"></div><p>部分波长被吸收，形成暗线。</p></div>
+</div>
+<p>这意味着，实验室中一小团气体的光谱，可以帮助我们判断太阳外层气体含有哪些元素。基尔霍夫与本生把化学分析的方法带进天文学，遥远恒星第一次有机会接受类似实验室的“成分检验”。</p>
+<div class="note">重要边界：谱线告诉我们元素或离子的存在，但谱线强弱还受到温度、电离状态、气体密度和观测条件影响。不能只凭某一条线有多深，就直接读出元素含量。</div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">CHAPTER 03 · THE SUN IS NOT THE ONLY STAR</span>
+<h2>把光谱仪对准恒星：星星也有自己的“指纹”</h2>
+<p>太阳足够明亮，是早期光谱研究最自然的对象。但真正令人兴奋的下一步，是把同样的方法用于遥远恒星。十九世纪六十年代起，威廉·哈金斯、安杰洛·塞基、乔瓦尼·多纳蒂、刘易斯·卢瑟福等研究者在不同地点开展恒星光谱观测。威廉·哈金斯与化学家威廉·米勒合作，将实验室谱线与恒星谱线进行比较。</p>
+<p>1864年前后，哈金斯对若干星云的光谱研究显示：有些弥漫天体呈现明亮的发射线，而不是恒星常见的连续光谱叠加吸收线。这为区分气体星云与由大量恒星组成的星团提供了重要证据。望远镜看到的模糊光斑，原来可能是性质完全不同的天体。</p>
+<div class="story-grid">
+<article class="story-card"><small>WILLIAM HUGGINS</small><h3>把实验室化学带到星空</h3><p>通过比较恒星光谱与地面元素的谱线，推动人们认识到恒星与地球共享化学元素。</p></article>
+<article class="story-card"><small>ANGELO SECCHI</small><h3>给恒星光谱分类</h3><p>系统比较大量恒星光谱，建立早期分类体系，让不同恒星之间可以被有序比较。</p></article>
+<article class="story-card"><small>WILLIAM & MARGARET HUGGINS</small><h3>观测与记录的协作</h3><p>恒星光谱研究并非单人工作。仪器操作、化学比对、记录与分析都需要持续协作。</p></article>
+<article class="story-card"><small>HENRY DRAPER</small><h3>让星光留在底片上</h3><p>1872年，亨利·德雷珀获得了织女星光谱的早期恒星摄影记录，摄影开始改变光谱研究的规模与精度。</p></article>
+</div>
+<p>光谱还带来另一种能力：测量运动。奥地利物理学家克里斯蒂安·多普勒早在1842年就提出波源与观察者相对运动会改变接收到的波长。哈金斯在1868年将这一思想用于恒星光谱，依据谱线相对实验室标准位置的偏移，估算恒星沿视线方向的速度。</p>
+<div class="spectrum-panel">
+<h3>多普勒位移：谱线整体移动（概念示意）</h3>
+<div class="spectrum-pair">
+<div><div class="spectrum-strip shift-blue" role="img" aria-label="蓝移示意：暗线位置向短波长一侧移动"></div><div class="spectrum-legend"><span>蓝移 · 朝向观察者</span></div></div>
+<div><div class="spectrum-strip shift-red" role="img" aria-label="红移示意：暗线位置向长波长一侧移动"></div><div class="spectrum-legend"><span>红移 · 远离观察者</span></div></div>
+</div>
+<p>蓝移和红移描述的是谱线相对标准波长的移动方向。通过测量位移，天文学家可以推断天体沿视线方向的运动；它并不直接给出天体在天空平面内的横向速度。</p>
+</div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">CHAPTER 04 · CLASSIFYING THE STARS</span>
+<h2>星星并非千篇一律：分类让恒星世界显出秩序</h2>
+<p>当观测到的恒星越来越多，研究者需要一种共同语言来比较光谱。塞基在十九世纪六十年代根据谱线特征建立了几类恒星光谱体系。不同天文台也尝试各自的分类方式，彼此之间并非一开始就完全一致。</p>
+<p>哈佛大学天文台逐渐发展出大规模恒星光谱计划。爱德华·皮克ering组织观测与资料整理，威廉敏娜·弗莱明、安东妮娅·莫里、安妮·坎农等女性计算员和天文学家承担了大量分类工作。她们并不是简单地“抄写数据”：她们比较谱线形态、调整分类次序、发现异常光谱，并参与建立后来广泛使用的恒星分类体系。</p>
+<div class="people-grid">
+<article class="person-card"><small>WILLIAMINA FLEMING</small><h3>威廉敏娜·弗莱明</h3><p>发展并整理哈佛光谱分类工作，参与编制星表；她的分类实践成为后续工作的基础。</p></article>
+<article class="person-card"><small>ANTONIA MAURY</small><h3>安东妮娅·莫里</h3><p>注意到谱线宽度与细节差异，坚持保留更细致的光谱信息，为后来理解恒星差异提供线索。</p></article>
+<article class="person-card"><small>ANNIE JUMP CANNON</small><h3>安妮·坎农</h3><p>重新整理光谱分类顺序，以极高效率完成大量恒星分类，使哈佛分类系统走向标准化。</p></article>
+<article class="person-card"><small>EDWARD C. PICKERING</small><h3>爱德华·皮克ering</h3><p>推动哈佛天文台的摄影与分类计划，建立资料和团队协作的组织条件。</p></article>
+</div>
+<p>今天熟悉的恒星光谱序列是：</p>
+<div class="sequence" aria-label="恒星光谱分类序列"><span>O</span><b>→</b><span>B</span><b>→</b><span>A</span><b>→</b><span>F</span><b>→</b><span>G</span><b>→</b><span>K</span><b>→</b><span>M</span></div>
+<p>这组字母不是元素组成的排列，也不是从“最年轻”排到“最年老”。它主要反映恒星光谱特征与表面温度的序列：O型恒星通常更热，M型恒星通常更冷。安妮·坎农对哈佛分类系统的整理与推广作出了关键贡献；国际天文学联合会在1922年正式采用该分类体系。</p>
+<div class="note">科学史提醒：光谱分类并不是某一位“计算员”独自完成的成果。弗莱明、莫里、坎农等人的方法与判断各有贡献，皮克ering的组织和天文台的摄影资料也构成了这一集体工程。</div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">CHAPTER 05 · WHAT STARLIGHT CAN TELL US</span>
+<h2>一束星光，能告诉我们多少事情？</h2>
+<p>光谱不是一张简单的彩色标签。结合实验室测量、原子物理理论和精密观测，天文学家可以从谱线的位置、形状、强度与整体分布中提取多种信息。</p>
+<div class="insight-grid">
+<article class="insight-card"><small>CHEMICAL COMPOSITION</small><h3>成分线索</h3><p>不同元素与离子具有特征谱线。将天体谱线与实验室标准比较，可以判断哪些物质参与了发光或吸收。</p></article>
+<article class="insight-card"><small>TEMPERATURE</small><h3>温度与电离状态</h3><p>温度会改变原子能级占据和电离状态，因此不同温度的恒星呈现不同的谱线组合与连续光分布。</p></article>
+<article class="insight-card"><small>RADIAL VELOCITY</small><h3>视向速度</h3><p>谱线相对标准波长的系统性偏移，能揭示恒星沿观察者视线方向的运动。</p></article>
+<article class="insight-card"><small>PRESSURE & STRUCTURE</small><h3>大气物理状态</h3><p>谱线宽度和形状还会受到压力、碰撞、旋转和磁场等因素影响，为研究恒星大气提供更多线索。</p></article>
+</div>
+<p>十九世纪的研究者逐渐掌握了“读懂星光”的方法，但完整解释恒星光谱仍需要原子结构、量子理论和辐射转移等后来发展的物理学。观测工具先打开了一扇门，理论物理随后帮助人们理解门后的世界。</p>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">CHAPTER 06 · A NEW COSMIC PICTURE</span>
+<h2>宇宙不再只是天体的地图，而成为可以研究的物理世界</h2>
+<p>光谱学与摄影技术共同改变了天文学。摄影底片可以保存微弱光线和光谱细节，让不同观测者在不同时间比较同一目标；光谱分析则让恒星不再只是天空中的一个亮点。人类开始研究它们的温度、化学成分、运动和大气状态。</p>
+<p>这场转变也改变了“天文学家能知道什么”的边界。我们无法亲手触摸遥远的恒星，却可以通过它发出的光，检验关于原子、气体和辐射的物理理论。实验室和天文台由此连接成一个跨越地球与宇宙的研究体系。</p>
+<div class="timeline">
+<article><strong>1666 · 牛顿的棱镜实验</strong><p>白光被分解为不同颜色，为光谱研究提供重要起点。</p></article>
+<article><strong>1802 · 沃拉斯顿观察暗线</strong><p>太阳光谱中的暗线进入科学观测记录。</p></article>
+<article><strong>1814以后 · 夫琅禾费系统研究</strong><p>精细记录太阳光谱暗线，并以字母标记主要谱线。</p></article>
+<article><strong>1859 · 基尔霍夫与本生</strong><p>建立实验室光谱与太阳光谱之间的关键联系。</p></article>
+<article><strong>1860年代 · 恒星光谱研究兴起</strong><p>哈金斯、塞基、多纳蒂等人将光谱仪对准太阳以外的天体。</p></article>
+<article><strong>1868 · 恒星视向速度</strong><p>哈金斯将多普勒位移用于恒星运动研究。</p></article>
+<article><strong>1872 · 织女星光谱摄影</strong><p>亨利·德雷珀获得早期恒星光谱照片，摄影观测逐渐发展。</p></article>
+<article><strong>1880年代—1920年代 · 哈佛分类计划</strong><p>多位女性天文学家和计算员参与整理大规模恒星光谱，分类体系逐渐标准化。</p></article>
+</div>
+</section>
+
+<section class="era-story-section">
+<span class="section-kicker">EPILOGUE · THE NEXT QUESTION</span>
+<h2>如果星光能告诉我们恒星是什么，那么它还能告诉我们宇宙如何演化吗？</h2>
+<p>十九世纪的天体物理学家已经学会从星光中读取化学和运动信息，但宇宙还有更宏大的问题：空间和时间本身是否固定？星系是否都在远离我们？引力在极端条件下又会呈现怎样的面貌？</p>
+<p>进入二十世纪，相对论、星系观测和宇宙学逐渐交汇。人类将不只研究单颗恒星的物理性质，也开始追问整个宇宙的结构、尺度与演化。</p>
+<blockquote class="ancient-room-quote">牛顿让人类理解天体如何运动；光谱学让人类知道天体由什么构成。下一段历史，我们将重新思考时空与整个宇宙。</blockquote>
+</section>
+
+<section class="era-source-list source-list">
+<span class="section-kicker">SOURCES & FURTHER READING</span>
+<h2>史料与延伸阅读</h2>
+<p>本展厅优先采用科学史机构、大学图书馆与大学教材资料。历史人物的贡献按团队和研究脉络呈现，避免将集体成果简化为单一发现者。</p>
+<ul>
+<li><a href="https://history.aip.org/exhibits/cosmology/tools/tools-spectroscopy.htm" target="_blank" rel="noreferrer">American Institute of Physics · Spectroscopy and the Birth of Astrophysics ↗</a></li>
+<li><a href="https://library.cfa.harvard.edu/annie-jump-cannon/astronomy-and-spectroscopy" target="_blank" rel="noreferrer">Harvard-Smithsonian Center for Astrophysics, Wolbach Library · Astronomy and Spectroscopy ↗</a></li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" target="_blank" rel="noreferrer">OpenStax Astronomy 2e · The Spectra of Stars ↗</a></li>
+<li><a href="https://www.cambridge.org/core/books/cosmic-century/classification-of-stellar-spectra/EB33826E5082CD40B0072D49F7CB4870" target="_blank" rel="noreferrer">Malcolm S. Longair, The Cosmic Century · The Classification of Stellar Spectra ↗</a></li>
+<li><a href="https://www.degruyterbrill.com/document/doi/10.1515/9781400833368-003/html" target="_blank" rel="noreferrer">The History and Philosophy of Stellar Spectral Classification ↗</a></li>
+<li><a href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-spectroscopy/" target="_blank" rel="noreferrer">NASA · Hubble Spectroscopy ↗</a></li>
+</ul>
+<div class="note">阅读提示：十九世纪光谱学的历史涉及多地、多机构与跨学科协作。沃拉斯顿、夫琅禾费、基尔霍夫、本生、哈金斯、塞基、皮克ering、弗莱明、莫里和坎农等人的工作彼此衔接，不能用单一“天才瞬间”概括。</div>
+</section>
+
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
+<a class="era-nav-link era-nav-previous" href="../newton-gravity/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 06 / 10</span><strong>回到上一时代：牛顿与万有引力</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
+<a class="era-nav-link era-nav-next" href="../relativity-expanding-universe/"><span class="era-nav-direction">NEXT EXHIBITION · 08 / 10</span><strong>探索下一时代：时空革命：相对论与膨胀宇宙</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
+<a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
+</nav>
 </main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
+<footer class="history-footer"><span>COSMIC GRAVITY LAB · THE BIRTH OF ASTROPHYSICS</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
 </body>
 </html>
