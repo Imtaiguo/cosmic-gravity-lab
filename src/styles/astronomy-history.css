@@ -576,10 +576,10 @@
   .ptolemy-chapter p{font-size:15px;line-height:1.95}
   .ptolemy-concept-grid{grid-template-columns:1fr}
   .person-story-navigation{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:1fr;
   align-items:stretch;
   gap:14px;
-  margin-top:58px;
+  margin-top:42px;
 }
 .person-story-navigation .era-nav-link{
   min-width:0;
