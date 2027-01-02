@@ -1,42 +1,97 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="开普勒与行星运动展厅正在整理史料。">
-<title>开普勒与行星运动 · 即将开放 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第五展厅：开普勒与行星运动。从第谷的精密观测到火星椭圆轨道，理解开普勒三定律如何改变人类对天空的认识。">
+<title>开普勒与行星运动 · 天文学发展史 · Cosmic Gravity Lab</title>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.kepler-room .hero-art{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 50%,#263653,#111b2d 52%,#080d18)}
+.kepler-room .orbit-diagram{position:relative;width:min(88%,390px);aspect-ratio:1.5;display:grid;place-items:center}
+.kepler-room .ellipse{position:absolute;width:90%;height:68%;border:1px solid #d8c08d;transform:rotate(-13deg);border-radius:50%;box-shadow:0 0 22px #d8c08d22}
+.kepler-room .sun{position:absolute;left:20%;top:48%;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bd,#e9ad50 55%,#9a5d2d);box-shadow:0 0 30px #e7b35b99}
+.kepler-room .planet{position:absolute;right:8%;top:23%;width:12px;height:12px;border-radius:50%;background:#a9c9df;box-shadow:0 0 14px #a9c9df99}
+.kepler-room .focus-label{position:absolute;left:7%;bottom:12%;color:#e7c98d;font-size:11px;letter-spacing:.12em}
+.kepler-room .orbit-caption{position:absolute;right:5%;bottom:8%;color:#c2ccda;font-size:10px;letter-spacing:.16em}
+.kepler-room .story-grid,.kepler-room .law-grid,.kepler-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.kepler-room .story-card,.kepler-room .law-card,.kepler-room .timeline article{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.kepler-room .story-card small,.kepler-room .law-card small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.15em;margin-bottom:8px}
+.kepler-room .story-card h3,.kepler-room .law-card h3{margin:0 0 8px}.kepler-room .story-card p,.kepler-room .law-card p,.kepler-room .timeline p{margin:0}
+.kepler-room .law-visual{height:155px;display:grid;place-items:center;position:relative;overflow:hidden;margin:10px 0 14px;border-radius:10px;background:radial-gradient(circle,#1b2b45,#0a1221)}
+.kepler-room .law-ellipse{width:78%;height:58%;border:1px solid #d9c18d;border-radius:50%;transform:rotate(-12deg);position:relative}
+.kepler-room .law-ellipse:before{content:"";position:absolute;left:13%;top:45%;width:12px;height:12px;border-radius:50%;background:#e7b35b;box-shadow:0 0 16px #e7b35b99}
+.kepler-room .law-ellipse:after{content:"";position:absolute;right:3%;top:17%;width:8px;height:8px;border-radius:50%;background:#a9c9df}
+.kepler-room .area-sweep{width:0;height:0;border-left:48px solid transparent;border-right:20px solid transparent;border-bottom:60px solid #d8bd8066;position:absolute;left:25%;top:27%;transform:rotate(12deg)}
+.kepler-room .formula{padding:16px 18px;border:1px solid #c9a66b55;border-radius:12px;background:#c9a66b12;text-align:center;color:#f0d9a7;font-family:Georgia,serif;font-size:clamp(19px,3vw,27px);letter-spacing:.03em}
+.kepler-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.kepler-room .timeline strong{display:block;color:#e5c58d;margin-bottom:5px}.kepler-room .source-list ul{padding-left:22px}.kepler-room .source-list li{margin:10px 0}
+@media(max-width:680px){.kepler-room .story-grid,.kepler-room .law-grid,.kepler-room .timeline{grid-template-columns:1fr}.kepler-room .hero-art{min-height:250px}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room ancient-room">
-  <a class="person-room-back" href="../galileo-telescope/">← 回到上一时代</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 05 / 10</span>
-      <h1>开普勒与行星运动</h1>
-      <span class="person-room-era">17世纪</span>
-      <p class="person-room-tagline">第谷留下的精密观测与开普勒不肯妥协的计算相遇，椭圆轨道逐渐取代了完美圆周的古老理想。</p>
-    </div>
-    <div class="era-room-art" aria-hidden="true">✧</div>
-  </section>
-  <section class="era-story-section">
-    <span class="section-kicker">THE NEXT CHAPTER IS IN PREPARATION</span>
-    <h2>下一段故事，正在整理史料</h2>
-    <p>这一展厅正在整理历史文献、原始观测与现代研究。正式开放时，我们会交代当时的问题从何而来、关键人物如何工作、证据怎样改变旧模型，以及这一时代留下了什么新的宇宙图景。</p>
-  </section>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../galileo-telescope/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 04 / 10</span><strong>回到上一时代：伽利略与望远镜</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../newton-gravity/"><span class="era-nav-direction">NEXT EXHIBITION · 06 / 10</span><strong>探索下一时代：牛顿与万有引力</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room ancient-room kepler-room">
+<a class="person-room-back" href="../galileo-telescope/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy"><span class="person-room-kicker">PART I · THROUGH THE AGES · 05 / 10</span><p>THE HARMONY OF PLANETARY MOTION</p><h1>开普勒与行星运动</h1><span class="person-room-era">17世纪 · 从精密观测到椭圆轨道</span><p class="person-room-tagline">第谷留下了难以忽视的数字，开普勒则花了多年时间追问：如果天空真的遵循数学秩序，为什么火星总是不肯乖乖走在圆上？</p></div><div class="hero-art" role="img" aria-label="太阳位于椭圆轨道一个焦点附近，行星沿椭圆运行的概念图"><div class="orbit-diagram"><span class="ellipse"></span><span class="sun"></span><span class="planet"></span><span class="focus-label">SUN · ONE FOCUS</span><span class="orbit-caption">ELLIPTICAL ORBIT</span></div></div></section>
+
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · 望远镜之外，另一种证据</span><h2>看见更多，并不等于已经知道行星怎样运动</h2>
+<p>伽利略的望远镜让天空显露出许多肉眼看不见的细节。但行星在天空中的位置变化，仍需要长时间、连续而精确的测量。要判断一个行星究竟沿圆、椭圆，还是由许多圆周组合成的复杂路径运行，光有几次漂亮的观测远远不够。</p>
+<p>在十六世纪末，丹麦天文学家第谷·布拉赫已经建立起欧洲最精密的行星位置观测体系之一。他没有望远镜，却建造大型象限仪、天球仪和其他测角仪器，反复校准仪器误差，并在多年间记录太阳、月球、行星与恒星的位置。这些数据的价值，后来远远超出了第谷最初的宇宙模型。</p>
+<p>第五展厅的核心故事，是观测与理论之间一次漫长的较量：不是先有一个漂亮公式再去挑选证据，而是让模型接受大量观测的检验，直到误差无法再被轻易忽略。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · TYCHO BRAHE</span><h2>第谷：在望远镜之前，把天空测量到极致</h2>
+<p>第谷·布拉赫（1546—1601）出身丹麦贵族。1572年，他观测到一颗突然出现的“新星”（今天知道那是超新星爆发留下的天体现象）。当时有人认为月球以上的天界永恒不变；第谷通过测量它的位置，发现它没有可辨认的月球视差，说明它远在月球之外。这一结果挑战了传统天界不可变化的观念。</p>
+<p>丹麦国王腓特烈二世支持他在汶岛建立天文观测基地乌拉尼堡（Uraniborg），并在附近建造观测设施。第谷设计、改良大型测角仪器，建立观测记录和误差校准方法。由于当时尚无望远镜，精度来自仪器尺度、结构设计、观测程序与长期积累，而不是放大镜片。</p>
+<p>第谷提出了自己的地心—日心混合体系：地球保持静止，太阳和月球绕地球运行，其他行星则绕太阳运行。他并未接受地球运动，但他的观测资料后来成为开普勒建立新行星理论的重要基础。一个人的宇宙模型可以没有成为最终答案，他留下的数据却仍然推动了科学前进。</p>
+<div class="story-grid"><article class="story-card"><small>1572 · A NEW STAR</small><h3>天空也会发生变化</h3><p>第谷对新星进行位置测量，发现它远在月球之外，动摇了天界永恒不变的传统观念。</p></article><article class="story-card"><small>URANIBORG · PRECISION WITHOUT TELESCOPES</small><h3>把误差当作研究对象</h3><p>大型仪器、反复观测和系统校准，使行星位置记录达到此前难以企及的精度。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · TWO ASTRONOMERS, TWO APPROACHES</span><h2>第谷与开普勒：合作并不意味着没有摩擦</h2>
+<p>约翰内斯·开普勒（1571—1630）在图宾根大学学习期间接触到哥白尼体系，逐渐成为日心说的支持者。他同时相信宇宙具有深层的几何和谐，早期著作《宇宙的奥秘》（1596）试图用正多面体解释行星轨道尺度。这些想法今天看来混合了数学、自然哲学与神秘主义，但它们反映了开普勒当时寻找宇宙秩序的方式。</p>
+<p>1600年，开普勒前往布拉格与第谷合作。两人的关系并不轻松：第谷希望掌握观测资料与研究进度，开普勒则急于获得足够数据来检验自己的理论。第谷起初并未把全部记录交给他。1601年第谷去世后，开普勒接任帝国数学家，并得以更系统地使用这些观测记录。</p>
+<p>这不是简单的“老师把数据传给天才学生”的故事。第谷的仪器、组织能力和长期记录，与开普勒的数学分析、物理设想和反复计算缺一不可。观测者和理论研究者有不同目标，也可能发生争执，但科学知识常常正是在这种复杂合作中形成。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · THE WAR WITH MARS</span><h2>火星不肯服从圆：一场持续多年的计算之战</h2>
+<p>第谷安排开普勒研究火星轨道，并非偶然。火星的轨道偏心率相对明显，天空中的视运动也更容易暴露模型与观测之间的细小差异。传统天文学长期坚持天体应由匀速圆周运动构成；即使复杂的本轮、偏心圆和均轮能够拟合许多位置，新的高精度数据仍让某些模型出现难以消除的误差。</p>
+<p>开普勒最初也没有立刻放弃圆。他尝试用圆轨道和组合运动解释火星的位置，反复计算，并把理论预测与第谷的观测逐项比较。即使只差几角分，在过去可能被当作测量误差略过；但第谷数据的精度让开普勒相信，这个差异不能随意忽略。</p>
+<p>开普勒后来把这段艰难工作称为“与火星的战争”。这不是一场浪漫的灵感闪现，而是由大量计算、失败模型、几何推导和对观测误差的认真处理构成的研究过程。著名的“八角分”差异常被用来说明转折：当模型与可靠观测无法吻合时，研究者必须重新审视模型，而不是把不合意的数据扫到一边。</p>
+<p class="note">历史上的计算过程远比“八角分一出现，开普勒马上发现椭圆”复杂。它是多年研究中的关键线索之一；开普勒还需要检验太阳位置、轨道几何和行星速度变化之间的关系。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · THE FIRST TWO LAWS</span><h2>从速度变化到椭圆：行星运动不再是完美圆周</h2>
+<p>开普勒并不是先得到第一定律、再机械地推导第二定律。研究过程中的重要次序恰恰值得注意：他先形成了关于行星速度变化的面积规律，再逐步确定火星轨道是椭圆。1609年出版的《新天文学》（Astronomia Nova）最终把这两项成果呈现给读者。</p>
+<div class="law-grid"><article class="law-card"><small>KEPLER'S FIRST LAW · 1609</small><h3>第一定律：椭圆轨道</h3><div class="law-visual"><span class="law-ellipse"></span></div><p>每颗行星沿椭圆轨道绕太阳运行，太阳位于椭圆的一个焦点，而不是椭圆中心。椭圆的偏心率决定它偏离圆形的程度。</p></article><article class="law-card"><small>KEPLER'S SECOND LAW · 1609</small><h3>第二定律：面积速度定律</h3><div class="law-visual"><span class="law-ellipse"></span><span class="area-sweep"></span></div><p>行星与太阳的连线在相等时间内扫过相等面积。因此行星靠近近日点时运动较快，远离太阳、接近远日点时运动较慢。</p></article></div>
+<div class="formula">相等时间 · 相等面积　　ΔA₁ = ΔA₂</div>
+<p>第一定律打破了“天体只能沿完美圆周运动”的古老要求；第二定律则打破了行星沿轨道匀速运动的想法。太阳不仅是日心体系中的几何中心，更在开普勒的物理思考中成为行星运动的重要关联者。</p>
+<p>要特别注意：开普勒当时并没有给出今天牛顿式的万有引力定律。他努力寻找太阳如何影响行星运动的物理原因，但他的力学设想与后来的经典引力理论并不相同。精确描述轨道规律，与最终解释这些规律为何成立，是科学史上两个相互联系却不同时完成的步骤。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · THE HARMONY OF THE WORLD</span><h2>第三定律：行星之间存在一条共同的数学关系</h2>
+<p>开普勒没有在1609年一次性完成三定律。十年后，他在1619年出版《世界的和谐》（Harmonices Mundi），提出第三定律：行星公转周期的平方，与其轨道半长轴的立方成正比。</p>
+<div class="formula">T² ∝ a³</div>
+<p>这里的 T 是行星绕太阳公转的周期，a 是椭圆轨道的半长轴。对于绕同一中心天体运行的行星，使用相同单位时，T²/a³ 具有相同数值。它把行星轨道大小与运行时间联系起来，让不同轨道不再是一组互不相关的几何图形。</p>
+<p>第三定律也体现了开普勒对“宇宙和谐”的持续追求。他曾尝试把行星运动与音乐比例、几何结构联系起来，其中一些思想并非现代科学意义上的物理理论。但在这些探索中，他找到了一条经得起数学检验的定量关系。历史人物的思想常常同时包含今天仍有效的发现与已经被放弃的解释框架。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · FROM DISCOVERY TO PREDICTION</span><h2>鲁道夫星表：规律还要能够准确预测天空</h2>
+<p>开普勒并没有在发表三定律后停下工作。他整理第谷的观测资料，结合自己的行星理论，编制《鲁道夫星表》（Rudolphine Tables），于1627年出版。星表可用于预测太阳、月球和行星的位置，精度明显改善，并在此后很长时期内成为重要的天文计算工具。</p>
+<p>星表的意义在于检验：一套理论不仅要解释过去的观测，也要能够给出未来天象的位置预测。规律从纸面走向计算实践，才能让其他天文学家持续比较、使用和检验。</p>
+<div class="timeline"><article><strong>1596 · 《宇宙的奥秘》</strong><p>开普勒以几何结构探索行星轨道间距，表达早期的宇宙和谐观。</p></article><article><strong>1601 · 接手第谷的研究</strong><p>第谷去世后，开普勒继任帝国数学家，继续分析观测资料。</p></article><article><strong>1609 · 《新天文学》</strong><p>第一、第二定律首次发表，火星轨道研究成为新天文学的关键转折。</p></article><article><strong>1619 · 《世界的和谐》</strong><p>第三定律发表，周期与轨道尺度之间建立定量关系。</p></article><article><strong>1627 · 《鲁道夫星表》</strong><p>将第谷观测与开普勒理论用于更准确的天体位置预测。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">EPILOGUE · WHAT KEPLER LEFT OPEN</span><h2>行星怎样运动已经清楚，为什么这样运动仍待解释</h2>
+<p>开普勒三定律为行星运动提供了精确的数学描述：轨道是椭圆，速度随位置改变，轨道尺度与公转周期之间存在统一关系。但这些定律本身并没有完整回答：究竟是什么作用让行星沿这样的轨道运行？为什么同样的规律也适用于月球，甚至地面上的落体？</p>
+<p>开普勒试图把天文学与物理原因联系起来，却没有建立后来牛顿所给出的普适引力理论。到了十七世纪后期，牛顿将运动定律与万有引力结合，说明椭圆轨道和开普勒定律可以从同一套动力学原理中推导出来。天上的行星与地上的物体，终于进入统一的力学图景。</p>
+<blockquote class="ancient-room-quote">第谷让天空变得可以精确测量，开普勒让行星运动显露出数学规律；下一步，人类将追问：是什么力量让这些规律成为现实？</blockquote></section>
+
+<section class="era-source-list source-list"><span class="section-kicker">SOURCES & FURTHER READING</span><h2>史料与延伸阅读</h2>
+<p>以下资料分别支持第谷的观测史、开普勒的生平与思想、三定律的形成过程，以及相关原始著作的出版时间。展厅中的现代公式采用今天通行的符号表达，不应误认为开普勒当时使用了完全相同的数学记号。</p>
+<ul>
+<li><a href="https://plato.stanford.edu/entries/kepler/" target="_blank" rel="noreferrer">Stanford Encyclopedia of Philosophy · Johannes Kepler ↗</a></li>
+<li><a href="https://science.nasa.gov/earth/earth-observatory/planetary-motion/" target="_blank" rel="noreferrer">NASA Earth Observatory · Planetary Motion: The History of an Idea ↗</a></li>
+<li><a href="https://pwg.gsfc.nasa.gov/stargaze/Skeplaws.htm" target="_blank" rel="noreferrer">NASA / Goddard · Kepler and His Laws ↗</a></li>
+<li><a href="https://www2.hao.ucar.edu/education/scientists/johannes-kepler-1571-1630" target="_blank" rel="noreferrer">UCAR High Altitude Observatory · Johannes Kepler (1571–1630) ↗</a></li>
+<li><a href="https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/whose-revolution-copernicus-brahe-and-kepler" target="_blank" rel="noreferrer">Library of Congress · Whose Revolution? Copernicus, Brahe & Kepler ↗</a></li>
+<li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Kepler/" target="_blank" rel="noreferrer">MacTutor · Johannes Kepler: Biography and the “War with Mars” ↗</a></li>
+<li><a href="https://openstax.org/books/astronomy/pages/3-1-the-laws-of-planetary-motion" target="_blank" rel="noreferrer">OpenStax Astronomy · The Laws of Planetary Motion ↗</a></li>
+</ul>
+<p class="note">科学史说明：第一、第二定律发表于1609年的《新天文学》；第三定律发表于1619年的《世界的和谐》。开普勒研究中先形成面积定律、再确立椭圆轨道的过程，与后世按“第一、第二、第三定律”排列的教科书顺序并不相同。</p></section>
+
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航"><a class="era-nav-link era-nav-previous" href="../galileo-telescope/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 04 / 10</span><strong>回到上一时代：伽利略与望远镜</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a><a class="era-nav-link era-nav-next" href="../newton-gravity/"><span class="era-nav-direction">NEXT EXHIBITION · 06 / 10</span><strong>探索下一时代：牛顿与万有引力</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a><a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav>
 </main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · 开普勒与行星运动</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+<footer class="history-footer"><span>COSMIC GRAVITY LAB · KEPLER AND PLANETARY MOTION</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
+</body></html>
