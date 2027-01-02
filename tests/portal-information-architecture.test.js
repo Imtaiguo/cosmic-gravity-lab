@@ -16,26 +16,27 @@ test("portal separates astronomy history into Part 1 and simulation workspaces i
   assert.match(html, /href="astronomy-history\/"/);
 });
 
-test("only the three simulation workspaces appear as peer cards with local numbering", () => {
+test("the four simulation workspaces appear as peer cards with local numbering", () => {
   const start = html.indexOf('<div class="system-grid">');
   const end = html.indexOf("</div>", start);
   const grid = html.slice(start, html.indexOf("</section>", start));
-  assert.equal((grid.match(/class="system-card/g) || []).length, 3);
+  assert.equal((grid.match(/class="system-card/g) || []).length, 4);
   assert.match(grid, /01 \/ CREATE/);
   assert.match(grid, /02 \/ OBSERVE/);
   assert.match(grid, /03 \/ EXPERIMENT/);
+  assert.match(grid, /04 \/ INVESTIGATE/);
   assert.doesNotMatch(grid, /astronomy-history|DISCOVER HISTORY|04\s*\//);
   assert.ok(end > start);
 });
 
-test("history is a standalone feature section, not a fourth workspace card", () => {
+test("history remains a standalone feature section, separate from the four workspace cards", () => {
   assert.ok(html.includes('<a class="history-path" href="astronomy-history/" aria-labelledby="history-path-title">'));
   assert.ok(html.includes('<span class="history-path-action">走进天文学发展史'));
   assert.match(html, /<span class="history-path-action">走进天文学发展史/);
   assert.doesNotMatch(html, /<a class="history-path-action"/);
   assert.doesNotMatch(html, /class="system-card history-system-card"/);
   assert.match(css, /\.history-path\s*\{/);
-  assert.match(css, /\.system-grid\s*\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.system-grid\s*\{grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
 });
 
 
