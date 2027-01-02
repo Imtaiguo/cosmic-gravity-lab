@@ -54,3 +54,45 @@
 .history-lab-shortcut a{color:#d9bd83;text-decoration:none}
 .history-lab-shortcut a:hover{text-decoration:underline}
 @media(max-width:620px){.portal-nav{flex-wrap:wrap;gap:12px}.portal-nav .platform-top-nav{justify-content:flex-start}}
+
+
+/* Homepage: a connected learning journey rather than six peer cards. */
+.platform-directory-heading{max-width:780px;margin-bottom:42px}
+.platform-directory-heading h2{font-size:clamp(28px,4vw,44px);line-height:1.25}
+.platform-directory-heading p{max-width:740px;font-size:14px;line-height:2.05}
+.platform-journey{position:relative;max-width:1000px;margin:0 auto}
+.platform-journey-stage{position:relative;padding:26px 0 12px}
+.platform-stage-heading{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:start;gap:22px;margin-bottom:22px}
+.platform-stage-number{display:block;color:#cbb58e;font:10px var(--font-mono,monospace);letter-spacing:.16em}
+.platform-stage-heading h3,.platform-copilot-copy h3{margin:0 0 7px;color:#f0e5d2;font-size:clamp(22px,3vw,30px);font-weight:500;letter-spacing:-.025em}
+.platform-stage-heading p,.platform-copilot-copy p{max-width:650px;margin:0;color:#aeb9c7;font-size:13px;line-height:1.9}
+.platform-stage-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-left:212px}
+.platform-directory-card{min-height:210px;padding:23px 24px;border-left:2px solid rgba(214,183,125,.24);background:linear-gradient(110deg,rgba(19,24,31,.74),rgba(8,11,16,.36))}
+.platform-directory-card h3,.platform-directory-card h4{margin:19px 0 9px;color:#e8edf4;font-size:19px;font-weight:550}
+.platform-directory-card p{font-size:12px;line-height:1.95}
+.platform-directory-card b{color:#d9bd83;font-size:11px}
+.platform-journey-connector{display:flex;align-items:center;gap:16px;width:min(620px,72%);margin:12px auto 4px 212px;color:#8795a5;font-size:10px;letter-spacing:.08em}
+.platform-journey-connector span{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(214,183,125,.35))}
+.platform-journey-connector span:last-child{background:linear-gradient(90deg,rgba(214,183,125,.35),transparent)}
+.platform-featured-card{position:relative;min-height:235px;margin-left:212px;padding:30px 34px;border-left:3px solid rgba(214,183,125,.58);background:radial-gradient(ellipse at 85% 20%,rgba(110,130,151,.12),transparent 55%),linear-gradient(110deg,rgba(22,29,38,.82),rgba(8,11,16,.48))}
+.platform-featured-card h4{font-size:25px}
+.platform-featured-card p{max-width:660px;font-size:13px}
+.platform-copilot-band{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.72fr);align-items:center;gap:28px;max-width:1000px;margin:48px auto 0;padding:30px 0 8px;border-top:1px solid rgba(177,190,199,.17)}
+.platform-copilot-copy h3{margin-top:13px}
+.platform-copilot-orbit{display:none}
+.platform-copilot-card{min-height:160px;border-left-color:rgba(157,174,204,.5);background:linear-gradient(120deg,rgba(23,29,40,.72),rgba(8,11,16,.4))}
+.platform-copilot-card h4{font-size:17px;line-height:1.5}
+@media(max-width:760px){
+  .platform-directory-heading{margin-bottom:28px}
+  .platform-stage-heading{grid-template-columns:1fr;gap:9px}
+  .platform-stage-cards{margin-left:0}
+  .platform-journey-connector{width:88%;margin-left:auto;margin-right:auto}
+  .platform-featured-card{margin-left:0}
+  .platform-copilot-band{grid-template-columns:1fr;gap:18px;margin-top:35px}
+}
+@media(max-width:520px){
+  .platform-stage-cards{grid-template-columns:1fr}
+  .platform-directory-card{min-height:180px;padding:20px}
+  .platform-featured-card{padding:24px 22px}
+  .platform-journey-stage{padding-top:20px}
+}
