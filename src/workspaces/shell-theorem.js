@@ -59,7 +59,7 @@ export function calculateShellTheoremProfile({
 }
 
 export function renderShellTheoremDiagram(profile) {
-  const cx = 245, cy = 175, bodyRadius = 112;
+  const cx = 245, cy = 175, bodyRadius = 155 / 3;
   const probeR = profile.radiusRatio / 3 * 155;
   const angle = -Math.PI / 5;
   const px = cx + Math.cos(angle) * probeR;
