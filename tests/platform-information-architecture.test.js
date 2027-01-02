@@ -117,13 +117,14 @@ test("platform section pages use relative assets and preserve the GitHub Pages p
 });
 
 
-test("homepage presents three connected stages and a copilot that spans the journey", () => {
-  assert.match(homepage, /认识宇宙/);
-  assert.match(homepage, /观察宇宙/);
-  assert.match(homepage, /动手探索/);
-  assert.match(homepage, /class="platform-journey-stage stage-understand"/);
-  assert.match(homepage, /class="platform-journey-stage stage-observe"/);
-  assert.match(homepage, /class="platform-journey-stage stage-explore"/);
+test("homepage presents two clear parts with the original card-first layout and a cross-cutting copilot", () => {
+  assert.match(homepage, /PART I/);
+  assert.match(homepage, /PART II/);
+  assert.match(homepage, /id="part-one"/);
+  assert.match(homepage, /id="part-two"/);
+  assert.match(homepage, /class="platform-part-grid platform-part-grid-two"/);
+  assert.match(homepage, /class="platform-part-grid platform-part-grid-three"/);
   assert.match(homepage, /class="platform-copilot-band"/);
   assert.match(homepage, /贯穿历史、知识、观察、实验与游戏/);
+  assert.doesNotMatch(homepage, /platform-journey-stage|platform-journey-connector/);
 });
