@@ -6,7 +6,8 @@ import { setHiddenIfPresent } from '../src/workspaces/dom-helpers.js';
 const workspacePages = [
   ['free exploration', new URL('../explore/index.html', import.meta.url)],
   ['solar system', new URL('../solar-system/index.html', import.meta.url)],
-  ['Kepler laboratory', new URL('../kepler/index.html', import.meta.url)]
+  ['Kepler laboratory', new URL('../kepler/index.html', import.meta.url)],
+  ['Newton laboratory', new URL('../newton/index.html', import.meta.url)]
 ];
 
 const requiredShellIds = [
@@ -61,5 +62,5 @@ test('optional panel helper can also reveal panels that exist', () => {
 test('shared scene loading uses the tested optional-panel helper', () => {
   const source = readFileSync(new URL('../src/main.js', import.meta.url), 'utf8');
   assert.match(source,
-    /setHiddenIfPresent\(\$,\s*\['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel','escape-velocity-panel'\],\s*true\)/);
+    /setHiddenIfPresent\(\$,\s*\['kepler-lab-panel','kepler-second-law-panel','kepler-third-law-panel','escape-velocity-panel','circular-orbit-panel'\],\s*true\)/);
 });

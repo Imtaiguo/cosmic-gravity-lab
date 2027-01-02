@@ -19,3 +19,6 @@
 
 #kepler-third-law-panel[hidden]{display:none}#kepler-third-law-panel .wide-btn{width:100%;margin-top:3px}#kepler-third-law-panel .planet-fact b{font-size:10px}
 .kepler3-table{width:100%;border-collapse:collapse;margin-top:8px;font:9px var(--mono);color:#b7c9dc}.kepler3-table th,.kepler3-table td{padding:7px 4px;border-bottom:1px solid #20334a;text-align:right;white-space:nowrap}.kepler3-table th:first-child,.kepler3-table td:first-child{text-align:left}.kepler3-table th{color:#8298b1;font-weight:500}.kepler3-table tr.current td{color:#ffe0a1;background:rgba(255,190,100,.06)}
+
+/* Newton workspace canvas hint is specific to gravity and orbital dynamics. */
+body[data-workspace="newton"] .canvas-hint::after{content:"牛顿引力实验 · 调整质量、距离与初始速度，观察轨道状态"}

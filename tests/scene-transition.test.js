@@ -8,13 +8,15 @@ const registry = {
   cluster: { name: 'Cluster', bodies: [{ id: 's1' }] },
   solar: { name: 'Solar', bodies: [] },
   kepler: { name: 'Kepler I', bodies: [] },
-  kepler2: { name: 'Kepler II', bodies: [] }
+  kepler2: { name: 'Kepler II', bodies: [] },
+  circular: { name: 'Circular orbit', bodies: [] }
 };
 
 test('scene transition policy routes specialized workspaces to their dedicated loaders', () => {
   assert.deepEqual(resolveSceneTransition('solar', registry), { type: 'solar-system', sceneKey: 'solar' });
   assert.deepEqual(resolveSceneTransition('kepler', registry), { type: 'kepler-first-law', sceneKey: 'kepler' });
   assert.deepEqual(resolveSceneTransition('kepler2', registry), { type: 'kepler-second-law', sceneKey: 'kepler2' });
+  assert.deepEqual(resolveSceneTransition('circular', registry), { type: 'newton-circular-orbit', sceneKey: 'circular' });
 });
 
 test('scene transition policy returns the registered definition for exploration scenes', () => {
@@ -30,5 +32,5 @@ test('scene transition policy rejects unknown or missing scene keys without muta
   assert.equal(resolveSceneTransition('missing', registry), null);
   assert.equal(resolveSceneTransition(null, registry), null);
   assert.equal(resolveSceneTransition('binary', null), null);
-  assert.deepEqual(Object.keys(registry), ['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2']);
+  assert.deepEqual(Object.keys(registry), ['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'circular']);
 });
