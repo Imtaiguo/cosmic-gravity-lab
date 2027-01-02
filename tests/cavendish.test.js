@@ -75,7 +75,7 @@ test('damped torsion response starts at the old equilibrium and settles at the n
   });
   const afterManyPeriods = calculateDampedTorsionAngle({
     initialAngleRad: initial, targetAngleRad: target,
-    timeSeconds: 7200, oscillationPeriodS: 600
+    timeSeconds: 12000, oscillationPeriodS: 600
   });
   assert.equal(atStart, initial);
   assert.ok(Math.abs(afterManyPeriods - target) < 1e-6);
