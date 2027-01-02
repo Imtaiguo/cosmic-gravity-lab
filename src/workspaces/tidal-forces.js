@@ -97,7 +97,8 @@ function renderTidalDiagram(profile) {
   const { progress, stage, label } = calculateDisruptionState(profile);
   const stretch = 1 + progress * 1.05;
   const moonX = 500, moonY = 158;
-  const rx = 27 * stretch, ry = 25 / (1 + progress * 0.7);
+  const fragmentScale = progress >= 0.56 ? 0.55 : 1;
+  const rx = 27 * stretch * fragmentScale, ry = 25 / (1 + progress * 0.7) * fragmentScale;
   const cracks = progress >= 0.34
     ? '<path d="M490 137 l-7 12 9 5 -8 13 M507 133 l-5 13 8 8 -7 13 M497 157 l-10 5 5 10" fill="none" stroke="#18364b" stroke-width="2.2" stroke-linecap="round"/>'
     : '';
@@ -173,7 +174,7 @@ export function initTidalForcesWorkspace({ $ }) {
       $('tide-diagram').innerHTML = renderTidalDiagram(profile);
       $('tide-disruption-stage').textContent = disruption.label;
       $('tide-disruption-progress').style.width = (disruption.progress * 100).toFixed(1) + '%';
-      $('tide-disruption-progress').setAttribute('aria-valuenow', String(Math.round(disruption.progress * 100)));
+      $('tide-disruption-meter').setAttribute('aria-valuenow', String(Math.round(disruption.progress * 100)));
       $('tide-curve').innerHTML = renderTidalCurve(profile);
       const message = profile.rocheRegion === 'inside-rigid'
         ? '当前距离已进入经典刚性体洛希极限以内。模型提示潮汐作用非常强，但真实破坏仍取决于材料强度、内部结构与自转。'
