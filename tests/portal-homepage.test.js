@@ -41,7 +41,7 @@ test('six-section homepage overview has responsive directory layout', () => {
   assert.match(css, /\.platform-directory-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
   assert.match(css, /@media\s*\(max-width:\s*900px\)/);
   assert.match(css, /@media\s*\(max-width:\s*620px\)/);
-  assert.match(css, /\.platform-directory-grid\s*\{grid-template-columns:1fr\}/);
+  assert.match(css, /\.platform-directory-grid,\.platform-card-grid,\.platform-topic-grid\s*\{grid-template-columns:1fr\}/);
 });
 
 test('homepage hero uses a restrained gravitational field composition and a quiet outlined entry', () => {
