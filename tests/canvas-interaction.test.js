@@ -174,10 +174,8 @@ test('FPS render path bypasses orbit targeting and exposes a camera-pose diagnos
   const renderer = readFileSync('src/render/solar-system-3d.js', 'utf8');
   const main = readFileSync('src/main.js', 'utf8');
   const interaction = readFileSync('src/view/canvas-interaction.js', 'utf8');
-  const flightBranch = renderer.slice(
-    renderer.indexOf('const flight=cameraState.freeFlight'),
-    renderer.indexOf('this.syncBodies', renderer.indexOf('const flight=cameraState.freeFlight'))
-  );
+  const flightBranchStart = renderer.indexOf('if(flight?.active){');
+  const flightBranch = renderer.slice(flightBranchStart, renderer.indexOf('}else{', flightBranchStart));
   assert.match(flightBranch, /rotation\.order='YXZ'/);
   assert.match(flightBranch, /rotation\.set\(flight\.pitch,flight\.yaw,0,'YXZ'\)/);
   assert.doesNotMatch(flightBranch, /lookAt\s*\(/);
