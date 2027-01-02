@@ -227,7 +227,7 @@ export function initGravityAssistWorkspace({ $ }) {
     renderRecords();
     update();
   };
-  for ( (const id of ['assist-planet-mass','assist-planet-radius','assist-periapsis','assist-incoming-speed','assist-planet-speed','assist-incoming-angle','assist-side']) ) {
+  for (const id of ['assist-planet-mass','assist-planet-radius','assist-periapsis','assist-incoming-speed','assist-planet-speed','assist-incoming-angle','assist-side']) {
     $(id).addEventListener(id === 'assist-side' ? 'change' : 'input', update);
   }
   $('assist-record').addEventListener('click', record);
