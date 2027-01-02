@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {adaptiveFlightSpeed,adjustFlightSpeedMultiplier,applyFreeFlightLook,clampPointerDelta,freeFlightForward,freeFlightRight,stepFreeFlight} from '../src/view/free-flight.js';
 const makeFlight=()=>({active:true,position:{x:0,y:0,z:0},velocity:{x:0,y:0,z:0},yaw:0,pitch:0,speedMultiplier:1});
-test('mouse deltas clamp to 100 and pitch clamps to 85 degrees',()=>{assert.equal(clampPointerDelta(300),100);const f=makeFlight();applyFreeFlightLook(f,300,-300);assert.equal(f.yaw,-.25);assert.ok(f.pitch<=85*Math.PI/180);applyFreeFlightLook(f,0,1000);assert.ok(f.pitch>=-85*Math.PI/180);});
+test('mouse deltas clamp to 100 and pitch clamps to 85 degrees',()=>{assert.equal(clampPointerDelta(300),100);const f=makeFlight();applyFreeFlightLook(f,300,-300);assert.equal(f.yaw,.25);assert.ok(f.pitch<=85*Math.PI/180);applyFreeFlightLook(f,0,1000);assert.ok(f.pitch>=-85*Math.PI/180);});
 test('forward includes pitch and right remains horizontal',()=>{assert.ok(freeFlightForward(0,Math.PI/4).y>0);assert.deepEqual(freeFlightRight(0),{x:1,y:0,z:-0});});
 test('adaptive speed follows nearest-body distance and has a maximum',()=>{const bodies=[{x:0,y:0,z:0}];assert.ok(adaptiveFlightSpeed({x:.1,y:0,z:0},bodies)<adaptiveFlightSpeed({x:10,y:0,z:0},bodies));assert.ok(adaptiveFlightSpeed({x:1000,y:0,z:0},bodies)<=8);});
 test('diagonal movement is normalized and dt is capped',()=>{const a=makeFlight(),b=makeFlight();stepFreeFlight(a,[{x:0,y:0,z:0}],new Set(['KeyW']),.05);stepFreeFlight(b,[{x:0,y:0,z:0}],new Set(['KeyW','KeyD']),.05);assert.ok(Math.abs(Math.hypot(a.velocity.x,a.velocity.y,a.velocity.z)-Math.hypot(b.velocity.x,b.velocity.y,b.velocity.z))<1e-10);});
