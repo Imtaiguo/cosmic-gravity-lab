@@ -70,6 +70,23 @@ test('Newton workspace exposes the escape experiment independently of Kepler law
   assert.doesNotMatch(page, /id="kepler-lab-panel"|id="kepler-second-law-panel"|id="kepler-third-law-panel"/);
 });
 
+test('Newton workspace controls are initialized by their dedicated module', async () => {
+  const { initNewtonWorkspace } = await import('../src/workspaces/newton.js');
+  const ids = ['escape-central-mass','escape-central-mass-value','escape-radius','escape-radius-value','escape-speed-ratio','escape-speed-ratio-value','escape-apply'];
+  const elements = Object.fromEntries(ids.map(id => [id, {}]));
+  let applied = 0, messages = [];
+  initNewtonWorkspace({ $: id => elements[id], loadEscapeVelocity: () => applied++, toast: message => messages.push(message) });
+  elements['escape-central-mass'].oninput({ target: { value: '2.5' } });
+  elements['escape-radius'].oninput({ target: { value: '1.5' } });
+  elements['escape-speed-ratio'].oninput({ target: { value: '1.2' } });
+  assert.equal(elements['escape-central-mass-value'].textContent, '2.50 M☉');
+  assert.equal(elements['escape-radius-value'].textContent, '1.50 AU');
+  assert.equal(elements['escape-speed-ratio-value'].textContent, '120.0%');
+  elements['escape-apply'].onclick();
+  assert.equal(applied, 1);
+  assert.equal(messages[0], '已应用逃逸速度实验条件');
+});
+
 test('Kepler simulation inspector remains visible and reports selected-body properties without editing the experiment state', () => {
   const source = read('src/main.js');
   assert.match(source, /root\.className='inspector-readonly'/);
