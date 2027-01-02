@@ -518,12 +518,38 @@
 .ptolemy-sources li span{display:block;margin-top:4px;color:#8f9eb2;font-size:11px;line-height:1.7}
 .person-story-navigation{
   display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-columns:repeat(2,minmax(0,1fr));
   align-items:stretch;
   gap:14px;
   max-width:1120px;
   margin:58px auto 0;
 }
+.person-story-navigation.is-edge{grid-template-columns:minmax(0,1fr)}
+.person-story-navigation .person-story-card{
+  position:relative;
+  min-height:142px;
+  padding:20px 58px 20px 22px;
+}
+.person-story-navigation .person-story-card>b{
+  display:block;
+  margin-top:7px;
+  color:#e8c985;
+  font-family:var(--font-serif,Georgia,serif);
+  font-size:18px;
+  font-weight:500;
+}
+.person-story-navigation .person-story-card>i{
+  position:absolute;
+  right:22px;
+  top:50%;
+  transform:translateY(-50%);
+  color:#e8c985;
+  font-size:25px;
+  font-style:normal;
+}
+.person-story-navigation .person-story-card>strong{font-size:15px}
+.person-story-navigation .person-story-card.person-story-prev{background:linear-gradient(120deg,rgba(92,120,151,.13),rgba(13,20,32,.8))}
+.person-story-navigation .person-story-card.person-story-next{background:linear-gradient(120deg,rgba(205,169,111,.1),rgba(13,20,32,.8))}
 .person-story-navigation a{
   display:flex;
   flex-direction:column;
@@ -544,14 +570,16 @@
 .person-story-navigation a small{margin-top:5px;color:#8493a8;font-size:10px}
 .person-story-navigation .person-story-home{min-width:210px}
 @media(max-width:760px){
+  .person-story-navigation,.person-story-navigation.is-edge{grid-template-columns:1fr}
+  .person-story-navigation .person-story-card{min-height:126px}
   .ptolemy-chapter{margin-top:42px}
   .ptolemy-chapter p{font-size:15px;line-height:1.95}
   .ptolemy-concept-grid{grid-template-columns:1fr}
   .person-story-navigation{
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:1fr;
   align-items:stretch;
   gap:14px;
-  margin-top:58px;
+  margin-top:42px;
 }
 .person-story-navigation .era-nav-link{
   min-width:0;
