@@ -168,3 +168,20 @@ test('FPS unlock clears keys and inertia; wheel changes flight speed, not orbit 
     assert.deepEqual(env.state.freeFlight.velocity, { x: 0, y: 0, z: 0 });
   } finally { env.restore(); }
 });
+
+
+test('FPS render path bypasses orbit targeting and exposes a camera-pose diagnostic', () => {
+  const renderer = readFileSync('src/render/solar-system-3d.js', 'utf8');
+  const main = readFileSync('src/main.js', 'utf8');
+  const interaction = readFileSync('src/view/canvas-interaction.js', 'utf8');
+  const flightBranch = renderer.slice(
+    renderer.indexOf('const flight=cameraState.freeFlight'),
+    renderer.indexOf('this.syncBodies', renderer.indexOf('const flight=cameraState.freeFlight'))
+  );
+  assert.match(flightBranch, /rotation\.order='YXZ'/);
+  assert.match(flightBranch, /rotation\.set\(flight\.pitch,flight\.yaw,0,'YXZ'\)/);
+  assert.doesNotMatch(flightBranch, /lookAt\s*\(/);
+  assert.match(flightBranch, /console\.log\('\[FPS Free Flight\] camera pose'/);
+  assert.match(main, /function updateTargetFollow\(elapsed\)\{if\(freeFlight\.active\|\|!targetFollow\.activeTargetId\)return;/);
+  assert.doesNotMatch(interaction, /getCamera3d\(\)\.target\s*=\s*\{\s*\.\.\.flight\.position\s*\}/);
+});
