@@ -14,6 +14,7 @@ test('3D mode delegates to the Solar System renderer when it is ready', () => {
   });
   assert.equal(result, '3d');
   assert.deepEqual(calls, [[state.bodies, state.camera, state.orbit, 'earth', state.trails, true, false]]);
+  assert.equal(calls[0][1], state.camera, 'renderFrame must forward the exact camera object without cloning it');
 });
 
 test('2D mode delegates to the canvas renderer', () => {
@@ -36,4 +37,20 @@ test('main entry point delegates renderer selection to the coordinator', () => {
   assert.match(source, /function drawCanvasScene\(\)/);
   assert.match(source, /function draw\(\)\{renderFrame\(/);
   assert.doesNotMatch(source, /solarRenderer\.render\(system\.bodies/);
+});
+
+test('main refreshes the free-flight reference on the exact camera object before rendering', () => {
+  const source = readFileSync('src/main.js', 'utf8');
+  assert.match(source, /if\(freeFlight\.active\)camera3d\.freeFlight=freeFlight/);
+  assert.match(source, /camera:camera3d/);
+});
+
+test('Solar System renderer exposes the final rendered camera pose on every frame', () => {
+  const source = readFileSync('src/render/solar-system-3d.js', 'utf8');
+  assert.match(source, /if\(flight\?\.active\)\{this\.debugMode='FPS'/);
+  assert.match(source, /else\{this\.debugMode='ORBIT'/);
+  assert.match(source, /this\.camera\.position\.x\.toFixed\(3\)/);
+  assert.match(source, /this\.camera\.rotation\.y\)\.toFixed\(1\)/);
+  assert.match(source, /this\.camera\.rotation\.x\)\.toFixed\(1\)/);
+  assert.ok(source.indexOf('this.debugOverlay.textContent=') < source.indexOf('this.renderer.render(this.scene,this.camera)'));
 });
