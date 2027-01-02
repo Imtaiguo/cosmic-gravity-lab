@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { bindCanvasInteractions } from '../src/view/canvas-interaction.js';
 
 class FakeTarget {
-  constructor() { this.listeners = new Map(); }
+  constructor() { this.listeners = new Map(); this.classList = { toggle() {}, remove() {}, add() {} }; }
   addEventListener(type, callback, options) {
     const entries = this.listeners.get(type) || [];
     entries.push({ callback, options });
@@ -29,12 +29,15 @@ function setup(viewMode = '2d') {
   canvas.width = 800; canvas.height = 600;
   canvas.getBoundingClientRect = () => ({ left: 0, top: 0 });
   const wrap = new FakeTarget();
-  const webglStage = new FakeTarget();
+  const webglStage = new FakeTarget(); webglStage.lockedCanvas = canvas;
+  webglStage.querySelector = () => canvas;
+  canvas.requestPointerLock = () => { document.pointerLockElement = canvas; document.dispatch('pointerlockchange'); return Promise.resolve(); };
+  document.exitPointerLock = () => { document.pointerLockElement = null; document.dispatch('pointerlockchange'); };
   const state = {
     viewMode, camera: { x: 0, y: 0, scale: 2 },
     camera3d: { targetId: null, target: { x: 0, y: 0, z: 0 }, distance: 10 },
     orbit: { yaw: 0, pitch: 0 }, bodySizeScale: 1,
-    followDistance: null, toggles: 0, selections: 0, draws: 0, unlocks: 0
+    followDistance: null, toggles: 0, selections: 0, draws: 0, unlocks: 0, freeFlight: null, hint: '', multiplier: 1
   };
   const controller = bindCanvasInteractions({
     canvas, wrap, webglStage, $: () => wrap,
@@ -42,6 +45,10 @@ function setup(viewMode = '2d') {
     getCamera: () => state.camera,
     getCamera3d: () => state.camera3d,
     getOrbit: () => state.orbit,
+    getFreeFlight: () => state.freeFlight,
+    getBodies: () => [{ x: 0, y: 0, z: 0 }],
+    onFreeFlightHint: message => { state.hint = message; },
+    onFreeFlightSpeed: value => { state.multiplier = value; },
     getBodySizeScale: () => state.bodySizeScale,
     setBodySizeScale: value => { state.bodySizeScale = value; },
     getSolarRenderer: () => ({}),
@@ -107,4 +114,50 @@ test('main entry point delegates pointer and keyboard handling to the interactio
   assert.doesNotMatch(source, /addEventListener\('pointerdown'/);
   assert.doesNotMatch(source, /addEventListener\('pointermove'/);
   assert.doesNotMatch(source, /addEventListener\('keydown'/);
+});
+
+
+test('FPS mouse look is pointer-locked and leaves the camera position fixed', () => {
+  const env = setup('3d');
+  try {
+    env.state.freeFlight = {
+      active: true, position: { x: 1, y: 2, z: 3 }, velocity: { x: 0, y: 0, z: 0 },
+      yaw: 0, pitch: 0, speedMultiplier: 1
+    };
+    const start = { ...env.state.freeFlight.position };
+    env.wrap.dispatch('pointerdown', { clientX: 100, clientY: 100, pointerId: 1, button: 0 });
+    assert.equal(env.document.pointerLockElement, env.canvas);
+    env.document.dispatch('mousemove', { movementX: -35, movementY: 12 });
+    assert.notEqual(env.state.freeFlight.yaw, 0);
+    assert.notEqual(env.state.freeFlight.pitch, 0);
+    assert.deepEqual(env.state.freeFlight.position, start);
+    assert.match(env.state.hint, /WASD 飞行/);
+
+    env.window.dispatch('keydown', { code: 'KeyW', target: { closest: () => null } });
+    env.controller.updateCameraMovement(.05);
+    assert.ok(env.state.freeFlight.position.y < start.y);
+    assert.equal(env.state.camera3d.target.y, env.state.freeFlight.position.y);
+  } finally { env.restore(); }
+});
+
+test('FPS unlock clears keys and inertia; wheel changes flight speed, not orbit distance', () => {
+  const env = setup('3d');
+  try {
+    env.state.freeFlight = {
+      active: true, position: { x: 0, y: 0, z: 0 }, velocity: { x: 2, y: 1, z: 0 },
+      yaw: 0, pitch: 0, speedMultiplier: 1
+    };
+    env.document.pointerLockElement = env.canvas;
+    env.document.dispatch('pointerlockchange');
+    env.window.dispatch('keydown', { code: 'KeyW', target: { closest: () => null } });
+    env.wrap.dispatch('wheel', { deltaY: -1 });
+    assert.ok(env.state.multiplier > 1);
+    assert.equal(env.state.camera3d.distance, 10);
+    env.document.exitPointerLock();
+    assert.deepEqual(env.state.freeFlight.velocity, { x: 0, y: 0, z: 0 });
+    assert.equal(env.state.hint, '点击画布继续控制视角');
+    env.window.dispatch('blur');
+    env.controller.updateCameraMovement(.05);
+    assert.deepEqual(env.state.freeFlight.velocity, { x: 0, y: 0, z: 0 });
+  } finally { env.restore(); }
 });

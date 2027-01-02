@@ -1,24 +1,48 @@
 import { zoom2DScale } from './zoom.js';
+import { adjustFlightSpeedMultiplier, applyFreeFlightLook, stepFreeFlight } from './free-flight.js';
 
-/** Bind canvas pointer, wheel, pointer-lock, and keyboard navigation. */
+/** Bind canvas pointer, pointer-lock, keyboard, and camera navigation. */
 export function bindCanvasInteractions({
   canvas, wrap, webglStage, $, getViewMode, getCamera, setCamera,
-  getCamera3d, getOrbit, setOrbit, getBodySizeScale, setBodySizeScale,
-  getSolarRenderer, cameraTarget, cameraBasis, selectAt,
-  unlockTargetFollow, setTargetFollowDistance, isSolarSystem2D = () => false, zoomSolar2D = () => {}, onSolarHover = () => {}, onSolarHoverLeave = () => {}, draw, toggleRun, toast
+  getCamera3d, getOrbit, setOrbit, getFreeFlight = () => null, getBodies = () => [],
+  getBodySizeScale, setBodySizeScale, getSolarRenderer, cameraTarget, cameraBasis, selectAt,
+  unlockTargetFollow, setTargetFollowDistance, isSolarSystem2D = () => false, zoomSolar2D = () => {},
+  onSolarHover = () => {}, onSolarHoverLeave = () => {}, onFreeFlightHint = () => {},
+  onFreeFlightSpeed = () => {}, draw, toggleRun, toast
 }) {
   const movementKeys = new Set();
   let drag = null;
-  const movementCodes = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC', 'ShiftLeft', 'ShiftRight', 'AltLeft', 'AltRight']);
+  const movementCodes = new Set([
+    'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC', 'KeyZ',
+    'ShiftLeft', 'ShiftRight', 'AltLeft', 'AltRight'
+  ]);
   const wrapElement = wrap;
+  const lockedCanvas = () => webglStage.querySelector('canvas');
+  const isFreeFlightLocked = () => Boolean(getFreeFlight()?.active &&
+    lockedCanvas() && document.pointerLockElement === lockedCanvas());
+
+  function clearMovement() {
+    movementKeys.clear();
+    const flight = getFreeFlight();
+    if (flight?.velocity) flight.velocity = { x: 0, y: 0, z: 0 };
+  }
 
   document.addEventListener('pointerlockchange', () => {
-    const locked = document.pointerLockElement === webglStage.querySelector('canvas');
+    const locked = Boolean(lockedCanvas() && document.pointerLockElement === lockedCanvas());
     movementKeys.clear();
     drag = null;
-    if (locked) toast('鼠标已接管视角 · WASD 漫游 · Esc 释放鼠标');
+    const flight = getFreeFlight();
+    if (flight?.active) {
+      wrapElement.classList.toggle('pointer-locked', locked);
+      onFreeFlightHint(locked ? 'WASD 飞行 · 空格上升 · Z 下降 · Shift 加速 · 滚轮调速 · Esc 释放' : '点击画布继续控制视角');
+      if (!locked) clearMovement();
+    }
+    if (locked) toast('鼠标已接管视角 · 按 Esc 释放鼠标');
   });
-  document.addEventListener('pointerlockerror', () => toast('鼠标锁定失败：请检查浏览器权限，或使用鼠标拖动转向'));
+  document.addEventListener('pointerlockerror', () => {
+    onFreeFlightHint('鼠标锁定失败 · 点击画布重试');
+    toast('鼠标锁定失败：请允许页面使用鼠标锁定');
+  });
 
   wrapElement.addEventListener('pointerdown', event => {
     const rect = canvas.getBoundingClientRect();
@@ -28,10 +52,20 @@ export function bindCanvasInteractions({
     const camera3d = getCamera3d();
     const orbit = getOrbit();
     if (getViewMode() === '3d') {
+      const flight = getFreeFlight();
+      if (flight?.active) {
+        if (event.button === 0 && !isFreeFlightLocked()) {
+          const request = lockedCanvas()?.requestPointerLock?.();
+          if (request && typeof request.catch === 'function') request.catch(() => {
+            onFreeFlightHint('鼠标锁定失败 · 点击画布重试');
+          });
+        }
+        return;
+      }
       if (event.button === 0) {
         selectAt(x, y);
         if (!document.pointerLockElement) {
-          const request = webglStage.querySelector('canvas')?.requestPointerLock?.();
+          const request = lockedCanvas()?.requestPointerLock?.();
           if (request && typeof request.catch === 'function') request.catch(() => {});
         }
         drag = { mode: 'rotate', x: event.clientX, y: event.clientY, yaw: orbit.yaw, pitch: orbit.pitch };
@@ -43,7 +77,8 @@ export function bindCanvasInteractions({
     wrapElement.setPointerCapture(event.pointerId);
     const hit = selectAt(x, y);
     const camera = getCamera();
-    drag = hit ? { mode: 'body', x: event.clientX, y: event.clientY } : { mode: 'pan', x: event.clientX, y: event.clientY, cx: camera.x, cy: camera.y };
+    drag = hit ? { mode: 'body', x: event.clientX, y: event.clientY } :
+      { mode: 'pan', x: event.clientX, y: event.clientY, cx: camera.x, cy: camera.y };
   });
 
   canvas.addEventListener('contextmenu', event => event.preventDefault());
@@ -53,13 +88,23 @@ export function bindCanvasInteractions({
     if (event.code === 'KeyP' && getViewMode() === '3d') { event.preventDefault(); toggleRun(); return; }
     if (getViewMode() !== '3d' || !movementCodes.has(event.code)) return;
     if (event.target?.closest?.('input,textarea,select,[contenteditable="true"]')) return;
+    if (getFreeFlight()?.active && !isFreeFlightLocked()) return;
+    if (!getFreeFlight()?.active && event.code === 'KeyZ') return;
     movementKeys.add(event.code);
-    if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC'].includes(event.code)) event.preventDefault();
+    if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC', 'KeyZ'].includes(event.code)) event.preventDefault();
   });
   window.addEventListener('keyup', event => movementKeys.delete(event.code));
-  window.addEventListener('blur', () => movementKeys.clear());
+  window.addEventListener('blur', clearMovement);
+
+  document.addEventListener('mousemove', event => {
+    if (!isFreeFlightLocked()) return;
+    const flight = getFreeFlight();
+    applyFreeFlightLook(flight, event.movementX, event.movementY);
+    draw();
+  });
 
   wrapElement.addEventListener('pointermove', event => {
+    if (getFreeFlight()?.active) return;
     onSolarHover(event);
     const orbit = getOrbit();
     if (getViewMode() === '3d' && document.pointerLockElement) {
@@ -101,6 +146,12 @@ export function bindCanvasInteractions({
   wrapElement.addEventListener('pointerleave', onSolarHoverLeave);
   wrapElement.addEventListener('wheel', event => {
     event.preventDefault();
+    const flight = getFreeFlight();
+    if (getViewMode() === '3d' && flight?.active) {
+      const multiplier = adjustFlightSpeedMultiplier(flight, event.deltaY);
+      onFreeFlightSpeed(multiplier);
+      return;
+    }
     if (getViewMode() === '3d') {
       const camera3d = getCamera3d();
       camera3d.distance = Math.max(.08, Math.min(500, camera3d.distance * (event.deltaY < 0 ? .88 : 1.14)));
@@ -114,7 +165,16 @@ export function bindCanvasInteractions({
   }, { passive: false });
 
   function updateCameraMovement(elapsed) {
-    if (getViewMode() !== '3d' || !getSolarRenderer() || !movementKeys.size) return;
+    if (getViewMode() !== '3d' || !getSolarRenderer()) return;
+    const flight = getFreeFlight();
+    if (flight?.active) {
+      const moving = stepFreeFlight(flight, getBodies(), movementKeys, elapsed);
+      getCamera3d().target = { ...flight.position };
+      getCamera3d().targetId = null;
+      if (moving) draw();
+      return;
+    }
+    if (!movementKeys.size) return;
     const basis = cameraBasis();
     let forward = 0, strafe = 0, vertical = 0;
     if (movementKeys.has('KeyW')) forward++;
@@ -144,6 +204,6 @@ export function bindCanvasInteractions({
     };
   }
 
-  function clear() { drag = null; movementKeys.clear(); }
+  function clear() { drag = null; clearMovement(); }
   return { updateCameraMovement, clear };
 }
