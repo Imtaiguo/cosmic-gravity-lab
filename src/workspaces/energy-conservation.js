@@ -65,7 +65,6 @@ function renderEnergyChart(profile) {
   const low = min - pad, high = max + pad;
   const x = point => 42 + point.phaseDegrees / 360 * 500;
   const y = value => 16 + (high - value) / (high - low) * 176;
-  const current = profile.samples[Math.round(profile.phaseDegrees / 5) % 72];
   const markerX = 42 + profile.phaseDegrees / 360 * 500;
   const grid = [0, 1, 2, 3].map(i => {
     const yy = 16 + i * 58.7;
@@ -84,7 +83,7 @@ function renderEnergyChart(profile) {
 function renderOrbit(profile) {
   const a = profile.semiMajorAxisAu, e = profile.eccentricity;
   const maxR = a * (1 + e);
-  const scale = 94 / maxR;
+  const scale = 82 / (a * (1 + 2 * e));
   const cx = 135, cy = 112, focusX = cx + a * e * scale;
   const rx = a * scale, ry = a * Math.sqrt(Math.max(0, 1 - e * e)) * scale;
   const angle = profile.trueAnomalyDegrees * Math.PI / 180;
@@ -129,7 +128,7 @@ export function initEnergyConservationWorkspace({ $ }) {
         '。整条轨道的最大数值偏差仅为 ' + variation.toExponential(2) + '（解析模型计算）。';
       $('energy-task-circular').dataset.complete = String(Math.abs(profile.eccentricity) < 1e-6);
       $('energy-task-ellipse').dataset.complete = String(profile.eccentricity > 0.05 && profile.phaseDegrees > 0);
-      $('energy-task-conservation').dataset.complete = String(variation < 1e-10);
+      $('energy-task-conservation').dataset.complete = String(variation < 1e-10 && profile.phaseDegrees > 0);
       $('energy-insight').setAttribute('data-ready', 'true');
     } catch (error) {
       $('energy-insight').textContent = '参数无效：' + (error?.message || '请检查输入');
