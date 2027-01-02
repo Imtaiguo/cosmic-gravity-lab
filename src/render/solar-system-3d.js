@@ -80,7 +80,7 @@ export class SolarSystemRenderer{
    const debugNow=performance.now();
    if(debugNow-(this.lastFreeFlightDebugAt||0)>=250){
     this.lastFreeFlightDebugAt=debugNow;
-    console.debug('[FPS Free Flight] camera pose',{
+    console.log('[FPS Free Flight] camera pose',{
      x:Number(this.camera.position.x.toFixed(6)),y:Number(this.camera.position.y.toFixed(6)),z:Number(this.camera.position.z.toFixed(6)),
      simulationX:Number(flight.position.x.toFixed(6)),simulationY:Number(flight.position.y.toFixed(6)),simulationZ:Number(flight.position.z.toFixed(6)),
      yaw:Number(this.camera.rotation.y.toFixed(6)),pitch:Number(this.camera.rotation.x.toFixed(6)),roll:Number(this.camera.rotation.z.toFixed(6)),
