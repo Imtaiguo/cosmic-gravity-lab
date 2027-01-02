@@ -24,6 +24,7 @@ test('speed regimes distinguish circular, bound ellipse and escape', () => {
   assert.equal(classifyCircularOrbitRegime(0.8), 'elliptical-slower');
   assert.equal(classifyCircularOrbitRegime(1.2), 'elliptical-faster');
   assert.equal(classifyCircularOrbitRegime(Math.SQRT2), 'parabolic');
+  assert.equal(classifyCircularOrbitRegime(1.4142, 5e-5), 'parabolic');
   assert.equal(classifyCircularOrbitRegime(1.6), 'hyperbolic');
 });
 

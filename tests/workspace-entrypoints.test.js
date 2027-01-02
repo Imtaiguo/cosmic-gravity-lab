@@ -59,32 +59,27 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
 });
 
-test('Newton workspace exposes the escape experiment independently of Kepler laws', () => {
+test('Newton workspace presents one unified orbital-speed and escape experiment', () => {
   const page = read('newton/index.html');
-  assert.match(page, /data-default-scene="escape"/);
+  assert.match(page, /data-default-scene="circular"/);
   assert.match(page, /data-workspace="newton"/);
-  assert.match(page, /id="escape-velocity-panel"/);
-  assert.match(page, /id="escape-central-mass"/);
-  assert.match(page, /id="escape-radius"/);
-  assert.match(page, /id="escape-speed-ratio"/);
+  assert.match(page, /id="circular-orbit-panel"/);
+  assert.match(page, /轨道速度与逃逸实验/);
+  assert.match(page, /id="circular-central-mass"/);
+  assert.match(page, /id="circular-radius"/);
+  assert.match(page, /id="circular-speed-ratio"/);
+  assert.match(page, /id="circular-escape-ratio-readout"/);
+  assert.match(page, /id="circular-energy-state"/);
+  assert.doesNotMatch(page, /id="escape-velocity-panel"/);
   assert.doesNotMatch(page, /id="kepler-lab-panel"|id="kepler-second-law-panel"|id="kepler-third-law-panel"/);
 });
 
-test('Newton workspace controls are initialized by their dedicated module', async () => {
+test('Newton workspace controls initialize one shared set of orbital experiment parameters', async () => {
   const { initNewtonWorkspace } = await import('../src/workspaces/newton.js');
-  const ids = ['escape-central-mass','escape-central-mass-value','escape-radius','escape-radius-value','escape-speed-ratio','escape-speed-ratio-value','escape-apply','circular-central-mass','circular-central-mass-value','circular-radius','circular-radius-value','circular-speed-ratio','circular-speed-ratio-value','circular-apply'];
+  const ids = ['circular-central-mass','circular-central-mass-value','circular-radius','circular-radius-value','circular-speed-ratio','circular-speed-ratio-value','circular-apply'];
   const elements = Object.fromEntries(ids.map(id => [id, {}]));
-  let applied = 0, circularApplied = 0, messages = [];
-  initNewtonWorkspace({ $: id => elements[id], loadEscapeVelocity: () => applied++, loadCircularOrbitVelocity: () => circularApplied++, toast: message => messages.push(message) });
-  elements['escape-central-mass'].oninput({ target: { value: '2.5' } });
-  elements['escape-radius'].oninput({ target: { value: '1.5' } });
-  elements['escape-speed-ratio'].oninput({ target: { value: '1.2' } });
-  assert.equal(elements['escape-central-mass-value'].textContent, '2.50 M☉');
-  assert.equal(elements['escape-radius-value'].textContent, '1.50 AU');
-  assert.equal(elements['escape-speed-ratio-value'].textContent, '120.0%');
-  elements['escape-apply'].onclick();
-  assert.equal(applied, 1);
-  assert.equal(messages[0], '已应用逃逸速度实验条件');
+  let applied = 0, messages = [];
+  initNewtonWorkspace({ $: id => elements[id], loadCircularOrbitVelocity: () => applied++, toast: message => messages.push(message) });
   elements['circular-central-mass'].oninput({ target: { value: '3' } });
   elements['circular-radius'].oninput({ target: { value: '2' } });
   elements['circular-speed-ratio'].oninput({ target: { value: '1.1' } });
@@ -92,8 +87,8 @@ test('Newton workspace controls are initialized by their dedicated module', asyn
   assert.equal(elements['circular-radius-value'].textContent, '2.00 AU');
   assert.equal(elements['circular-speed-ratio-value'].textContent, '110.0%');
   elements['circular-apply'].onclick();
-  assert.equal(circularApplied, 1);
-  assert.equal(messages[1], '已应用圆轨道速度实验条件');
+  assert.equal(applied, 1);
+  assert.equal(messages[0], '已应用轨道速度与逃逸实验条件');
 });
 
 test('Kepler simulation inspector remains visible and reports selected-body properties without editing the experiment state', () => {
@@ -163,10 +158,10 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
 
 test('solar-system and Kepler workspaces expose only their own scenes', async () => {
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
-  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape'].map(key => [key, { name: key }]));
+  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape', 'circular'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
   assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
-  assert.deepEqual(getWorkspaceScenes('newton', registry).map(([key]) => key), ['escape']);
+  assert.deepEqual(getWorkspaceScenes('newton', registry).map(([key]) => key), ['circular']);
   assert.deepEqual(getWorkspaceScenes('unknown', registry), []);
 });
 
@@ -315,7 +310,8 @@ test('workspace initializer DOM contracts match the controls present on each pag
     ['explore', 'src/workspaces/explore.js', 'explore/index.html'],
     ['solar-system', 'src/workspaces/solar-system.js', 'solar-system/index.html'],
     ['kepler', 'src/workspaces/kepler.js', 'kepler/index.html'],
-    ['kepler-third-law', 'src/workspaces/kepler-third-law.js', 'kepler/index.html']
+    ['kepler-third-law', 'src/workspaces/kepler-third-law.js', 'kepler/index.html'],
+    ['newton', 'src/workspaces/newton.js', 'newton/index.html']
   ];
 
   for (const [workspace, modulePath, pagePath] of contracts) {
@@ -351,19 +347,14 @@ test('scene import validation accepts complete physical snapshots and rejects in
   assert.equal(isValidSceneSnapshot(null), false);
 });
 
-test('Newton laboratory exposes the dedicated escape-velocity experiment panel', () => {
+test('legacy escape scene links resolve to the unified Newton experiment', () => {
  const page=read('newton/index.html');
- assert.match(page,/id="escape-velocity-panel"/);
- assert.match(page,/id="escape-central-mass"/);
- assert.match(page,/id="escape-radius"/);
- assert.match(page,/id="escape-speed-ratio"/);
- assert.match(page,/id="escape-apply"/);
  assert.match(page,/id="circular-orbit-panel"/);
- assert.match(page,/id="circular-speed-ratio"/);
- assert.match(page,/id="circular-apply"/);
+ assert.doesNotMatch(page,/id="escape-velocity-panel"/);
  const policy=read('src/workspaces/scene-policy.js');
- assert.match(policy,/newton: Object.freeze\(\['escape', 'circular'\]\)/);
+ assert.match(policy,/newton: Object.freeze\(\['circular'\]\)/);
  const main=read('src/main.js');
- assert.match(main,/function loadEscapeVelocity/);
- assert.match(main,/renderEscapeVelocityReadout/);
+ assert.match(main,/function loadScene\(key\)\{if\(key==='escape'\|\|key==='circular'\)\{loadCircularOrbitVelocity\(\);return;\}/);
+ assert.match(main,/circular-escape-ratio-readout/);
+ assert.match(main,/circular-energy-state/);
 });
