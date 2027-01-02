@@ -22,3 +22,26 @@
 
 /* Newton workspace canvas hint is specific to gravity and orbital dynamics. */
 body[data-workspace="newton"] .canvas-hint::after{content:"牛顿引力实验 · 调整质量、距离与初始速度，观察轨道状态"}
+
+
+/* Newton inverse-square lab: independent investigation log and evidence panels. */
+body[data-workspace="newton"] #inverse-square-panel{border-color:#35536d;background:linear-gradient(155deg,rgba(23,43,63,.96),rgba(12,22,36,.98))}
+body[data-workspace="newton"] #inverse-square-panel .section-head{color:#e5f3ff}
+.inverse-record-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}
+.inverse-record-actions .wide-btn{margin:0;min-width:0}
+.inverse-table-wrap{overflow-x:auto;border:1px solid #263b52;border-radius:8px;margin:8px 0;background:rgba(5,12,22,.48)}
+.inverse-record-table{width:100%;border-collapse:collapse;font:10px var(--mono);color:#c8d8e8;text-align:right}
+.inverse-record-table th,.inverse-record-table td{padding:8px 5px;border-bottom:1px solid #20334a;white-space:nowrap}
+.inverse-record-table th{color:#8fa8c1;font-weight:500;background:rgba(30,48,68,.55)}
+.inverse-record-table th:first-child,.inverse-record-table td:first-child{text-align:center}
+.inverse-record-table tr:last-child td{border-bottom:0}
+.inverse-empty{padding:12px!important;text-align:center!important;color:#8298b1;font-family:inherit;white-space:normal!important}
+.inverse-task{padding:10px;margin:8px 0;border:1px solid #2d455e;border-radius:8px;background:rgba(10,22,36,.68)}
+.inverse-task>div{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.inverse-task b{font-size:11px;color:#dcecff;line-height:1.5}
+.inverse-task span{flex:none;font-size:9px;color:#f1c77f;border:1px solid #715d3c;border-radius:20px;padding:2px 7px}
+.inverse-task[data-complete="true"]{border-color:#427c69;background:rgba(31,83,66,.18)}
+.inverse-task[data-complete="true"] span{color:#a9e4c8;border-color:#427c69}
+.inverse-task p{margin:6px 0 0;color:#9fb2c7;font-size:10px;line-height:1.65}
+.inverse-analysis{padding:10px;border-left:2px solid #66c5df;background:rgba(54,139,167,.09);color:#c5d9e9;line-height:1.7}
+@media(max-width:760px){.inverse-record-table{font-size:9px}.inverse-record-table th,.inverse-record-table td{padding:7px 4px}}
