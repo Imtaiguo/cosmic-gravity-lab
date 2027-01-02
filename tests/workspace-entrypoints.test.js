@@ -9,6 +9,7 @@ test('platform home links to all three primary workspaces', () => {
   assert.match(home, /href="explore\//);
   assert.match(home, /href="solar-system\//);
   assert.match(home, /href="kepler\//);
+  assert.match(home, /href="newton\//);
 });
 
 test('existing simulator is preserved under the free exploration workspace', () => {
@@ -48,6 +49,7 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.match(page, /id="kepler3-eccentricity"/);
   assert.match(page, /id="kepler3-central-mass"/);
   assert.match(page, /id="kepler3-comparison"/);
+  assert.doesNotMatch(page, /id="escape-velocity-panel"/);
   assert.match(page, /id="kepler-semi-major-input"/);
   assert.match(page, /id="kepler-eccentricity-input"/);
   assert.match(page, /id="kepler-orientation-input"/);
@@ -55,6 +57,34 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.match(page, /id="kepler2-radius"/);
   assert.match(page, /src="\.\.\/src\/main\.js(?:\?[^"]*)?"/);
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
+});
+
+test('Newton workspace exposes the escape experiment independently of Kepler laws', () => {
+  const page = read('newton/index.html');
+  assert.match(page, /data-default-scene="escape"/);
+  assert.match(page, /data-workspace="newton"/);
+  assert.match(page, /id="escape-velocity-panel"/);
+  assert.match(page, /id="escape-central-mass"/);
+  assert.match(page, /id="escape-radius"/);
+  assert.match(page, /id="escape-speed-ratio"/);
+  assert.doesNotMatch(page, /id="kepler-lab-panel"|id="kepler-second-law-panel"|id="kepler-third-law-panel"/);
+});
+
+test('Newton workspace controls are initialized by their dedicated module', async () => {
+  const { initNewtonWorkspace } = await import('../src/workspaces/newton.js');
+  const ids = ['escape-central-mass','escape-central-mass-value','escape-radius','escape-radius-value','escape-speed-ratio','escape-speed-ratio-value','escape-apply'];
+  const elements = Object.fromEntries(ids.map(id => [id, {}]));
+  let applied = 0, messages = [];
+  initNewtonWorkspace({ $: id => elements[id], loadEscapeVelocity: () => applied++, toast: message => messages.push(message) });
+  elements['escape-central-mass'].oninput({ target: { value: '2.5' } });
+  elements['escape-radius'].oninput({ target: { value: '1.5' } });
+  elements['escape-speed-ratio'].oninput({ target: { value: '1.2' } });
+  assert.equal(elements['escape-central-mass-value'].textContent, '2.50 M☉');
+  assert.equal(elements['escape-radius-value'].textContent, '1.50 AU');
+  assert.equal(elements['escape-speed-ratio-value'].textContent, '120.0%');
+  elements['escape-apply'].onclick();
+  assert.equal(applied, 1);
+  assert.equal(messages[0], '已应用逃逸速度实验条件');
 });
 
 test('Kepler simulation inspector remains visible and reports selected-body properties without editing the experiment state', () => {
@@ -126,7 +156,8 @@ test('solar-system and Kepler workspaces expose only their own scenes', async ()
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
   const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
-  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3', 'escape']);
+  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
+  assert.deepEqual(getWorkspaceScenes('newton', registry).map(([key]) => key), ['escape']);
   assert.deepEqual(getWorkspaceScenes('unknown', registry), []);
 });
 
@@ -296,6 +327,7 @@ test('shared entrypoint invokes exactly the initializer belonging to the resolve
   assert.match(source, /if\(workspaceMode==='solar-system'\) initSolarSystemWorkspace\(/);
   assert.match(source, /if\(workspaceMode==='kepler'\)\{initKeplerWorkspace\(/);
   assert.match(source, /initKeplerThirdLawWorkspace\(/);
+  assert.match(source, /if\(workspaceMode==='newton'\) initNewtonWorkspace\(/);
 });
 
 
@@ -310,15 +342,15 @@ test('scene import validation accepts complete physical snapshots and rejects in
   assert.equal(isValidSceneSnapshot(null), false);
 });
 
-test('Kepler laboratory exposes the dedicated escape-velocity experiment panel', () => {
- const page=read('kepler/index.html');
+test('Newton laboratory exposes the dedicated escape-velocity experiment panel', () => {
+ const page=read('newton/index.html');
  assert.match(page,/id="escape-velocity-panel"/);
  assert.match(page,/id="escape-central-mass"/);
  assert.match(page,/id="escape-radius"/);
  assert.match(page,/id="escape-speed-ratio"/);
  assert.match(page,/id="escape-apply"/);
  const policy=read('src/workspaces/scene-policy.js');
- assert.match(policy,/escape/);
+ assert.match(policy,/newton: Object.freeze\(\['escape'\]\)/);
  const main=read('src/main.js');
  assert.match(main,/function loadEscapeVelocity/);
  assert.match(main,/renderEscapeVelocityReadout/);
