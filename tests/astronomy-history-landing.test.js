@@ -101,3 +101,23 @@ test("the four modern era cards display real, attributed images", () => {
   assert.equal((modernCards.match(/loading="lazy"/g) || []).length, 4);
   assert.match(styles, /\.era-image-art img\{display:block;width:100%;height:100%;object-fit:cover/);
 });
+
+test("the first ancient-sky era has a complete independent exhibition and sequential navigation", () => {
+  const firstRoom = new URL("../astronomy-history/eras/first-sky/index.html", import.meta.url);
+  const nextRoom = new URL("../astronomy-history/eras/geocentric-order/index.html", import.meta.url);
+  assert.equal(existsSync(firstRoom), true, "missing first era exhibition");
+  assert.equal(existsSync(nextRoom), true, "the next-era navigation must not point to a missing page");
+  const page = readFileSync(firstRoom, "utf8");
+  for (const chapter of ["那时的夜空，比今天更近", "把天空写在泥板上", "星辰、尼罗河与时间", "把异常天象留在史册中", "古希腊的追问", "他们的宇宙有边界，但他们的努力没有"]) {
+    assert.ok(page.includes(chapter), "missing first-era story section: " + chapter);
+  }
+  assert.match(page, /href="\.\.\/geocentric-order\/"[\s\S]*?探索下一时代/);
+  assert.match(page, /href="\.\.\/#timeline"/);
+  assert.doesNotMatch(page, /回到上一时代/);
+  assert.match(page, /UNESCO Astronomy Heritage/);
+  assert.match(page, /The Metropolitan Museum of Art/);
+  assert.match(page, /Library of Congress/);
+  const next = readFileSync(nextRoom, "utf8");
+  assert.match(next, /回到上一时代/);
+  assert.match(next, /回到历史长河/);
+});
