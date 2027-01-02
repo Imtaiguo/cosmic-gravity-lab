@@ -13,14 +13,24 @@ const navTargets = [
   ["Cosmic Copilot", "../copilot/", "../copilot/index.html"]
 ];
 
-test("homepage presents two distinct exploration paths instead of six parallel platform sections", () => {
-  assert.match(homepage, /aria-label="两条探索路径"/);
-  assert.match(homepage, /href="#history-path-title">认识宇宙/);
-  assert.match(homepage, /href="#systems-title">探索宇宙/);
-  assert.match(homepage, /class="history-path"/);
-  assert.match(homepage, /class="system-grid"/);
-  assert.doesNotMatch(homepage, /class="platform-directory"/);
-  assert.doesNotMatch(homepage, /href="(?:universe|laboratories|learning|playground|copilot)\//);
+test("homepage presents all six platform sections with current descriptions and destinations", () => {
+  assert.match(homepage, /aria-label="六大探索板块"/);
+  assert.match(homepage, /SIX SECTIONS · ONE UNIVERSE/);
+  const homepageSections = [
+    ["section-history", "astronomy-history/", "天文学历史博物馆"],
+    ["section-universe", "universe/", "宇宙探索"],
+    ["section-laboratories", "laboratories/", "科学实验室"],
+    ["section-learning", "learning/", "系统化知识学习"],
+    ["section-playground", "playground/", "宇宙游乐场"],
+    ["section-copilot", "copilot/", "Cosmic Copilot"]
+  ];
+  for (const [id, href, label] of homepageSections) {
+    assert.match(homepage, new RegExp('id="' + id + '" href="' + href + '"'));
+    assert.ok(homepage.includes(label), 'missing homepage section: ' + label);
+  }
+  assert.match(homepage, /课程体系建设中/);
+  assert.match(homepage, /规划中/);
+  assert.doesNotMatch(homepage, /TWO PATHS · ONE UNIVERSE|两条路径，走近宇宙|class="history-path"/);
 });
 
 test("each platform landing page contains the same six-section navigation", () => {
@@ -70,12 +80,16 @@ test("the existing functional URLs remain present and directly linked from their
   assert.match(labs, /href="\.\.\/newton\/">/);
 });
 
-test("the homepage keeps its original direct links to the existing workspaces and history", () => {
-  for (const href of ["astronomy-history/", "explore/", "solar-system/", "kepler/", "newton/"]) {
-    assert.ok(homepage.includes(`href="${href}"`), `legacy homepage entry disappeared: ${href}`);
+test("the homepage links to the six section hubs while existing workspaces remain linked from their hubs", () => {
+  for (const href of ["astronomy-history/", "universe/", "laboratories/", "learning/", "playground/", "copilot/"]) {
+    assert.ok(homepage.includes(`href="${href}"`), `homepage section hub disappeared: ${href}`);
   }
-  assert.match(homepage, /class="history-path"/);
-  assert.match(homepage, /class="system-grid"/);
+  const universe = read("../universe/index.html");
+  const labs = read("../laboratories/index.html");
+  assert.match(universe, /href="\.\.\/explore\/"/);
+  assert.match(universe, /href="\.\.\/solar-system\/"/);
+  assert.match(labs, /href="\.\.\/kepler\/"/);
+  assert.match(labs, /href="\.\.\/newton\/"/);
 });
 
 test("future learning, game, and agent areas are clearly marked as not yet available", () => {

@@ -4,43 +4,44 @@ import { readFileSync } from 'node:fs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 
-test('homepage presents all three independent workspaces with valid entry links', () => {
+test('homepage links to all six platform sections with valid destinations', () => {
   const html = read('../index.html');
   for (const [label, href] of [
-    ['自由探索', 'explore/'],
-    ['太阳系探索', 'solar-system/'],
-    ['开普勒定律实验室', 'kepler/']
+    ['天文学历史博物馆', 'astronomy-history/'],
+    ['宇宙探索', 'universe/'],
+    ['科学实验室', 'laboratories/'],
+    ['系统化知识学习', 'learning/'],
+    ['宇宙游乐场', 'playground/'],
+    ['Cosmic Copilot', 'copilot/']
   ]) {
-    assert.ok(html.includes(`href="${href}"`), `Missing homepage entry for ${label}`);
-    assert.ok(html.includes(label), `Missing workspace name: ${label}`);
+    assert.ok(html.includes(`href="${href}"`), `Missing homepage section for ${label}`);
+    assert.ok(html.includes(label), `Missing section name: ${label}`);
   }
 });
 
-test('homepage introduces two open exploration paths without imposing a three-step sequence', () => {
+test('homepage introduces the six-section platform architecture', () => {
   const html = read('../index.html');
-  assert.match(html, /id="journey-title"/);
-  assert.match(html, /TWO PATHS · ONE UNIVERSE/);
-  assert.match(html, /两条路径，走近宇宙/);
-  assert.match(html, /没有固定的起点/);
-  assert.doesNotMatch(html, /<ol class="journey-steps">/);
-  assert.doesNotMatch(html, /操作与观察|发现运动规律/);
+  assert.match(html, /id="platform-directory-title"/);
+  assert.match(html, /SIX SECTIONS · ONE UNIVERSE/);
+  assert.match(html, /六大板块，探索宇宙的不同方式/);
+  assert.doesNotMatch(html, /TWO PATHS · ONE UNIVERSE|两条路径，走近宇宙/);
 });
 
-test('homepage describes platform capabilities without fabricated usage metrics', () => {
+test('homepage closes with the platform science principle without fabricated usage metrics', () => {
   const html = read('../index.html');
-  assert.match(html, /物理驱动/);
-  assert.match(html, /交互观察/);
-  assert.match(html, /实验探索/);
+  assert.match(html, /科学决定宇宙如何运动/);
+  assert.match(html, /探索决定我们如何观察和参与/);
+  assert.match(html, /视觉让复杂的物理变得直观/);
   assert.doesNotMatch(html, /\d+[万千]?用户|累计访问|在线实验人数/);
 });
 
-test('homepage responsive styles adapt the two-path introduction and feature sections', () => {
-  const css = read('../src/styles/portal.css');
-  assert.match(css, /\.journey-heading\s*\{[^}]*max-width:\s*760px/s);
-  assert.match(css, /\.journey-heading p\s*\{[^}]*max-width:\s*700px/s);
-  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
-  assert.match(css, /\.journey\s*\{[^}]*padding:\s*34px 0/s);
-  assert.match(css, /\.platform-principles\s*\{[^}]*grid-template-columns:\s*1fr/s);
+test('six-section homepage overview has responsive directory layout', () => {
+  const css = read('../src/styles/platform-architecture.css');
+  assert.match(css, /\.platform-directory-heading\s*\{/);
+  assert.match(css, /\.platform-directory-grid\s*\{[^}]*grid-template-columns:\s*repeat\(3,minmax\(0,1fr\)\)/s);
+  assert.match(css, /@media\s*\(max-width:\s*900px\)/);
+  assert.match(css, /@media\s*\(max-width:\s*620px\)/);
+  assert.match(css, /\.platform-directory-grid,\.platform-card-grid,\.platform-topic-grid\s*\{grid-template-columns:1fr\}/);
 });
 
 test('homepage hero uses a restrained gravitational field composition and a quiet outlined entry', () => {

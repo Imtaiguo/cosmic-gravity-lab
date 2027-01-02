@@ -4,12 +4,16 @@ import { readFileSync } from 'node:fs';
 
 const read = path => readFileSync(path, 'utf8');
 
-test('platform home links to all three primary workspaces', () => {
+test('six-section homepage links to the exploration and laboratory hubs that contain the existing workspaces', () => {
   const home = read('index.html');
-  assert.match(home, /href="explore\//);
-  assert.match(home, /href="solar-system\//);
-  assert.match(home, /href="kepler\//);
-  assert.match(home, /href="newton\//);
+  assert.match(home, /href="universe\//);
+  assert.match(home, /href="laboratories\//);
+  const universe = read('universe/index.html');
+  const laboratories = read('laboratories/index.html');
+  assert.match(universe, /href="\.\.\/explore\//);
+  assert.match(universe, /href="\.\.\/solar-system\//);
+  assert.match(laboratories, /href="\.\.\/kepler\//);
+  assert.match(laboratories, /href="\.\.\/newton\//);
 });
 
 test('existing simulator is preserved under the free exploration workspace', () => {
