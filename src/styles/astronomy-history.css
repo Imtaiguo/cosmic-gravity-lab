@@ -373,3 +373,70 @@
 .era-sequential-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 @media(max-width:900px){.era-sequential-navigation{grid-template-columns:1fr 1fr}.era-sequential-navigation .era-nav-return{grid-column:1/-1;justify-self:end}}
 @media(max-width:700px){.era-sequential-navigation{grid-template-columns:1fr}.era-sequential-navigation .era-nav-return{grid-column:auto;justify-self:start}}
+
+
+/* Historical evidence images: museum-style plates embedded at the point of reference. */
+.history-evidence-figure{
+  margin:22px 0 24px;
+  padding:10px;
+  border:1px solid rgba(205,174,119,.22);
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(205,174,119,.075),rgba(7,13,22,.78));
+  overflow:hidden;
+}
+.history-evidence-figure img{
+  display:block;
+  width:100%;
+  max-height:270px;
+  object-fit:contain;
+  background:rgba(3,7,13,.48);
+  border-radius:5px;
+}
+.history-evidence-figure figcaption{
+  display:grid;
+  gap:5px;
+  padding:11px 3px 2px;
+}
+.history-evidence-figure figcaption strong{
+  color:#e7d7b8;
+  font-family:var(--font-serif,Georgia,serif);
+  font-size:14px;
+  font-weight:500;
+  line-height:1.65;
+}
+.history-evidence-figure figcaption span{
+  color:#aab7c8;
+  font-size:11px;
+  line-height:1.7;
+}
+.history-evidence-figure figcaption a{
+  color:#d5b77e;
+  text-decoration:none;
+}
+.history-evidence-figure figcaption a:hover{
+  color:#f1d9a9;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.ancient-civilization-card .history-evidence-figure{
+  margin:18px 0 12px;
+  padding:7px;
+}
+.ancient-civilization-card .history-evidence-figure img{
+  height:170px;
+  max-height:170px;
+}
+.ancient-civilization-card .history-evidence-figure figcaption strong{font-size:13px}
+.ancient-civilization-card .history-evidence-figure figcaption span{font-size:10px}
+.geocentric-room .history-evidence-figure{
+  max-width:780px;
+  margin:26px auto 30px;
+}
+.geocentric-room .history-evidence-figure img{max-height:340px}
+@media(max-width:700px){
+  .history-evidence-figure{margin:18px 0;padding:8px}
+  .history-evidence-figure img{max-height:230px}
+  .ancient-civilization-card .history-evidence-figure img{height:190px;max-height:190px}
+  .history-evidence-figure figcaption span{font-size:10px}
+  .geocentric-room .history-evidence-figure img{max-height:260px}
+}
