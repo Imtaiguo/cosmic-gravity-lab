@@ -41,8 +41,8 @@ test("Newton exhibition accurately distinguishes the historical contributions", 
 });
 
 test("Newton exhibition includes modern formulae and explains their scope", () => {
-  assert.match(page, /F=G/);
-  assert.match(page, /F.*net/);
+  assert.match(page, /F = G/);
+  assert.match(page, /formula-symbol/);\n  assert.match(page, /aria-label="合外力矢量等于质量乘以加速度矢量"/);\n  assert.match(page, /m<sub>1<\\/sub>m<sub>2<\\/sub>/);\n  assert.doesNotMatch(page, /\\\\\\\\?\\\\\\\\\(/);
   assert.match(page, /作用与反作用/);
   assert.match(page, /球对称天体/);
   assert.match(page, /现代SI制常见写法/);
