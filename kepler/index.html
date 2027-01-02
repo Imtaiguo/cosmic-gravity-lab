@@ -1,7 +1,74 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><meta name="description" content="通过交互实验研究开普勒三大行星运动定律。"><title>开普勒定律实验室 · Cosmic Gravity Lab</title><link rel="stylesheet" href="../src/styles/design-tokens.css"><link rel="stylesheet" href="../src/styles/main.css"><link rel="stylesheet" href="../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../src/styles/kepler.css"><link rel="stylesheet" href="../src/styles/workspace-guides.css"><link rel="stylesheet" href="../src/styles/workspace-responsive.css"><link rel="stylesheet" href="../src/styles/experiment-guides.css"><link rel="stylesheet" href="../src/styles/shared-components.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><meta name="description" content="通过交互实验研究开普勒三大行星运动定律。"><title>开普勒定律实验室 · Cosmic Gravity Lab</title><link rel="stylesheet" href="../src/styles/design-tokens.css"><link rel="stylesheet" href="../src/styles/main.css"><link rel="stylesheet" href="../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../src/styles/kepler.css"><link rel="stylesheet" href="../src/styles/workspace-guides.css"><link rel="stylesheet" href="../src/styles/workspace-responsive.css"><link rel="stylesheet" href="../src/styles/experiment-guides.css"><link rel="stylesheet" href="../src/styles/shared-components.css"><style id="workspace-platform-navigation-critical">
+
+/* Critical workspace navigation styles are also embedded in each page head. */
+.workspace-platform-header .platform-top-nav{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:20px!important;
+  min-width:0;
+}
+.workspace-platform-header .platform-top-nav>a,
+.workspace-platform-header .platform-top-nav>a:link,
+.workspace-platform-header .platform-top-nav>a:visited{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:none;
+  padding:8px 14px!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:rgba(226,232,240,.72)!important;
+  font-size:13px!important;
+  font-weight:500;
+  line-height:1.2;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  transition:color .18s,border-color .18s,background-color .18s;
+}
+.workspace-platform-header .platform-top-nav>a:hover,
+.workspace-platform-header .platform-top-nav>a:focus-visible{
+  color:#f8fafc!important;
+  text-decoration:none!important;
+}
+.workspace-platform-header .platform-top-nav>a[aria-current="page"],
+.workspace-platform-header .platform-top-nav>a[aria-current="page"]:link,
+.workspace-platform-header .platform-top-nav>a[aria-current="page"]:visited{
+  color:#f5e6c8!important;
+  background:rgba(255,255,255,.04)!important;
+  border:1px solid rgba(245,230,200,.28)!important;
+  border-radius:8px!important;
+  text-decoration:none!important;
+}
+@media(max-width:1100px){
+  .workspace-platform-header .platform-top-nav{gap:8px!important}
+  .workspace-platform-header .platform-top-nav>a,
+  .workspace-platform-header .platform-top-nav>a:link,
+  .workspace-platform-header .platform-top-nav>a:visited{padding:8px 9px!important;font-size:12px!important}
+}
+@media(max-width:760px){
+  .topbar.workspace-platform-header{height:auto;min-height:58px;flex-wrap:wrap;gap:8px;padding:8px 14px}
+  .workspace-platform-header .platform-top-nav{
+    order:2;flex:0 0 100%;width:100%;justify-content:flex-start!important;
+    overflow-x:auto;padding-bottom:3px;scrollbar-width:thin;
+  }
+  .workspace-platform-header .platform-top-nav>a,
+  .workspace-platform-header .platform-top-nav>a:link,
+  .workspace-platform-header .platform-top-nav>a:visited{flex:none}
+}
+@media(max-width:420px){
+  .topbar.workspace-platform-header{padding:8px 10px}
+  .workspace-platform-header .platform-top-nav{gap:6px!important}
+  .workspace-platform-header .platform-top-nav>a,
+  .workspace-platform-header .platform-top-nav>a:link,
+  .workspace-platform-header .platform-top-nav>a:visited{padding:7px 9px!important;font-size:11px!important}
+}
+</style>
+</head>
 <body data-default-scene="kepler" data-workspace="kepler">
-<header class="topbar workspace-platform-header"><a class="brand" href="../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav class="platform-top-nav" aria-label="五大板块导航"><a href="../astronomy-history/">天文博物馆</a><a href="../universe/">宇宙探索</a><a href="../laboratories/" aria-current="page">科学实验室</a><a href="../playground/">宇宙游乐场</a><a href="../copilot/">Cosmic Copilot</a></nav></header>
+<header class="topbar workspace-platform-header"><a class="brand" href="../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav class="platform-top-nav" aria-label="六大板块导航"><a href="../astronomy-history/">历史博物馆</a><a href="../universe/">宇宙探索</a><a href="../laboratories/" aria-current="page">科学实验室</a><a href="../learning/">知识学习</a><a href="../playground/">宇宙游乐场</a><a href="../copilot/">Cosmic Copilot</a></nav></header>
 <main class="workspace">
 <aside class="sidebar left-panel"><section class="panel-section"><div class="section-head"><span>实验场景</span><span class="eyebrow">SCENARIOS</span></div><div class="scene-list" id="scene-list"></div></section>
 <section class="panel-section"><div class="section-head"><span>天体列表</span><button class="text-btn" id="add-body">＋ 添加</button></div><div class="body-list" id="body-list"></div></section>
