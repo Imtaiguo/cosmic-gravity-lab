@@ -339,3 +339,37 @@
     line-height:1.95;
   }
 }
+
+
+/* Second historical exhibition: readable long-form narrative and sequential chapter navigation. */
+.geocentric-room .era-story-section p{margin:0 0 20px;color:#c7d0dc;font-size:18px;line-height:2}
+.geocentric-room .era-story-section h2{margin-bottom:18px}
+.geocentric-overline{margin:0 0 12px;color:#c9aa72;font:10px var(--font-mono);letter-spacing:.18em}
+.geocentric-room-cover{background:radial-gradient(ellipse at 76% 44%,rgba(181,145,91,.18),transparent 38%),linear-gradient(125deg,#1b1a18 0%,#111a29 68%,#0b1422 100%)}
+.geocentric-cover-art{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:1;border:1px solid rgba(211,181,127,.25);border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(183,151,101,.1),transparent 62%),linear-gradient(145deg,#111b2b,#090f1a);overflow:hidden;box-shadow:inset 0 0 55px rgba(0,0,0,.4)}
+.geo-cover-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(210,183,133,.32);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg)}
+.geo-cover-orbit-a{width:82%;height:82%}.geo-cover-orbit-b{width:62%;height:62%;transform:translate(-50%,-50%) rotate(35deg)}.geo-cover-orbit-c{width:42%;height:42%;border-color:rgba(210,183,133,.22)}
+.geo-cover-earth{position:absolute;left:50%;top:50%;width:28px;height:28px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#d8c49a,#887451 75%);box-shadow:0 0 30px rgba(211,181,127,.22)}
+.geo-cover-star{position:absolute;color:#e5d3ad}.geo-cover-star.star-a{left:18%;top:25%;font-size:19px}.geo-cover-star.star-b{right:18%;top:35%;font-size:15px}.geo-cover-star.star-c{left:28%;bottom:20%;font-size:22px}
+.geo-cover-caption{position:absolute;right:14px;bottom:13px;color:#9c8a6c;font:8px var(--font-mono);letter-spacing:.14em;line-height:1.7;text-align:right}
+.geocentric-explainer{display:grid;grid-template-columns:minmax(220px,.9fr) 1.1fr;align-items:center;gap:28px;margin:30px 0 28px;padding:24px;border:1px solid rgba(205,174,119,.22);border-radius:10px;background:linear-gradient(135deg,rgba(205,169,111,.08),rgba(13,20,32,.58))}
+.geocentric-diagram{position:relative;width:100%;max-width:310px;aspect-ratio:1;margin:auto;border:1px solid rgba(205,174,119,.12);border-radius:50%;background:radial-gradient(circle,rgba(205,169,111,.06),transparent 70%)}
+.diagram-deferent{position:absolute;left:14%;top:14%;width:72%;height:72%;border:1px solid rgba(213,184,130,.7);border-radius:50%}
+.diagram-epicycle{position:absolute;left:52%;top:18%;width:34%;height:34%;border:1px dashed rgba(229,201,148,.8);border-radius:50%}
+.diagram-earth{position:absolute;left:50%;top:50%;width:17px;height:17px;transform:translate(-50%,-50%);border-radius:50%;background:#c6a56d;box-shadow:0 0 20px rgba(198,165,109,.35)}
+.diagram-center{position:absolute;left:69%;top:31%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:#d8c69f}
+.diagram-planet{position:absolute;left:78%;top:19%;width:10px;height:10px;border-radius:50%;background:#e6d5ad;box-shadow:0 0 14px rgba(230,213,173,.4)}
+.diagram-label{position:absolute;color:#c4b18d;font:9px var(--font-mono);letter-spacing:.04em}
+.label-earth{left:calc(50% + 12px);top:calc(50% + 8px)}.label-deferent{left:5%;bottom:12%}.label-epicycle{right:0;top:9%}
+.diagram-kicker{color:#c9aa72;font:9px var(--font-mono);letter-spacing:.16em}
+.geocentric-diagram-copy h3{margin:10px 0;color:#e9dfce;font-family:var(--font-serif,Georgia,serif);font-size:22px;font-weight:500}
+.geocentric-diagram-copy p,.geocentric-source-note{color:#aebaca;font-size:13px;line-height:1.9}
+.geocentric-source-note{margin:18px 0 0}
+.geocentric-chapter-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:900px){.geocentric-chapter-navigation{grid-template-columns:1fr 1fr}.geocentric-chapter-navigation .era-nav-return{grid-column:1/-1;justify-self:end}}
+@media(max-width:700px){.geocentric-room .era-story-section p{margin-bottom:18px;font-size:16px;line-height:1.95}.geocentric-cover-art{width:min(70vw,260px);grid-row:1}.geocentric-room-cover .person-room-copy{grid-row:2}.geocentric-explainer{grid-template-columns:1fr;padding:18px}.geocentric-diagram{max-width:250px}.geocentric-chapter-navigation{grid-template-columns:1fr}.geocentric-chapter-navigation .era-nav-return{grid-column:auto;justify-self:start}}
+
+/* Sequential navigation shared by every middle exhibition. */
+.era-sequential-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+@media(max-width:900px){.era-sequential-navigation{grid-template-columns:1fr 1fr}.era-sequential-navigation .era-nav-return{grid-column:1/-1;justify-self:end}}
+@media(max-width:700px){.era-sequential-navigation{grid-template-columns:1fr}.era-sequential-navigation .era-nav-return{grid-column:auto;justify-self:start}}
