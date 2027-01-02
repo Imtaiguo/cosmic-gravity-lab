@@ -59,10 +59,12 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
 });
 
-test('Newton laboratory landing page separates its two independent experiment scenes', () => {
+test('Newton laboratory landing page separates its three independent experiment scenes', () => {
   const page = read('newton/index.html');
   assert.match(page, /href="\.\/inverse-square\//);
   assert.match(page, /href="\.\/orbital-speed\//);
+  assert.match(page, /href="\.\/energy-conservation\//);
+  assert.match(page, /机械能守恒实验/);
   assert.match(page, /万有引力平方反比定律/);
   assert.match(page, /轨道速度与逃逸实验/);
   assert.doesNotMatch(page, /id="inverse-square-panel"|id="circular-orbit-panel"/);
