@@ -40,6 +40,20 @@
 <p class="microcopy">核心关系：v꜀ = √(GM/r)，vₑ = √(2GM/r) = √2 v꜀。在初始速度沿切线、从同一初始距离出发的条件下：低于 v꜀，起点是椭圆轨道远地点；等于 v꜀，形成圆轨道；介于 v꜀ 与 vₑ 之间，起点是椭圆轨道近地点；等于 vₑ，达到抛物线逃逸临界；高于 vₑ，形成双曲线轨道。轨道类型依据初始条件判定，能量判据随模拟实时更新。</p>
 <div class="planet-subhead">探索路线</div>
 <ol class="microcopy"><li>先将速度设为 100%，观察圆轨道。</li><li>降低或提高速度，比较椭圆轨道的远地点与近地点。</li><li>将速度提高到约 141.4%，寻找逃逸临界。</li><li>继续提高速度，观察双曲线轨道与无穷远剩余速度。</li></ol>
+<div class="orbital-investigation" id="orbital-investigation">
+<div class="planet-subhead">实验探究 · 速度如何决定轨道？</div>
+<p class="microcopy">每次点击“应用条件并重建实验”，系统都会记录这组初始条件的理论结果。请保持中心质量和初始半径不变，只改变切向速度，比较轨道状态与初始比轨道能量。</p>
+<div class="orbital-investigation-tasks">
+<div class="orbital-task" id="orbital-task-circular" data-complete="false"><b>任务 1 · 圆轨道</b><span>找到速度等于理论圆轨道速度的实验。</span></div>
+<div class="orbital-task" id="orbital-task-bound" data-complete="false"><b>任务 2 · 引力束缚</b><span>找到椭圆轨道，理解速度低于或高于圆轨道速度的区别。</span></div>
+<div class="orbital-task" id="orbital-task-escape" data-complete="false"><b>任务 3 · 逃逸临界</b><span>找到抛物线临界或双曲线轨道。</span></div>
+</div>
+<div class="planet-subhead">实验记录 <small id="orbital-trial-count">0 / 10</small></div>
+<div class="orbital-trial-table-wrap"><table class="orbital-trial-table"><thead><tr><th>#</th><th>速度 / v꜀</th><th>理论轨道状态</th><th>初始比能</th></tr></thead><tbody id="orbital-trial-rows"><tr><td colspan="4">尚无实验记录。</td></tr></tbody></table></div>
+<div class="orbital-investigation-analysis" id="orbital-investigation-analysis" aria-live="polite"></div>
+<button class="wide-btn secondary" id="orbital-clear-records" type="button">清空实验记录</button>
+<p class="microcopy">记录的是理想二体模型根据初始条件计算出的理论结果，不是实际天文观测数据。比轨道能量 ε = v²/2 − μ/r：ε&lt;0 为束缚轨道，ε=0 为抛物线临界，ε&gt;0 为非束缚轨道。</p>
+</div>
 </section>
 
 <section class="panel-section solar-system-only"><div class="section-head"><span>目标跟随</span><span class="eyebrow">TARGET TRACKING</span></div><div id="target-follow-ui"><p class="target-follow-status">选择一个天体即可锁定跟随。</p></div></section><section class="panel-section"><div class="section-head"><span>模拟属性</span><span class="eyebrow">INSPECTOR</span></div><div id="inspector" class="inspector-empty">选择画布中的天体<br>或从左侧列表选择一个对象。</div></section>
