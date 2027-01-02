@@ -146,7 +146,7 @@ export function initTidalForcesWorkspace({ $ }) {
   const ids = [
     'tide-primary-mass','tide-primary-radius','tide-satellite-density','tide-satellite-radius','tide-distance',
     'tide-primary-mass-value','tide-primary-radius-value','tide-satellite-density-value','tide-satellite-radius-value','tide-distance-value',
-    'tide-diagram','tide-curve','tide-near-delta','tide-approach','tide-reset','tide-disruption-stage','tide-disruption-progress','tide-far-delta','tide-self-gravity','tide-ratio','tide-roche-fluid','tide-roche-rigid','tide-insight'
+    'tide-diagram','tide-curve','tide-near-delta','tide-approach','tide-reset','tide-disruption-stage','tide-disruption-progress','tide-disruption-meter','tide-far-delta','tide-self-gravity','tide-ratio','tide-roche-fluid','tide-roche-rigid','tide-insight'
   ];
   if (ids.some(id => !byId($, id))) return null;
 
@@ -198,10 +198,12 @@ export function initTidalForcesWorkspace({ $ }) {
   };
   const approach = () => {
     stopApproach();
-    const startDistance = Number($('tide-distance').value);
+    const rawStartDistance = Number($('tide-distance').value);
     const primaryRadiusM = Number($('tide-primary-radius').value) * EARTH_RADIUS_M;
     const satelliteRadiusM = Number($('tide-satellite-radius').value) * 1000;
     const nonOverlap = 1 + satelliteRadiusM / primaryRadiusM + 0.025;
+    const startDistance = Math.max(rawStartDistance, nonOverlap + 0.01);
+    $('tide-distance').value = startDistance.toFixed(3);
     const rigidLimit = calculateTidalProfile({
       primaryMassEarth: Number($('tide-primary-mass').value),
       primaryRadiusEarth: Number($('tide-primary-radius').value),
@@ -209,7 +211,7 @@ export function initTidalForcesWorkspace({ $ }) {
       satelliteRadiusKm: Number($('tide-satellite-radius').value),
       distancePrimaryRadii: Math.max(startDistance, nonOverlap + 0.01)
     }).rocheRigidRadii;
-    const targetDistance = Math.max(1.05, nonOverlap, rigidLimit * 0.88);
+    const targetDistance = Math.min(startDistance, Math.max(1.05, nonOverlap, rigidLimit * 0.88));
     const durationMs = 5200;
     const startedAt = Date.now();
     $('tide-approach').disabled = true;
