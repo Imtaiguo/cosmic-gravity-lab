@@ -309,3 +309,17 @@ test('scene import validation accepts complete physical snapshots and rejects in
   assert.equal(isValidSceneSnapshot({ bodies: [{ mass: 1, x: 0, y: 0, vx: Infinity, vy: 1 }] }), false);
   assert.equal(isValidSceneSnapshot(null), false);
 });
+
+test('Kepler laboratory exposes the dedicated escape-velocity experiment panel', () => {
+ const page=read('kepler/index.html');
+ assert.match(page,/id="escape-velocity-panel"/);
+ assert.match(page,/id="escape-central-mass"/);
+ assert.match(page,/id="escape-radius"/);
+ assert.match(page,/id="escape-speed-ratio"/);
+ assert.match(page,/id="escape-apply"/);
+ const policy=read('src/workspaces/scene-policy.js');
+ assert.match(policy,/escape/);
+ const main=read('src/main.js');
+ assert.match(main,/function loadEscapeVelocity/);
+ assert.match(main,/renderEscapeVelocityReadout/);
+});
