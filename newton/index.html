@@ -34,8 +34,17 @@
 <div class="planet-subhead">引力随距离变化</div>
 <div id="inverse-square-chart" role="img" aria-label="引力与距离的平方反比曲线"></div>
 <p class="microcopy" id="inverse-square-insight">距离变为 2 倍，引力变为 1/4。</p>
-<div class="planet-subhead">动手验证</div>
-<ol class="microcopy"><li>保持质量不变，记录初始引力。</li><li>把距离调成 2 倍、3 倍，观察引力变化。</li><li>尝试改变质量，验证引力与两个质量均成正比。</li></ol>
+<div class="planet-subhead">实验记录 · DATA LOG</div>
+<p class="microcopy">每次调整参数后，点击记录。系统保存当时的两天体质量、中心距与引力，最多保留最近 12 组。</p>
+<div class="inverse-record-actions"><button class="wide-btn" id="inverse-record-button">＋ 记录本次测量</button><button class="wide-btn secondary" id="inverse-clear-records">清空记录</button></div>
+<p class="microcopy" id="inverse-record-status" role="status" aria-live="polite">先记录一组基准数据，再改变一个变量。</p>
+<div class="inverse-table-wrap"><table class="inverse-record-table"><thead><tr><th>#</th><th>质量 m₁ / m₂ (M☉)</th><th>距离 (AU)</th><th>引力</th></tr></thead><tbody id="inverse-record-table"><tr><td colspan="4" class="inverse-empty">还没有实验记录。</td></tr></tbody></table></div>
+<div class="planet-subhead">实验任务 · INVESTIGATION</div>
+<div class="inverse-task" id="inverse-distance-task"><div><b>任务一：距离改变，引力如何变化？</b><span id="inverse-distance-task-state">待验证</span></div><p>固定两天体质量，先记录基准值，再把距离改为原来的 2 倍或 3 倍并记录。比较实测引力比与 1/r² 预测。</p></div>
+<div class="inverse-task" id="inverse-mass-task"><div><b>任务二：质量改变，引力如何变化？</b><span id="inverse-mass-task-state">待验证</span></div><p>固定距离，只改变其中一个天体质量并记录。比较引力变化倍数与质量乘积变化倍数。</p></div>
+<div class="planet-subhead">数据分析 · YOUR EVIDENCE</div>
+<p class="microcopy inverse-analysis" id="inverse-investigation-analysis" aria-live="polite">至少记录两组数据，并且每次只改变距离或质量，系统才能识别可比较的实验。</p>
+<p class="microcopy">模型边界：这里使用理想牛顿万有引力公式，假设两天体可视为质点，r 为中心到中心距离；读数是公式计算值，不是带测量误差的真实观测数据。</p>
 </section>
 <section class="panel-section" id="circular-orbit-panel" hidden>
 <div class="section-head"><span>轨道速度与逃逸实验</span><span class="eyebrow">ORBITAL SPEED & ESCAPE</span></div>
