@@ -124,9 +124,9 @@ test('free exploration scene policy is isolated and only exposes N-body presets'
 
 test('solar-system and Kepler workspaces expose only their own scenes', async () => {
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
-  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3'].map(key => [key, { name: key }]));
+  const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
-  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
+  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3', 'escape']);
   assert.deepEqual(getWorkspaceScenes('unknown', registry), []);
 });
 
