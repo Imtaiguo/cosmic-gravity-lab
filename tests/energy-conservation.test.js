@@ -11,7 +11,11 @@ test('circular orbit keeps kinetic, potential and total specific energy constant
   assert.ok(profile.samples.every(point => Math.abs(point.total - profile.specificEnergy) < 1e-10));
 });
 
-test('elliptical orbit trades kinetic and potential energy while conserving total energy', () => {
+test('elliptical orbit starts at the configured radius and trades energy while conserving the total', () => {
+  const slowerInitial = calculateOrbitalEnergyProfile({ speedRatio: 0.8, radiusAu: 1.7, phaseDegrees: 0 });
+  assert.ok(Math.abs(slowerInitial.currentRadiusAu - 1.7) < 1e-10);
+  const fasterInitial = calculateOrbitalEnergyProfile({ speedRatio: 1.2, radiusAu: 1.7, phaseDegrees: 0 });
+  assert.ok(Math.abs(fasterInitial.currentRadiusAu - 1.7) < 1e-10);
   const periapsis = calculateOrbitalEnergyProfile({ speedRatio: 1.2, phaseDegrees: 0 });
   const apoapsis = calculateOrbitalEnergyProfile({ speedRatio: 1.2, phaseDegrees: 180 });
   assert.ok(periapsis.eccentricity > 0);
