@@ -134,20 +134,31 @@ test('exploration startup honors explicit scene links and ignores incompatible s
 });
 
 
-test('free exploration keeps unified workspace navigation and hides solar-system and Kepler-only controls', () => {
+test('free exploration uses the platform navigation and hides solar-system and Kepler-only controls', () => {
   const explore = read('explore/index.html');
-  assert.match(explore, /class="workspace-nav"/);
-  assert.match(explore, /href="\.\.\/explore\/" aria-current="page"/);
-  assert.match(explore, /href="\.\.\/solar-system\/"|href="\.\.\/kepler\//);
-  assert.match(explore, /src\/styles\/workspace-navigation\.css/);
-  assert.match(explore, /src\/styles\/explore\.css/);
+  const nav = explore.match(/<nav class="platform-top-nav"[\\s\\S]*?<\\/nav>/)?.[0] ?? '';
+  assert.ok(nav, 'free exploration is missing platform navigation');
+  for (const [label, href] of [
+    ['天文博物馆', '../astronomy-history/'],
+    ['宇宙探索', '../universe/'],
+    ['科学实验室', '../laboratories/'],
+    ['宇宙游乐场', '../playground/'],
+    ['Cosmic Copilot', '../copilot/']
+  ]) {
+    assert.ok(nav.includes('href="' + href + '"'), 'missing platform destination ' + label);
+    assert.ok(nav.includes('>' + label + '</a>'), 'missing platform label ' + label);
+  }
+  assert.match(nav, /href="\\.\\.\\/universe\/" aria-current="page">宇宙探索/);
+  assert.doesNotMatch(nav, /自由探索|太阳系探索|开普勒实验室|牛顿引力实验室|天文学历史/);
+  assert.match(explore, /src\\/styles\\/shared-components\\.css/);
+  assert.match(explore, /src\\/styles\\/workspace-navigation\\.css/);
+  assert.match(explore, /src\\/styles\\/explore\\.css/);
   assert.match(explore, /class="panel-section solar-system-only"/);
   const workspaceCss = read('src/styles/explore.css');
   assert.match(workspaceCss, /solar-system-only/);
   assert.match(workspaceCss, /kepler-lab-panel/);
   assert.match(workspaceCss, /ephemeris-date/);
 });
-
 
 test('free exploration scene policy is isolated and only exposes N-body presets', async () => {
   const { FREE_EXPLORATION_SCENE_KEYS, getFreeExplorationScenes, resolveStartupScene } = await import('../src/workspaces/scene-policy.js');

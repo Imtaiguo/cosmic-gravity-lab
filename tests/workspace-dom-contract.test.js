@@ -30,7 +30,7 @@ test('every simulator workspace provides the shared startup DOM contract', () =>
     for (const id of requiredShellIds) {
       assert.ok(ids.has(id), name + ' is missing required startup element #' + id);
     }
-    assert.match(html, /<nav class="workspace-nav"/, name + ' is missing workspace navigation');
+    assert.match(html, /<nav class="platform-top-nav"/, name + ' is missing platform navigation');
   }
 });
 
