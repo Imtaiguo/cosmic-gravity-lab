@@ -125,18 +125,25 @@ test('FPS mouse look is pointer-locked and leaves the camera position fixed', ()
       yaw: 0, pitch: 0, speedMultiplier: 1
     };
     const start = { ...env.state.freeFlight.position };
+    const originalTarget = { ...env.state.camera3d.target };
     env.wrap.dispatch('pointerdown', { clientX: 100, clientY: 100, pointerId: 1, button: 0 });
     assert.equal(env.document.pointerLockElement, env.canvas);
     env.document.dispatch('mousemove', { movementX: -35, movementY: 12 });
     assert.notEqual(env.state.freeFlight.yaw, 0);
     assert.notEqual(env.state.freeFlight.pitch, 0);
     assert.deepEqual(env.state.freeFlight.position, start);
+    assert.deepEqual(env.state.camera3d.target, originalTarget);
     assert.match(env.state.hint, /WASD 飞行/);
+
+    // A frame with no movement keys must not move the camera or rewrite orbit target.
+    env.controller.updateCameraMovement(.05);
+    assert.deepEqual(env.state.freeFlight.position, start);
+    assert.deepEqual(env.state.camera3d.target, originalTarget);
 
     env.window.dispatch('keydown', { code: 'KeyW', target: { closest: () => null } });
     env.controller.updateCameraMovement(.05);
     assert.ok(env.state.freeFlight.position.y < start.y);
-    assert.equal(env.state.camera3d.target.y, env.state.freeFlight.position.y);
+    assert.deepEqual(env.state.camera3d.target, originalTarget);
   } finally { env.restore(); }
 });
 
