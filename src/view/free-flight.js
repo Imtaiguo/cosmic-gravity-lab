@@ -11,7 +11,7 @@ export function adaptiveFlightSpeed(position,bodies,multiplier=1) {
   let nearest=Infinity;
   for(const body of bodies||[]){const dx=position.x-body.x,dy=position.y-(body.z||0),dz=position.z-body.y;nearest=Math.min(nearest,Math.hypot(dx,dy,dz));}
   if(!Number.isFinite(nearest))nearest=1;
-  return Math.max(MIN_SPEED,Math.min(MAX_SPEED,Math.max(.08,Math.min(12,nearest))*.55))*Math.max(MIN_MULTIPLIER,Math.min(MAX_MULTIPLIER,multiplier));
+  return Math.max(MIN_SPEED,Math.min(MAX_SPEED,nearest*.55))*Math.max(MIN_MULTIPLIER,Math.min(MAX_MULTIPLIER,multiplier));
 }
 export function stepFreeFlight(flight,bodies,keys,elapsed) {
   const dt=Math.max(0,Math.min(.05,Number(elapsed)||0));if(!dt||!flight?.active)return false;
