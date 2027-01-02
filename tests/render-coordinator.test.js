@@ -15,6 +15,7 @@ test('3D mode delegates to the Solar System renderer when it is ready', () => {
   assert.equal(result, '3d');
   assert.deepEqual(calls, [[state.bodies, state.camera, state.orbit, 'earth', state.trails, true, false]]);
   assert.equal(calls[0][1], state.camera, 'renderFrame must forward the exact camera object without cloning it');
+  assert.equal(calls[0][1].freeFlight, state.camera.freeFlight, 'freeFlight must remain attached to the forwarded camera object');
 });
 
 test('2D mode delegates to the canvas renderer', () => {
