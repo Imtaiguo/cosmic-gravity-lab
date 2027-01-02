@@ -53,6 +53,9 @@ export function compareInverseSquareTrials(first, second, tolerance = 0.025) {
 
 export function initInverseSquareLawWorkspace({ $ }) {
   const massA = $('inverse-mass-a'), massB = $('inverse-mass-b'), distance = $('inverse-distance');
+  // This workspace is optional on simulator pages. A stale cached entrypoint
+  // must not abort Newton simulator startup when its controls are absent.
+  if (!massA || !massB || !distance) return;
   const records = [];
   const fmt = (value, digits = 3) => Number(value).toFixed(digits);
   const recordStatus = $('inverse-record-status');
