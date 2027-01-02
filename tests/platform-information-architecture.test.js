@@ -125,6 +125,7 @@ test("homepage presents two clear parts with the original card-first layout and 
   assert.match(homepage, /class="platform-part-grid platform-part-grid-two"/);
   assert.match(homepage, /class="platform-part-grid platform-part-grid-three"/);
   assert.match(homepage, /class="[^"]*\bplatform-copilot-grid\b[^"]*"/);
-  assert.match(homepage, /贯穿历史、知识、观察、实验与游戏/);
+  assert.match(homepage, /贯穿认识与探索过程的智能伙伴/);
+  assert.match(homepage, /连接知识讲解、科学问题分析、实验辅助、数据解读与多步骤探索任务/);
   assert.doesNotMatch(homepage, /platform-journey-stage|platform-journey-connector/);
 });
