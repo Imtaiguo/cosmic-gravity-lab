@@ -25,7 +25,7 @@ test("the four simulation workspaces appear as peer cards with local numbering",
   assert.match(grid, /02 \/ OBSERVE/);
   assert.match(grid, /03 \/ EXPERIMENT/);
   assert.match(grid, /04 \/ INVESTIGATE/);
-  assert.doesNotMatch(grid, /astronomy-history|DISCOVER HISTORY|04\s*\//);
+  assert.doesNotMatch(grid, /astronomy-history|DISCOVER HISTORY/);
   assert.ok(end > start);
 });
 
