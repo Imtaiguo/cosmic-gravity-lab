@@ -33,7 +33,7 @@ export function bindCanvasInteractions({
   window.addEventListener('keydown',event=>{
     if(event.code==='KeyP'&&getViewMode()==='3d'){event.preventDefault();toggleRun();return;}
     if(getViewMode()!=='3d'||!movementCodes.has(event.code))return;
-    const flight=getFreeFlight();if(flight?.active&&['KeyC','AltLeft','AltRight'].includes(event.code))return;
+    const flight=getFreeFlight();if(flight?.active&&(document.pointerLockElement!==getLockedCanvas()||['KeyC','AltLeft','AltRight'].includes(event.code)))return;
     if(event.target?.closest?.('input,textarea,select,[contenteditable="true"]'))return;
     movementKeys.add(event.code);if(['KeyW','KeyA','KeyS','KeyD','Space'].includes(event.code))event.preventDefault();
   });
