@@ -30,7 +30,7 @@ test("exhibition distinguishes the four messenger types and their physics", () =
 });
 
 test("GW150914 and GW170817 chronology and scientific significance are accurate", () => {
-  for (const term of ["1916年","2015年9月14日","GW150914","2016年2月","2017年8月17日","GW170817","GRB 170817A","1.7秒","Fermi","INTEGRAL","标准警报器","r-process"]) {
+  for (const term of ["1916年","2015年9月14日","GW150914","2016年2月","2017年8月17日","GW170817","GRB 170817A","1.7秒","Fermi","INTEGRAL","标准汽笛","standard siren","r-process"]) {
     assert.ok(page.includes(term), `missing gravitational-wave detail: ${term}`);
   }
   assert.match(page, /当时并没有对应的电磁波信号被确认/);
