@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {buildOrbitalTrial,analyzeOrbitalTrials} from '../src/workspaces/orbital-speed-investigation.js';
 test('orbital investigation calculates initial energy and regime',()=>{
  const c=buildOrbitalTrial({centralMass:1,radiusAu:1,speedRatio:1}),e=buildOrbitalTrial({centralMass:1,radiusAu:1,speedRatio:Math.SQRT2}),h=buildOrbitalTrial({centralMass:1,radiusAu:1,speedRatio:1.6});
- assert.equal(c.regime,'circular');assert.ok(Math.abs(c.specificEnergy)<1e-10);assert.equal(e.regime,'parabolic');assert.ok(Math.abs(e.specificEnergy)<1e-10);assert.equal(h.regime,'hyperbolic');assert.ok(h.specificEnergy>0);
+ assert.equal(c.regime,'circular');assert.ok(c.specificEnergy<0);assert.equal(e.regime,'parabolic');assert.ok(Math.abs(e.specificEnergy)<1e-10);assert.equal(h.regime,'hyperbolic');assert.ok(h.specificEnergy>0);
 });
 test('orbital investigation distinguishes elliptic states around circular speed',()=>{
  assert.equal(buildOrbitalTrial({centralMass:1,radiusAu:1,speedRatio:.8}).regime,'elliptical-slower');assert.equal(buildOrbitalTrial({centralMass:1,radiusAu:1,speedRatio:1.2}).regime,'elliptical-faster');
