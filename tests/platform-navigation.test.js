@@ -18,18 +18,18 @@ const pages = [
 ];
 
 const readPage = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const expectedLabels = ["历史博物馆", "宇宙探索", "科学实验室", "知识学习", "宇宙游乐场", "Cosmic Copilot"];
 
-test("legacy workspaces use the platform-wide five-destination navigation", () => {
+test("legacy workspaces use the exact six-section navigation in the required order", () => {
   for (const [path, active] of pages) {
     const page = readPage(path);
     const nav = page.match(/<nav class="platform-top-nav"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(nav, path + " is missing the platform navigation");
-    assert.equal((nav.match(/<a\s/g) || []).length, 5, path + " should expose five global destinations");
-    for (const label of ["天文博物馆", "宇宙探索", "科学实验室", "宇宙游乐场", "Cosmic Copilot"]) {
-      assert.ok(nav.includes(">" + label + "</a>"), path + " is missing " + label);
-    }
+    assert.equal((nav.match(/<a\s/g) || []).length, 6, path + " should expose six global destinations");
+    const labels = [...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map((match) => match[1]);
+    assert.deepEqual(labels, expectedLabels, path + " navigation labels or order are incorrect");
     assert.match(nav, active === "universe" ? /aria-current="page">宇宙探索/ : /aria-current="page">科学实验室/);
-    assert.doesNotMatch(nav, /自由探索|太阳系探索|开普勒实验室|牛顿引力实验室|天文学历史|知识学习/);
+    assert.doesNotMatch(nav, /自由探索|太阳系探索|开普勒实验室|牛顿引力实验室|天文学历史/);
   }
 });
 
@@ -61,10 +61,18 @@ test("help remains beside reset and back breadcrumbs return directly to Science 
   }
 });
 
-test("workspace navigation styling stays lightweight and responsive", () => {
+test("workspace navigation styling is explicit, self-contained, and responsive", () => {
   const css = readFileSync(new URL("../src/styles/shared-components.css", import.meta.url), "utf8");
-  assert.match(css, /\.topbar\.workspace-platform-header \.platform-top-nav/);
+  assert.match(css, /\.workspace-platform-header \.platform-top-nav\s*\{/);
   assert.match(css, /aria-current="page"/);
+  assert.match(css, /rgba\(226,232,240,\.72\)/);
+  assert.match(css, /text-decoration:none!important/);
+  assert.match(css, /gap:20px!important/);
   assert.match(css, /@media\(max-width:760px\)/);
   assert.match(css, /\.workspace-back-link[\s\S]*?border:0!important/);
+  for (const [path] of pages) {
+    const page = readPage(path);
+    assert.match(page, /id="workspace-platform-navigation-critical"/, path + " must include critical inline navigation CSS");
+    assert.ok(page.includes('href="../learning/"') || page.includes('href="../../learning/"'), path + " is missing Knowledge Learning destination");
+  }
 });

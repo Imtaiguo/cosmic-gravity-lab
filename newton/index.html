@@ -9,9 +9,76 @@
 <style>
 body{min-height:100vh;background:#080d18;color:#e8f0fa}.newton-hub{width:min(1120px,calc(100% - 40px));margin:clamp(48px,9vh,100px) auto}.hub-kicker{color:#79c9e5;letter-spacing:.18em;font-size:.72rem}.hub-title{font-size:clamp(2rem,5vw,3.8rem);margin:.6rem 0}.hub-intro{max-width:760px;color:#a9b9cb;line-height:1.8}.knowledge-group{margin-top:42px}.group-heading{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid #263b52;padding-bottom:12px}.group-index{color:#79c9e5;font-size:.72rem;letter-spacing:.16em}.group-heading h2{font-size:1.35rem;margin:0;color:#e4f1fc}.group-description{margin:10px 0 0;color:#91a7bd;font-size:.88rem;line-height:1.7}.scenario-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}.scenario-card{display:flex;flex-direction:column;min-height:250px;padding:25px;border:1px solid #263b52;border-radius:18px;background:linear-gradient(145deg,#14243a,#0c1524);text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}.scenario-card:hover{transform:translateY(-4px);border-color:#66c5df}.scenario-number{color:#80cde5;font-size:.72rem;letter-spacing:.13em}.scenario-card h3{font-size:1.2rem;margin:20px 0 9px}.scenario-card p{color:#a9b9cb;line-height:1.75;font-size:.9rem}.scenario-link{margin-top:auto;padding-top:14px;color:#83d4ec;font-weight:650;font-size:.88rem}.scenario-note{margin-top:32px;color:#8194aa;font-size:.82rem;line-height:1.75}
 @media(max-width:900px){.scenario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.scenario-grid{grid-template-columns:1fr}.scenario-card{min-height:210px;padding:22px}.knowledge-group{margin-top:32px}}
-</style></head>
+</style><style id="workspace-platform-navigation-critical">
+
+/* Critical workspace navigation styles are also embedded in each page head. */
+.workspace-platform-header .platform-top-nav{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  flex-wrap:nowrap!important;
+  gap:20px!important;
+  min-width:0;
+}
+.workspace-platform-header .platform-top-nav>a,
+.workspace-platform-header .platform-top-nav>a:link,
+.workspace-platform-header .platform-top-nav>a:visited{
+  display:inline-flex!important;
+  align-items:center!important;
+  flex:none;
+  padding:8px 14px!important;
+  border:1px solid transparent!important;
+  border-radius:8px!important;
+  background:transparent!important;
+  color:rgba(226,232,240,.72)!important;
+  font-size:13px!important;
+  font-weight:500;
+  line-height:1.2;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  transition:color .18s,border-color .18s,background-color .18s;
+}
+.workspace-platform-header .platform-top-nav>a:hover,
+.workspace-platform-header .platform-top-nav>a:focus-visible{
+  color:#f8fafc!important;
+  text-decoration:none!important;
+}
+.workspace-platform-header .platform-top-nav>a[aria-current="page"],
+.workspace-platform-header .platform-top-nav>a[aria-current="page"]:link,
+.workspace-platform-header .platform-top-nav>a[aria-current="page"]:visited{
+  color:#f5e6c8!important;
+  background:rgba(255,255,255,.04)!important;
+  border:1px solid rgba(245,230,200,.28)!important;
+  border-radius:8px!important;
+  text-decoration:none!important;
+}
+@media(max-width:1100px){
+  .workspace-platform-header .platform-top-nav{gap:8px!important}
+  .workspace-platform-header .platform-top-nav>a,
+  .workspace-platform-header .platform-top-nav>a:link,
+  .workspace-platform-header .platform-top-nav>a:visited{padding:8px 9px!important;font-size:12px!important}
+}
+@media(max-width:760px){
+  .topbar.workspace-platform-header{height:auto;min-height:58px;flex-wrap:wrap;gap:8px;padding:8px 14px}
+  .workspace-platform-header .platform-top-nav{
+    order:2;flex:0 0 100%;width:100%;justify-content:flex-start!important;
+    overflow-x:auto;padding-bottom:3px;scrollbar-width:thin;
+  }
+  .workspace-platform-header .platform-top-nav>a,
+  .workspace-platform-header .platform-top-nav>a:link,
+  .workspace-platform-header .platform-top-nav>a:visited{flex:none}
+}
+@media(max-width:420px){
+  .topbar.workspace-platform-header{padding:8px 10px}
+  .workspace-platform-header .platform-top-nav{gap:6px!important}
+  .workspace-platform-header .platform-top-nav>a,
+  .workspace-platform-header .platform-top-nav>a:link,
+  .workspace-platform-header .platform-top-nav>a:visited{padding:7px 9px!important;font-size:11px!important}
+}
+</style>
+</head>
 <body>
-<header class="topbar workspace-platform-header"><a class="brand" href="../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav class="platform-top-nav" aria-label="五大板块导航"><a href="../astronomy-history/">天文博物馆</a><a href="../universe/">宇宙探索</a><a href="../laboratories/" aria-current="page">科学实验室</a><a href="../playground/">宇宙游乐场</a><a href="../copilot/">Cosmic Copilot</a></nav></header>
+<header class="topbar workspace-platform-header"><a class="brand" href="../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav class="platform-top-nav" aria-label="六大板块导航"><a href="../astronomy-history/">历史博物馆</a><a href="../universe/">宇宙探索</a><a href="../laboratories/" aria-current="page">科学实验室</a><a href="../learning/">知识学习</a><a href="../playground/">宇宙游乐场</a><a href="../copilot/">Cosmic Copilot</a></nav></header>
 <main class="newton-hub">
 <span class="hub-kicker">NEWTON GRAVITY LAB · A LEARNING JOURNEY</span>
 <h1 class="hub-title">从引力定律，到轨道运动</h1>
