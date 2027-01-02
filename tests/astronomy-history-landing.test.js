@@ -5,6 +5,10 @@ import { readFileSync, existsSync } from "node:fs";
 const landing = readFileSync(new URL("../astronomy-history/index.html", import.meta.url), "utf8");
 const styles = readFileSync(new URL("../src/styles/astronomy-history.css", import.meta.url), "utf8");
 
+test("history landing navigation includes a working Newton laboratory entry", () => {
+  assert.match(landing, /<a href="\.\.\/newton\/">牛顿实验室<\/a>/);
+});
+
 test("history landing page presents ten distinct chronological eras", () => {
   for (const title of ["仰望星空的文明", "地心宇宙的秩序", "哥白尼与日心说革命", "伽利略与望远镜", "开普勒与行星运动", "牛顿与万有引力", "星光的秘密：天体物理学的诞生", "时空革命：相对论与膨胀宇宙", "走出地球：空间时代与黑洞探索", "多信使宇宙：现代天文学"]) {
     assert.ok(landing.includes(title), `missing era: ${title}`);
