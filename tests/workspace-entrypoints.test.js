@@ -85,7 +85,7 @@ test('Newton orbital-speed scene preserves the existing interactive simulator', 
 test('Newton workspace controls initialize one shared set of orbital experiment parameters', async () => {
   const { initNewtonWorkspace } = await import('../src/workspaces/newton.js');
   const ids = ['circular-central-mass','circular-central-mass-value','circular-radius','circular-radius-value','circular-speed-ratio','circular-speed-ratio-value','circular-apply','orbital-trial-rows','orbital-investigation-analysis','orbital-task-circular','orbital-task-bound','orbital-task-escape','orbital-trial-count','orbital-clear-records'];
-  const elements = Object.fromEntries(ids.map(id => [id, {}]));
+  const elements = Object.fromEntries(ids.map(id => [id, { dataset: {} }]));
   let applied = 0, messages = [];
   initNewtonWorkspace({ $: id => elements[id], loadCircularOrbitVelocity: () => applied++, toast: message => messages.push(message) });
   elements['circular-central-mass'].oninput({ target: { value: '3' } });
