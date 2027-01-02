@@ -247,7 +247,15 @@ export function initCavendishWorkspace({ $ }) {
       : '大球已回到初始位置，引力力矩方向反转。';
     animateToEquilibrium();
   });
-  $('cav-replay').addEventListener('click', animateToEquilibrium);
+  $('cav-replay').addEventListener('click', () => {
+    if (!lastProfile) return;
+    stopAnimation();
+    currentVisualAngle = -visualAngleFor(lastProfile);
+    const arm = $('cav-diagram').querySelector('#cav-arm-moving');
+    if (arm) arm.setAttribute('transform', 'rotate(' +
+      (currentVisualAngle * 180 / Math.PI).toFixed(4) + ' 260 168)');
+    animateToEquilibrium();
+  });
   $('cav-reset').addEventListener('click', () => {
     const defaults = {
       'cav-source-mass':'10','cav-test-mass':'0.01','cav-distance':'0.2',
@@ -262,5 +270,6 @@ export function initCavendishWorkspace({ $ }) {
     $('cav-motion-status').textContent = '已恢复初始位置与默认实验参数';
   });
   update();
+  animateToEquilibrium();
   return { update, animateToEquilibrium, stopAnimation };
 }
