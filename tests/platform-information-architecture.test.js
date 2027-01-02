@@ -13,18 +13,14 @@ const navTargets = [
   ["Cosmic Copilot", "../copilot/", "../copilot/index.html"]
 ];
 
-test("homepage exposes all six top-level platform sections", () => {
-  for (const [label, href] of [
-    ["历史博物馆", "astronomy-history/"],
-    ["宇宙探索", "universe/"],
-    ["科学实验室", "laboratories/"],
-    ["知识学习", "learning/"],
-    ["宇宙游乐场", "playground/"],
-    ["Cosmic Copilot", "copilot/"]
-  ]) {
-    assert.ok(homepage.includes(`href="${href}"`), `missing homepage route: ${label}`);
-    assert.ok(homepage.includes(label), `missing homepage label: ${label}`);
-  }
+test("homepage presents two distinct exploration paths instead of six parallel platform sections", () => {
+  assert.match(homepage, /aria-label="两条探索路径"/);
+  assert.match(homepage, /href="#history-path-title">认识宇宙/);
+  assert.match(homepage, /href="#systems-title">探索宇宙/);
+  assert.match(homepage, /class="history-path"/);
+  assert.match(homepage, /class="system-grid"/);
+  assert.doesNotMatch(homepage, /class="platform-directory"/);
+  assert.doesNotMatch(homepage, /href="(?:universe|laboratories|learning|playground|copilot)\//);
 });
 
 test("each platform landing page contains the same six-section navigation", () => {
