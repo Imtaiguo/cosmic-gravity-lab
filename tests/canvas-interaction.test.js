@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { bindCanvasInteractions } from '../src/view/canvas-interaction.js';
 
 class FakeTarget {
-  constructor() { this.listeners = new Map(); }
+  constructor() { this.listeners = new Map(); this.classList = { toggle() {}, remove() {}, add() {} }; }
   addEventListener(type, callback, options) {
     const entries = this.listeners.get(type) || [];
     entries.push({ callback, options });
@@ -14,7 +14,7 @@ class FakeTarget {
     for (const entry of this.listeners.get(type) || []) entry.callback({ preventDefault() {}, ...event });
   }
   setPointerCapture() {}
-  querySelector() { return null; }
+  querySelector() { return this.lockedCanvas || null; }
 }
 
 function setup(viewMode = '2d') {
@@ -29,12 +29,12 @@ function setup(viewMode = '2d') {
   canvas.width = 800; canvas.height = 600;
   canvas.getBoundingClientRect = () => ({ left: 0, top: 0 });
   const wrap = new FakeTarget();
-  const webglStage = new FakeTarget();
+  const webglStage = new FakeTarget(); webglStage.lockedCanvas = canvas;
   const state = {
     viewMode, camera: { x: 0, y: 0, scale: 2 },
     camera3d: { targetId: null, target: { x: 0, y: 0, z: 0 }, distance: 10 },
     orbit: { yaw: 0, pitch: 0 }, bodySizeScale: 1,
-    followDistance: null, toggles: 0, selections: 0, draws: 0, unlocks: 0
+    followDistance: null, toggles: 0, selections: 0, draws: 0, unlocks: 0, freeFlight: null
   };
   const controller = bindCanvasInteractions({
     canvas, wrap, webglStage, $: () => wrap,
@@ -42,6 +42,8 @@ function setup(viewMode = '2d') {
     getCamera: () => state.camera,
     getCamera3d: () => state.camera3d,
     getOrbit: () => state.orbit,
+    getFreeFlight: () => state.freeFlight,
+    getBodies: () => [{ x: 0, y: 0, z: 0 }],
     getBodySizeScale: () => state.bodySizeScale,
     setBodySizeScale: value => { state.bodySizeScale = value; },
     getSolarRenderer: () => ({}),
@@ -107,4 +109,28 @@ test('main entry point delegates pointer and keyboard handling to the interactio
   assert.doesNotMatch(source, /addEventListener\('pointerdown'/);
   assert.doesNotMatch(source, /addEventListener\('pointermove'/);
   assert.doesNotMatch(source, /addEventListener\('keydown'/);
+});
+
+
+test('free roam uses pointer-lock mouse look, FPS movement, and wheel speed scaling', () => {
+  const env = setup('3d');
+  try {
+    env.state.freeFlight = {
+      active: true, position: { x: 0, y: 0, z: 0 }, velocity: { x: 0, y: 0, z: 0 },
+      yaw: 0, pitch: 0, speedMultiplier: 1
+    };
+    env.document.pointerLockElement = env.canvas;
+    env.document.dispatch('pointerlockchange');
+    env.document.dispatch('mousemove', { movementX: 20, movementY: -10 });
+    assert.ok(env.state.freeFlight.yaw < 0);
+    assert.ok(env.state.freeFlight.pitch > 0);
+    env.window.dispatch('keydown', { code: 'KeyW', target: { closest: () => null } });
+    env.controller.updateCameraMovement(0.05);
+    assert.ok(env.state.freeFlight.position.z < 0);
+    env.wrap.dispatch('wheel', { deltaY: -1 });
+    assert.ok(env.state.freeFlight.speedMultiplier > 1);
+    env.document.pointerLockElement = null;
+    env.document.dispatch('pointerlockchange');
+    assert.deepEqual(env.state.freeFlight.velocity, { x: 0, y: 0, z: 0 });
+  } finally { env.restore(); }
 });

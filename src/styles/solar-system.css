@@ -6,4 +6,9 @@
 #kepler-lab-panel,#kepler-second-law-panel{display:none!important}
 .canvas-hint{font-size:0}
 .canvas-hint::after{content:"太阳系三维观察 · 拖动旋转视角 · 滚轮调整距离 · 可使用自由漫游";font-size:9px}
+.canvas-wrap.free-roam .canvas-hint{display:none}
+.free-flight-hint{display:none;position:absolute;z-index:4;left:15px;bottom:14px;max-width:calc(100% - 30px);padding:7px 10px;border:1px solid rgba(70,104,139,.42);border-radius:7px;background:rgba(4,12,24,.72);color:#a9bfd8;font:10px/1.5 var(--sans);pointer-events:none}
+.canvas-wrap.free-roam .free-flight-hint{display:block}
+.canvas-wrap.free-roam.pointer-locked::after{content:"";position:absolute;z-index:3;left:50%;top:50%;width:4px;height:4px;border:1px solid rgba(218,238,255,.35);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 5px rgba(200,225,255,.12);pointer-events:none}
+.canvas-wrap.free-roam.pointer-locked #webgl-stage canvas{cursor:none}
 @media(max-width:760px){.left-panel{display:block}.left-panel>.panel-section{border-right:0}}
