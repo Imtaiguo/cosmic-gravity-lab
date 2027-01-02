@@ -15,7 +15,7 @@ test('circular orbit state is barycentric and has the requested relative speed',
   const totalMass = central.mass + satellite.mass;
   assert.ok(Math.abs(central.mass * central.x + satellite.mass * satellite.x) < 1e-12);
   assert.ok(Math.abs(Math.hypot(satellite.vx - central.vx, satellite.vy - central.vy) - state.theory.circularSpeedAuPerYear) < 1e-10);
-  assert.ok(Math.abs(central.mass * central.vx + satellite.mass * satellite.vx) < 1e-12);
+  assert.ok(Math.abs(central.mass * central.vy + satellite.mass * satellite.vy) < 1e-12);
   assert.ok(totalMass > 0);
 });
 
