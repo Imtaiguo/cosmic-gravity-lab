@@ -169,8 +169,8 @@ export function bindCanvasInteractions({
     const flight = getFreeFlight();
     if (flight?.active) {
       const moving = stepFreeFlight(flight, getBodies(), movementKeys, elapsed);
-      getCamera3d().target = { ...flight.position };
-      getCamera3d().targetId = null;
+      // FPS camera position is owned exclusively by flight.position; never
+      // mirror it into the orbit camera target while free flight is active.
       if (moving) draw();
       return;
     }
