@@ -440,3 +440,113 @@
   .history-evidence-figure figcaption span{font-size:10px}
   .geocentric-room .history-evidence-figure img{max-height:260px}
 }
+
+
+/* Ptolemy's biography: a readable archival essay with clear chapter rhythm. */
+.ptolemy-room{padding-bottom:36px}
+.ptolemy-chapter{
+  max-width:900px;
+  margin:54px auto 0;
+  padding:0 clamp(2px,2vw,18px);
+}
+.ptolemy-chapter h2,.ptolemy-sources h2{
+  margin:13px 0 22px;
+  color:#eadfc9;
+  font-family:var(--font-serif,Georgia,serif);
+  font-size:clamp(25px,3.2vw,36px);
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:-.025em;
+}
+.ptolemy-chapter p{
+  margin:0 0 20px;
+  color:#c2ccda;
+  font-size:16px;
+  line-height:2.05;
+}
+.ptolemy-chapter em{color:#e4c68d}
+.ptolemy-note{
+  display:grid;
+  gap:8px;
+  margin:26px 0 0;
+  padding:18px 20px;
+  border-left:2px solid rgba(226,190,125,.65);
+  background:linear-gradient(90deg,rgba(226,190,125,.09),transparent);
+}
+.ptolemy-note strong{color:#e3c78f;font-size:12px}
+.ptolemy-note span{color:#aebaca;font-size:12px;line-height:1.9}
+.ptolemy-feature{
+  max-width:980px;
+  padding:30px clamp(20px,4vw,44px);
+  border:1px solid rgba(205,174,119,.22);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(35,31,27,.48),rgba(13,20,32,.72));
+}
+.ptolemy-concept-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:28px 0;
+}
+.ptolemy-concept-grid article{
+  min-width:0;
+  padding:18px 16px;
+  border:1px solid rgba(205,174,119,.2);
+  border-radius:8px;
+  background:rgba(4,10,19,.42);
+}
+.ptolemy-concept-grid article>span{color:#d4b475;font:9px var(--font-mono);letter-spacing:.15em}
+.ptolemy-concept-grid h3{margin:10px 0;color:#e7d7b8;font-family:var(--font-serif,Georgia,serif);font-size:20px;font-weight:500}
+.ptolemy-concept-grid p{margin:0;color:#aebaca;font-size:12px;line-height:1.9}
+.ptolemy-reflection{
+  padding:28px clamp(20px,4vw,40px);
+  border:1px solid rgba(205,174,119,.18);
+  border-radius:10px;
+  background:radial-gradient(ellipse at 5% 0%,rgba(205,169,111,.1),transparent 65%);
+}
+.ptolemy-sources{
+  max-width:900px;
+  margin:58px auto 0;
+  padding:26px clamp(20px,3vw,32px);
+  border-top:1px solid rgba(205,174,119,.24);
+  border-bottom:1px solid rgba(205,174,119,.16);
+}
+.ptolemy-sources ul{display:grid;gap:14px;margin:22px 0 0;padding-left:20px}
+.ptolemy-sources li{padding-left:4px;color:#d8c39b}
+.ptolemy-sources li a{color:#dfc18a;font-size:13px;text-decoration:none}
+.ptolemy-sources li a:hover{text-decoration:underline;text-underline-offset:3px}
+.ptolemy-sources li span{display:block;margin-top:4px;color:#8f9eb2;font-size:11px;line-height:1.7}
+.person-story-navigation{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  gap:14px;
+  max-width:1120px;
+  margin:58px auto 0;
+}
+.person-story-navigation a{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:20px 22px;
+  border:1px solid rgba(205,174,119,.26);
+  border-radius:9px;
+  background:linear-gradient(120deg,rgba(205,169,111,.1),rgba(13,20,32,.8));
+  color:inherit;
+  text-decoration:none;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.person-story-navigation a:hover{border-color:rgba(226,190,125,.62);background:rgba(205,169,111,.13);transform:translateY(-2px)}
+.person-story-navigation a span{color:#a99b81;font-size:10px;letter-spacing:.08em}
+.person-story-navigation a strong{margin-top:8px;color:#ead6ad;font-family:var(--font-serif,Georgia,serif);font-size:20px;font-weight:500}
+.person-story-navigation a strong b{margin-left:10px;color:#d7b979;font-family:var(--font-sans);font-weight:400}
+.person-story-navigation a small{margin-top:5px;color:#8493a8;font-size:10px}
+.person-story-navigation .person-story-home{min-width:210px}
+@media(max-width:760px){
+  .ptolemy-chapter{margin-top:42px}
+  .ptolemy-chapter p{font-size:15px;line-height:1.95}
+  .ptolemy-concept-grid{grid-template-columns:1fr}
+  .person-story-navigation{grid-template-columns:1fr;margin-top:42px}
+  .person-story-navigation .person-story-home{min-width:0}
+}
