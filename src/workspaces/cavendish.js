@@ -85,7 +85,6 @@ export function renderCavendishDiagram(profile, {
 } = {}) {
   const angleDeg = visualAngleRad * 180 / Math.PI;
   const sourceRotation = sourceSide < 0 ? 180 : 0;
-  const labelRotation = sourceSide < 0 ? 180 : 0;
   return '<svg viewBox="0 0 520 330" role="img" aria-label="可交互卡文迪许扭秤俯视示意图">' +
     '<defs><marker id="cav-force-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#f2c477"/></marker></defs>' +
     '<rect width="520" height="330" rx="14" fill="#091522"/>' +
@@ -95,9 +94,12 @@ export function renderCavendishDiagram(profile, {
     '<g id="cav-source-pair" transform="rotate(' + sourceRotation + ' 260 168)">' +
       '<circle cx="148" cy="82" r="24" fill="#a9b9cb" stroke="#e5eff8" stroke-width="2"/>' +
       '<circle cx="372" cy="254" r="24" fill="#a9b9cb" stroke="#e5eff8" stroke-width="2"/>' +
-      '<text x="148" y="47" transform="rotate(' + labelRotation + ' 148 47)" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
-      '<text x="372" y="292" transform="rotate(' + labelRotation + ' 372 292)" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
     '</g>' +
+    (sourceSide < 0
+      ? '<text x="372" y="219" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
+        '<text x="148" y="47" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>'
+      : '<text x="148" y="47" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>' +
+        '<text x="372" y="292" fill="#b8c9d9" font-size="11" text-anchor="middle">大质量 M</text>') +
     '<g id="cav-force-pair" transform="rotate(' + sourceRotation + ' 260 168)">' +
       '<path d="M148 112 L148 139" stroke="#f2c477" stroke-width="2.5" marker-end="url(#cav-force-arrow)"/>' +
       '<path d="M372 224 L372 197" stroke="#f2c477" stroke-width="2.5" marker-end="url(#cav-force-arrow)"/>' +

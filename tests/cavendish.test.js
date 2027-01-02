@@ -96,12 +96,15 @@ test('torsion balance diagram exposes independently movable source masses and ar
 });
 
 
-test('source-mass labels remain upright when the masses switch sides', () => {
+
+
+test('source-mass labels are positioned independently and remain upright in both orientations', () => {
   const profile = calculateCavendishExperiment();
   const normal = renderCavendishDiagram(profile, { sourceSide: 1 });
   const reversed = renderCavendishDiagram(profile, { sourceSide: -1 });
-  assert.match(normal, /transform="rotate\(0 148 47\)"/);
-  assert.match(normal, /transform="rotate\(0 372 292\)"/);
-  assert.match(reversed, /transform="rotate\(180 148 47\)"/);
-  assert.match(reversed, /transform="rotate\(180 372 292\)"/);
+  assert.match(normal, /<text x="148" y="47"[^>]*>大质量 M<\/text>/);
+  assert.match(normal, /<text x="372" y="292"[^>]*>大质量 M<\/text>/);
+  assert.match(reversed, /<text x="372" y="219"[^>]*>大质量 M<\/text>/);
+  assert.match(reversed, /<text x="148" y="47"[^>]*>大质量 M<\/text>/);
+  assert.doesNotMatch(reversed, /<text[^>]*transform=/);
 });
