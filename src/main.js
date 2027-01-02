@@ -40,7 +40,7 @@ import { rebuildSimulationAtTime, playbackAccumulatorDelta, playbackStepSize, co
 import { buildKeplerInitialState, buildKeplerStateFromElements, calculateKeplerElements, calculateKeplerConicGuide, calculateKeplerViewTransform, KEPLER_ORBIT_LABELS } from './experiments/kepler-first-law.js';
 import { buildEqualTimeSectors, calculateInstantaneousArealVelocity } from './experiments/kepler-second-law.js';
 import { buildEscapeVelocityState, calculateEscapeVelocity, classifyEscapeRegime, AU_PER_YEAR_TO_KM_PER_SECOND } from './experiments/escape-velocity.js';
-import { buildCircularOrbitState, calculateCircularOrbitalVelocity, classifyCircularOrbitRegime } from './experiments/circular-orbit-velocity.js';
+import { buildCircularOrbitState, classifyCircularOrbitRegime } from './experiments/circular-orbit-velocity.js';
 import { calculateKeplerThirdLaw, buildKeplerThirdLawTable, createKeplerPeriodMeasurement, advanceKeplerPeriodMeasurement } from './experiments/kepler-third-law.js';
 import { initKeplerThirdLawWorkspace } from './workspaces/kepler-third-law.js';
 import { setHiddenIfPresent } from './workspaces/dom-helpers.js';
