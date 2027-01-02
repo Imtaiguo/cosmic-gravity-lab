@@ -26,7 +26,8 @@ export function calculateOrbitalEnergyProfile({
   const semiMajorAxisAu = -mu / (2 * specificEnergy);
   const semiLatusRectumAu = angularMomentum ** 2 / mu;
   const phase = ((phaseDegrees % 360) + 360) % 360;
-  const trueAnomaly = phase * Math.PI / 180;
+  const initialTrueAnomaly = speedRatio < 1 ? Math.PI : 0;
+  const trueAnomaly = initialTrueAnomaly + phase * Math.PI / 180;
   const denominator = 1 + eccentricity * Math.cos(trueAnomaly);
   const currentRadiusAu = semiLatusRectumAu / denominator;
   const currentSpeedSquared = mu * (2 / currentRadiusAu - 1 / semiMajorAxisAu);
@@ -35,7 +36,8 @@ export function calculateOrbitalEnergyProfile({
   const currentTotal = currentKinetic + currentPotential;
 
   const samples = Array.from({ length: 73 }, (_, index) => {
-    const anomaly = index * Math.PI / 36;
+    const phaseOffset = index * Math.PI / 36;
+    const anomaly = initialTrueAnomaly + phaseOffset;
     const r = semiLatusRectumAu / (1 + eccentricity * Math.cos(anomaly));
     const speedSquared = mu * (2 / r - 1 / semiMajorAxisAu);
     const kinetic = speedSquared / 2;
@@ -46,7 +48,7 @@ export function calculateOrbitalEnergyProfile({
   return {
     mu, circularSpeedAuPerYear: circularSpeed, initialSpeedAuPerYear: initialSpeed,
     specificEnergy, eccentricity, semiMajorAxisAu, semiLatusRectumAu,
-    phaseDegrees: phase, currentRadiusAu, currentSpeedAuPerYear: Math.sqrt(Math.max(0, currentSpeedSquared)),
+    phaseDegrees: phase, trueAnomalyDegrees: ((trueAnomaly * 180 / Math.PI) % 360 + 360) % 360, currentRadiusAu, currentSpeedAuPerYear: Math.sqrt(Math.max(0, currentSpeedSquared)),
     currentKinetic, currentPotential, currentTotal, energyResidual: currentTotal - specificEnergy,
     samples
   };
@@ -85,7 +87,7 @@ function renderOrbit(profile) {
   const scale = 94 / maxR;
   const cx = 135, cy = 112, focusX = cx + a * e * scale;
   const rx = a * scale, ry = a * Math.sqrt(Math.max(0, 1 - e * e)) * scale;
-  const angle = profile.phaseDegrees * Math.PI / 180;
+  const angle = profile.trueAnomalyDegrees * Math.PI / 180;
   const px = focusX + profile.currentRadiusAu * scale * Math.cos(angle);
   const py = cy + profile.currentRadiusAu * scale * Math.sin(angle);
   return '<svg viewBox="0 0 270 224" role="img" aria-label="椭圆轨道与当前天体位置">' +
