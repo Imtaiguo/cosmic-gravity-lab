@@ -15,7 +15,7 @@ export function resolveStartupScene(requestedScene, sceneRegistry) {
 export const WORKSPACE_SCENE_KEYS = Object.freeze({
   'solar-system': Object.freeze(['solar']),
   kepler: Object.freeze(['kepler', 'kepler2', 'kepler3']),
-  newton: Object.freeze(['escape', 'circular'])
+  newton: Object.freeze(['circular'])
 });
 
 export function getWorkspaceScenes(workspace, sceneRegistry) {
