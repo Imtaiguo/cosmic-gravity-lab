@@ -27,6 +27,36 @@ export function freeFlightRight(yaw) {
   return { x: Math.cos(yaw), y: -Math.sin(yaw), z: 0 };
 }
 
+/** Convert the current orbit-camera pose to simulation-space FPS camera state. */
+export function createFreeFlightState(target, distance, orbit) {
+  const cp = Math.cos(orbit.pitch);
+  return {
+    active: true,
+    position: {
+      x: target.x + distance * cp * Math.sin(orbit.yaw),
+      y: target.y - distance * cp * Math.cos(orbit.yaw),
+      z: target.z + distance * Math.sin(orbit.pitch)
+    },
+    velocity: { x: 0, y: 0, z: 0 },
+    yaw: Math.PI - orbit.yaw,
+    pitch: -orbit.pitch,
+    speedMultiplier: 1
+  };
+}
+
+/** Convert an FPS camera pose back to an orbit camera without a visual jump. */
+export function restoreOrbitCameraPose(flight, distance) {
+  const forward = freeFlightForward(flight.yaw, flight.pitch);
+  return {
+    orbit: { yaw: Math.PI - flight.yaw, pitch: -flight.pitch },
+    target: {
+      x: flight.position.x + forward.x * distance,
+      y: flight.position.y + forward.y * distance,
+      z: flight.position.z + forward.z * distance
+    }
+  };
+}
+
 export function adaptiveFlightSpeed(position, bodies, multiplier = 1) {
   let nearest = Infinity;
   for (const body of bodies || []) {
