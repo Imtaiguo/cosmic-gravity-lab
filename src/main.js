@@ -134,7 +134,7 @@ function renderCircularOrbitReadout(){
  if(!central||!satellite)return;
  const elements=calculateKeplerElements(system.bodies,system.G),ratio=elements.speed/elements.circularSpeed;
  const number=(value,digits=5)=>Number.isFinite(value)?value.toFixed(digits):'—';
- const regime=classifyCircularOrbitRegime(Number($('circular-speed-ratio').value),2e-5);
+ const regime=classifyCircularOrbitRegime(Number($('circular-speed-ratio').value),5e-5);
  const labels={circular:'圆轨道 · 初始速度等于 v꜀','elliptical-slower':'椭圆轨道 · 从远地点出发','elliptical-faster':'椭圆轨道 · 从近地点出发',parabolic:'临界逃逸 · 抛物线',hyperbolic:'超过逃逸速度 · 双曲线'};
  $('circular-current-speed').textContent=number(elements.speed)+' AU/年';
  $('circular-required-speed').textContent=number(elements.circularSpeed)+' AU/年';
@@ -143,7 +143,7 @@ function renderCircularOrbitReadout(){
  $('circular-orbit-type').textContent=labels[regime];
  $('circular-specific-energy').textContent=number(elements.specificEnergy,7)+' AU²/年²';
  $('circular-escape-ratio-readout').textContent=number(elements.speed/elements.escapeSpeed*100,2)+'%';
- $('circular-energy-state').textContent=elements.specificEnergy < -1e-10?'负值 · 引力束缚':elements.specificEnergy > 1e-10?'正值 · 非束缚':'约为零 · 逃逸临界';
+ $('circular-energy-state').textContent=elements.specificEnergy < -(elements.circularSpeed ** 2 * 5e-5)?'负值 · 引力束缚':elements.specificEnergy > elements.circularSpeed ** 2 * 5e-5?'正值 · 非束缚':'约为零 · 逃逸临界';
 }
 function loadCircularOrbitVelocity({centralMass=Number($('circular-central-mass').value),radiusAu=Number($('circular-radius').value),speedRatio=Number($('circular-speed-ratio').value)}={}){
  const state=buildCircularOrbitState({centralMass,radiusAu,speedRatio});
