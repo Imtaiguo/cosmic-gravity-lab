@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="独立探究引力弹弓效应，观察运动行星如何改变航天器的速度方向与日心系能量。">
+<title>引力弹弓与航天器加速实验 · 牛顿引力实验室</title>
+<link rel="stylesheet" href="../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../src/styles/main.css"><link rel="stylesheet" href="../../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../../src/styles/kepler.css"><link rel="stylesheet" href="../../src/styles/shared-components.css">
+<style>
+body{min-height:100vh;background:#080d18;color:#e8f0fa}.assist-page{width:min(1180px,calc(100% - 32px));margin:34px auto 72px}.assist-back{display:inline-block;color:#8ed5eb;text-decoration:none;margin:8px 0 22px}.assist-intro{max-width:930px;color:#a9b9cb;line-height:1.8}.assist-layout{display:grid;grid-template-columns:minmax(275px,.78fr) minmax(0,1.5fr);gap:18px;margin-top:24px}.assist-card{border:1px solid #29435d;border-radius:16px;padding:20px;background:linear-gradient(155deg,rgba(23,43,63,.96),rgba(12,22,36,.98));min-width:0}.assist-card h2{font-size:1rem;margin:0 0 14px;color:#e5f3ff}.assist-controls .range-row{margin:16px 0}.assist-controls .range-row output{float:right;color:#a9dff2;font:600 .8rem var(--mono,monospace)}.assist-controls select{display:block;width:100%;margin-top:8px;padding:9px;background:#0b1422;border:1px solid #293950;border-radius:7px;color:#dce7f5}.assist-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}.assist-fact{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.38);min-width:0}.assist-fact span{display:block;color:#8fa8c1;font-size:.72rem}.assist-fact b{display:block;margin-top:6px;font:600 .95rem var(--mono,monospace);overflow-wrap:anywhere;color:#dcecff}.assist-fact.gain b{color:#a9dfb7}.assist-fact.loss b{color:#f0bd83}.assist-visuals{display:grid;gap:12px}.assist-visuals svg{display:block;width:100%;height:auto}.assist-diagram,.assist-vector-panel{border:1px solid #263d55;border-radius:12px;background:rgba(4,12,22,.42);padding:8px;min-width:0}.assist-insight{padding:13px;border-left:2px solid #72c7e8;background:rgba(54,139,167,.09);color:#c5d9e9;font-size:.83rem;line-height:1.75;margin-top:14px}.assist-insight[data-exchange="gain"]{border-color:#85d4a9}.assist-insight[data-exchange="loss"]{border-color:#e9ad73}.assist-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:16px}.assist-task{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.3)}.assist-task b{display:block;color:#dcecff;font-size:.78rem}.assist-task p{margin:7px 0 0;color:#9fb2c7;font-size:.72rem;line-height:1.65}.assist-task[data-complete="true"]{border-color:#427c69;background:rgba(31,83,66,.18)}.assist-task[data-complete="true"] b::after{content:" · 已完成";color:#a9e4c8}.assist-record-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}.assist-record-actions button{border:1px solid #52748e;border-radius:8px;padding:9px 13px;background:#17344c;color:#e8f5ff;font:600 .78rem system-ui,sans-serif;cursor:pointer}.assist-record-actions button+button{background:transparent;color:#a9bdce}.assist-table-wrap{overflow-x:auto;border:1px solid #294158;border-radius:9px;margin-top:10px}.assist-table{width:100%;border-collapse:collapse;font: .72rem var(--mono,monospace);color:#c8d8e8;text-align:right}.assist-table th,.assist-table td{padding:9px 7px;border-bottom:1px solid #20334a;white-space:nowrap}.assist-table th{color:#8fa8c1;font-weight:500;background:rgba(30,48,68,.55)}.assist-table th:first-child,.assist-table td:first-child{text-align:center}.assist-table tr:last-child td{border-bottom:0}.assist-empty{padding:14px!important;text-align:center!important;color:#8298b1;font-family:inherit;white-space:normal!important}.assist-explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.assist-explain article{padding:13px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.3)}.assist-explain b{color:#dcecff;font-size:.82rem}.assist-explain p{color:#9fb2c7;font-size:.75rem;line-height:1.65;margin:7px 0 0}.assist-note{margin-top:18px;color:#8194aa;font-size:.75rem;line-height:1.75}
+@media(max-width:850px){.assist-layout{grid-template-columns:1fr}}@media(max-width:650px){.assist-card{padding:15px}.assist-tasks,.assist-explain{grid-template-columns:1fr}.assist-facts{gap:7px}.assist-fact{padding:9px}.assist-table{font-size:.65rem}.assist-table th,.assist-table td{padding:8px 5px}}
+</style>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统"><a href="../../explore/">自由探索</a><a href="../../solar-system/">太阳系探索</a><a href="../../kepler/">开普勒实验室</a><a href="../" aria-current="page">牛顿实验室</a><a href="../../astronomy-history/">天文学历史</a></nav></div></header>
+<main class="assist-page">
+<a class="assist-back" href="../">← 返回牛顿实验室 · 选择其他场景</a>
+<h1>引力弹弓与航天器加速实验</h1>
+<p class="microcopy">独立探究场景 · 让航天器掠过一颗运动中的行星，观察速度方向如何改变，以及日心系能量如何交换。</p>
+<p class="assist-intro">航天器飞过行星附近时，会受到行星引力偏转。在行星参考系中，理想双曲线飞掠的远处来速与去速大小相同，主要改变的是方向；但行星本身正在绕太阳运动。把相对速度与行星速度合成后，航天器在日心参考系中的速度就可能增加，也可能减少。这就是引力弹弓效应。</p>
+<div class="assist-layout">
+<section class="assist-card assist-controls" aria-label="引力弹弓实验参数">
+<h2>飞掠条件 · FLYBY PARAMETERS</h2>
+<label class="range-row"><span>行星质量</span><output id="assist-planet-mass-value">317.8 M⊕</output><input id="assist-planet-mass" type="range" min="0.1" max="318" step="0.1" value="317.8"></label>
+<label class="range-row"><span>行星半径</span><output id="assist-planet-radius-value">11.20 R⊕</output><input id="assist-planet-radius" type="range" min="0.3" max="12" step="0.1" value="11.2"></label>
+<label class="range-row"><span>最近飞掠距离（行星半径）</span><output id="assist-periapsis-value">2.00 Rₚ</output><input id="assist-periapsis" type="range" min="1.05" max="20" step="0.05" value="2"></label>
+<label class="range-row"><span>行星参考系中的远处来速</span><output id="assist-incoming-speed-value">8.0 km/s</output><input id="assist-incoming-speed" type="range" min="2" max="30" step="0.1" value="8"></label>
+<label class="range-row"><span>行星日心轨道速度</span><output id="assist-planet-speed-value">13.1 km/s</output><input id="assist-planet-speed" type="range" min="0" max="40" step="0.1" value="13.1"></label>
+<label class="range-row"><span>来向与行星运动方向夹角</span><output id="assist-incoming-angle-value">−150°</output><input id="assist-incoming-angle" type="range" min="-180" max="180" step="1" value="-150"></label>
+<label class="range-row"><span>飞掠行星的哪一侧</span><select id="assist-side"><option value="1" selected>轨迹一侧（正向偏转）</option><option value="-1">轨迹另一侧（反向偏转）</option></select></label>
+<div class="assist-facts">
+<div class="assist-fact"><span>引力偏转角</span><b id="assist-deflection">—</b></div>
+<div class="assist-fact"><span>行星系来速 / 去速</span><b id="assist-relative-speed">—</b></div>
+<div class="assist-fact"><span>飞掠前日心速度</span><b id="assist-heliocentric-in">—</b></div>
+<div class="assist-fact"><span>飞掠后日心速度</span><b id="assist-heliocentric-out">—</b></div>
+<div class="assist-fact" id="assist-energy-fact"><span>日心系比动能变化 Δε</span><b id="assist-energy-change">—</b></div>
+<div class="assist-fact"><span>日心速度矢量变化量</span><b id="assist-velocity-change">—</b></div>
+</div>
+</section>
+<section class="assist-card">
+<h2>飞掠过程 · GRAVITY-ASSIST MANEUVER</h2>
+<div class="assist-visuals"><div class="assist-diagram" id="assist-diagram" aria-label="航天器飞掠轨迹"></div><div class="assist-vector-panel"><h2>参考系转换 · VELOCITY VECTORS</h2><div id="assist-vectors" aria-label="速度矢量图"></div></div></div>
+<p class="assist-insight" id="assist-insight" aria-live="polite">调整飞掠条件，观察行星参考系与日心参考系中的速度差异。</p>
+<div class="assist-tasks">
+<article class="assist-task" id="assist-task-frame"><b>任务 01 · 参考系不变量</b><p>比较行星参考系中飞掠前后的远处速度大小，确认理想弹性偏转只改变方向。</p></article>
+<article class="assist-task" id="assist-task-distance"><b>任务 02 · 最近距离的影响</b><p>保持行星质量和来速不变，记录两次不同最近距离的飞掠，比较偏转角。</p></article>
+<article class="assist-task" id="assist-task-exchange"><b>任务 03 · 能量交换</b><p>尝试不同来向并记录结果，分别找到日心系动能增加与减少的飞掠。</p></article>
+</div>
+<div class="assist-record-actions"><button id="assist-record" type="button">＋ 记录本次飞掠</button><button id="assist-clear" type="button">清空记录</button></div>
+<div class="assist-table-wrap"><table class="assist-table"><thead><tr><th>#</th><th>来向角</th><th>最近距离</th><th>偏转角</th><th>Δε (km²/s²)</th></tr></thead><tbody id="assist-records"><tr><td colspan="5" class="assist-empty">尚无记录。调整条件后，记录一次飞掠结果。</td></tr></tbody></table></div>
+<div class="assist-explain">
+<article><b>01 · 行星参考系</b><p>在理想二体飞掠中，航天器远离行星前后的渐近速度大小相同；行星引力改变速度方向。</p></article>
+<article><b>02 · 日心参考系</b><p>航天器速度等于行星速度与相对速度的矢量和。相对速度方向改变，会改变日心速度大小。</p></article>
+<article><b>03 · 能量与动量</b><p>航天器获得或失去的轨道能量来自与行星的引力相互作用；行星也发生反向交换，只是质量巨大，速度变化极小。</p></article>
+</div>
+<p class="assist-note">模型说明：采用拼接圆锥近似（patched-conic approximation）。将行星视为质量固定、在飞掠期间以恒定速度运动的天体；在行星参考系中用牛顿二体双曲线轨道计算渐近偏转角，再转换到日心参考系。最近距离指航天器到行星中心的距离，必须大于行星半径。模型忽略太阳在近距离飞掠阶段的直接扰动、行星反冲和其他天体影响；图中轨迹为教学示意，不按真实尺度绘制。此模型适合解释引力弹弓原理，不用于精确任务设计。</p>
+</section>
+</div>
+</main>
+<script type="module">import { initGravityAssistWorkspace } from '../../src/workspaces/gravity-assist.js';const $=id=>document.getElementById(id);initGravityAssistWorkspace({$});</script>
+</body></html>
