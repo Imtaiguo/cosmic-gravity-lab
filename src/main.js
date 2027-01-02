@@ -89,6 +89,7 @@ function exitFreeFlight(){
  if(document.pointerLockElement)document.exitPointerLock?.();
 }
 function enterFreeFlight(){
+ if(freeFlight.active)return;
  const target=cameraTarget(),distance=Math.max(.025,camera3d.distance||55),cp=Math.cos(orbit.pitch);
  freeFlight.position={x:target.x+distance*cp*Math.sin(orbit.yaw),y:target.y+distance*Math.sin(orbit.pitch),z:target.z-distance*cp*Math.cos(orbit.yaw)};
  freeFlight.velocity={x:0,y:0,z:0};freeFlight.yaw=Math.PI-orbit.yaw;freeFlight.pitch=-orbit.pitch;freeFlight.speedMultiplier=1;freeFlight.active=true;
