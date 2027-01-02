@@ -131,8 +131,7 @@ export function renderGravityAssistDiagram(profile) {
 }
 
 export function renderVelocityVectors(profile) {
-  const maxSpeed = Math.max(1, profile.planetSpeedKmS, profile.heliocentricIncomingSpeed, profile.heliocentricOutgoingSpeed);
-  const scale = 170 / maxSpeed;
+  const scale = 2.0;
   const origin = { x: 250, y: 130 };
   const vectorLine = (vector, color, label, yOffset) => {
     const x = origin.x + vector.x * scale;
@@ -223,6 +222,7 @@ export function initGravityAssistWorkspace({ $ }) {
       deflection: profile.deflectionDeg,
       energy: profile.specificEnergyChange,
       mass: Number($('assist-planet-mass').value),
+      radius: Number($('assist-planet-radius').value),
       speed: Number($('assist-incoming-speed').value)
     });
     records = records.slice(-10);
