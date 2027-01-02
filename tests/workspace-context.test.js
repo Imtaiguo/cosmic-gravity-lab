@@ -56,3 +56,8 @@ test('Newton workspace default keeps the escape experiment on its dedicated page
  assert.deepEqual(resolveWorkspaceContext({requestedScene:'unknown',declaredWorkspace:'newton'}),
   {workspaceMode:'newton',requestedScene:'escape'});
 });
+
+test('circular orbital velocity experiment belongs to the Newton workspace', () => {
+ assert.deepEqual(resolveWorkspaceContext({requestedScene:'circular',declaredWorkspace:'kepler'}),
+  {workspaceMode:'newton',requestedScene:'circular'});
+});
