@@ -15,7 +15,7 @@ test("portal presents the six platform sections in the agreed architecture", () 
   for (const href of ["astronomy-history/","universe/","laboratories/","learning/","playground/","copilot/"]) {
     assert.ok(html.includes(`href="${href}"`), `missing section destination: ${href}`);
   }
-  assert.doesNotMatch(html, /TWO PATHS · ONE UNIVERSE|PART 1 · LEARN THE STORY|PART 2 · EXPLORE THE UNIVERSE/);
+  assert.match(html, /PART I/);\n  assert.match(html, /PART II/);
 });
 
 test("the six homepage section cards identify their destinations and current status", () => {
@@ -103,14 +103,13 @@ test("homepage hero keeps its title clear and gives the central star a more natu
 });
 
 
-test("homepage groups the six sections into a guided journey with a cross-cutting copilot", () => {
-  assert.match(html, /认识宇宙/);
-  assert.match(html, /观察宇宙/);
-  assert.match(html, /动手探索/);
-  assert.match(html, /class="platform-journey-stage stage-understand"/);
-  assert.match(html, /class="platform-journey-stage stage-observe"/);
-  assert.match(html, /class="platform-journey-stage stage-explore"/);
+test("homepage groups the six sections into two card-first parts with a cross-cutting copilot", () => {
+  assert.match(html, /id="part-one"/);
+  assert.match(html, /id="part-two"/);
+  assert.match(html, /class="platform-part-grid platform-part-grid-two"/);
+  assert.match(html, /class="platform-part-grid platform-part-grid-three"/);
   assert.match(html, /class="platform-copilot-band"/);
-  assert.match(platformCss, /\.platform-journey-stage/);
-  assert.match(platformCss, /\.platform-copilot-band/);
+  assert.match(platformCss, /\.platform-part-grid-two/);
+  assert.match(platformCss, /\.platform-part-grid-three/);
+  assert.doesNotMatch(html, /platform-journey-stage|platform-journey-connector/);
 });
