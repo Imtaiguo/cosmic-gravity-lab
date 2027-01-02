@@ -45,3 +45,18 @@ body[data-workspace="newton"] #inverse-square-panel .section-head{color:#e5f3ff}
 .inverse-task p{margin:6px 0 0;color:#9fb2c7;font-size:10px;line-height:1.65}
 .inverse-analysis{padding:10px;border-left:2px solid #66c5df;background:rgba(54,139,167,.09);color:#c5d9e9;line-height:1.7}
 @media(max-width:760px){.inverse-record-table{font-size:9px}.inverse-record-table th,.inverse-record-table td{padding:7px 4px}}
+
+/* Guided investigation for the Newton orbital-speed scene. */
+.orbital-investigation{margin-top:18px;padding-top:14px;border-top:1px solid var(--line,rgba(255,255,255,.12))}
+.orbital-investigation-tasks{display:grid;gap:8px;margin:12px 0}
+.orbital-task{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:10px;color:var(--muted,#aab4c4)}
+.orbital-task b{color:var(--text,#eef3ff);font-size:.82rem}
+.orbital-task span{font-size:.76rem;line-height:1.5}
+.orbital-task[data-complete="true"]{border-color:rgba(92,190,145,.55);background:rgba(92,190,145,.08)}
+.orbital-task[data-complete="true"] b::after{content:" · 已完成";color:#72d5a6}
+.orbital-trial-table-wrap{overflow-x:auto;margin:8px 0}
+.orbital-trial-table{width:100%;border-collapse:collapse;font-size:.72rem;text-align:left}
+.orbital-trial-table th,.orbital-trial-table td{padding:8px 5px;border-bottom:1px solid var(--line,rgba(255,255,255,.1));white-space:nowrap}
+.orbital-trial-table th{color:var(--muted,#aab4c4);font-weight:600}
+.orbital-investigation-analysis{margin:10px 0;padding:10px 12px;border-left:2px solid var(--accent,#79aaff);background:rgba(100,145,220,.08);font-size:.78rem;line-height:1.6;color:var(--text,#eef3ff)}
+.orbital-investigation .planet-subhead small{margin-left:auto;font-size:.7rem;color:var(--muted,#aab4c4)}
