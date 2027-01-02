@@ -14,13 +14,13 @@ const navTargets = [
 ];
 
 test("homepage presents all six platform sections with current descriptions and destinations", () => {
-  assert.match(homepage, /aria-label="六大探索板块"/);
+  assert.match(homepage, /aria-label="探索旅程导航"/);
   assert.match(homepage, /SIX SECTIONS · ONE UNIVERSE/);
   const homepageSections = [
     ["section-history", "astronomy-history/", "天文学历史博物馆"],
+    ["section-learning", "learning/", "系统化知识学习"],
     ["section-universe", "universe/", "宇宙探索"],
     ["section-laboratories", "laboratories/", "科学实验室"],
-    ["section-learning", "learning/", "系统化知识学习"],
     ["section-playground", "playground/", "宇宙游乐场"],
     ["section-copilot", "copilot/", "Cosmic Copilot"]
   ];
@@ -114,4 +114,16 @@ test("platform section pages use relative assets and preserve the GitHub Pages p
     assert.match(html, /href="\.\.\/src\/styles\/design-tokens\.css"/);
     assert.doesNotMatch(html, /href="\/src\/|src="\/src\//);
   }
+});
+
+
+test("homepage presents three connected stages and a copilot that spans the journey", () => {
+  assert.match(homepage, /认识宇宙/);
+  assert.match(homepage, /观察宇宙/);
+  assert.match(homepage, /动手探索/);
+  assert.match(homepage, /class="platform-journey-stage stage-understand"/);
+  assert.match(homepage, /class="platform-journey-stage stage-observe"/);
+  assert.match(homepage, /class="platform-journey-stage stage-explore"/);
+  assert.match(homepage, /class="platform-copilot-band"/);
+  assert.match(homepage, /贯穿历史、知识、观察、实验与游戏/);
 });

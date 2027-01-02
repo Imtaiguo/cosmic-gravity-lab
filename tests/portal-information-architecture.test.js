@@ -7,7 +7,7 @@ const css = readFileSync(new URL("../src/styles/portal.css", import.meta.url), "
 const platformCss = readFileSync(new URL("../src/styles/platform-architecture.css", import.meta.url), "utf8");
 
 test("portal presents the six platform sections in the agreed architecture", () => {
-  const sectionIds = ["section-history","section-universe","section-laboratories","section-learning","section-playground","section-copilot"];
+  const sectionIds = ["section-history","section-learning","section-universe","section-laboratories","section-playground","section-copilot"];
   const positions = sectionIds.map(id => html.indexOf(`id="${id}"`));
   assert.ok(positions.every(position => position >= 0), "all six platform sections must be present");
   assert.ok(positions.every((position, index) => index === 0 || position > positions[index - 1]), "sections must follow the agreed order");
@@ -21,16 +21,16 @@ test("portal presents the six platform sections in the agreed architecture", () 
 test("the six homepage section cards identify their destinations and current status", () => {
   const cards = [
     ["section-history", "astronomy-history/", "已开放"],
+    ["section-learning", "learning/", "课程体系建设中"],
     ["section-universe", "universe/", "已开放"],
     ["section-laboratories", "laboratories/", "已开放"],
-    ["section-learning", "learning/", "课程体系建设中"],
     ["section-playground", "playground/", "规划中"],
     ["section-copilot", "copilot/", "规划中"]
   ];
   for (const [id, href, status] of cards) {
     const idPosition = html.indexOf(`id="${id}"`);
     assert.ok(idPosition >= 0, `missing ${id}`);
-    const start = html.lastIndexOf('<a class="platform-directory-card"', idPosition);
+    const start = html.lastIndexOf('<a ', idPosition);
     const card = html.slice(start, html.indexOf("</a>", start));
     assert.ok(card.includes(`href="${href}"`), `${id} has the wrong destination`);
     assert.ok(card.includes(status), `${id} has no current status`);
@@ -41,7 +41,7 @@ test("history is represented as the first independent section of the six-section
   const history = html.indexOf('id="section-history"');
   const universe = html.indexOf('id="section-universe"');
   assert.ok(history >= 0 && universe > history);
-  assert.match(html, /<h3>天文学历史博物馆<\/h3>/);
+  assert.match(html, /<h4>天文学历史博物馆<\/h4>/);
   assert.match(html, /沿着天文学发展的历史长河/);
   assert.match(platformCss, /\.platform-directory-card\s*\{/);
   assert.match(platformCss, /\.platform-directory-grid\s*\{/);
@@ -100,4 +100,17 @@ test("homepage hero keeps its title clear and gives the central star a more natu
   assert.match(html, /count:Math\.round\(320\*density\)/);
   assert.match(html, /count:Math\.round\(150\*density\)/);
   assert.match(html, /count:Math\.round\(44\*density\)/);
+});
+
+
+test("homepage groups the six sections into a guided journey with a cross-cutting copilot", () => {
+  assert.match(html, /认识宇宙/);
+  assert.match(html, /观察宇宙/);
+  assert.match(html, /动手探索/);
+  assert.match(html, /class="platform-journey-stage stage-understand"/);
+  assert.match(html, /class="platform-journey-stage stage-observe"/);
+  assert.match(html, /class="platform-journey-stage stage-explore"/);
+  assert.match(html, /class="platform-copilot-band"/);
+  assert.match(platformCss, /\.platform-journey-stage/);
+  assert.match(platformCss, /\.platform-copilot-band/);
 });

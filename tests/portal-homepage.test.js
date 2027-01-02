@@ -23,7 +23,7 @@ test('homepage introduces the six-section platform architecture', () => {
   const html = read('../index.html');
   assert.match(html, /id="platform-directory-title"/);
   assert.match(html, /SIX SECTIONS · ONE UNIVERSE/);
-  assert.match(html, /六大板块，探索宇宙的不同方式/);
+  assert.match(html, /六大板块，一段完整的宇宙探索旅程/);
   assert.doesNotMatch(html, /TWO PATHS · ONE UNIVERSE|两条路径，走近宇宙/);
 });
 
