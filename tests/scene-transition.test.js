@@ -32,5 +32,5 @@ test('scene transition policy rejects unknown or missing scene keys without muta
   assert.equal(resolveSceneTransition('missing', registry), null);
   assert.equal(resolveSceneTransition(null, registry), null);
   assert.equal(resolveSceneTransition('binary', null), null);
-  assert.deepEqual(Object.keys(registry), ['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2']);
+  assert.deepEqual(Object.keys(registry), ['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'circular']);
 });
