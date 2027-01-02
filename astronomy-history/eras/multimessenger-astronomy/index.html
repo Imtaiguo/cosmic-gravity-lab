@@ -1,44 +1,80 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="多信使宇宙：现代天文学：今天，我们不仅接收宇宙的光，还开始聆听时空的涟漪，并捕捉来自极端天体的粒子。">
-<title>多信使宇宙：现代天文学 · 天文学发展史 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第十展厅：多信使宇宙。探索引力波、中微子、宇宙线与电磁波如何共同讲述极端宇宙事件。">
+<title>多信使宇宙：聆听时空，捕捉宇宙粒子 · 天文学发展史 · Cosmic Gravity Lab</title>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.multimessenger-room .messenger-art{position:relative;min-height:320px;overflow:hidden;display:grid;place-items:center;border:1px solid #9bb4d322;border-radius:20px;background:radial-gradient(ellipse at 50% 50%,#243653,#101a2c 58%,#080d18)}
+.multimessenger-room .core{position:absolute;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0c9,#d89b62 22%,#6d3b42 56%,#111827 70%);box-shadow:0 0 42px #e7a66b77}
+.multimessenger-room .wave{position:absolute;width:145px;height:145px;border:1px solid #d9c18b99;border-radius:50%;transform:scaleY(.56) rotate(-28deg)}
+.multimessenger-room .wave.w2{width:220px;height:220px;border-color:#78c6d888}.multimessenger-room .wave.w3{width:290px;height:290px;border-color:#9b8de477}
+.multimessenger-room .ray{position:absolute;width:2px;height:135px;left:50%;top:12%;transform:rotate(62deg);background:linear-gradient(#d9c18b99,transparent)}
+.multimessenger-room .particle{position:absolute;width:7px;height:7px;border-radius:50%;background:#9edbe4;box-shadow:0 0 13px #9edbe4;left:calc(50% + 112px);top:calc(50% - 76px)}
+.multimessenger-room .art-caption{position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#c6d4e6;font-size:10px;letter-spacing:.2em}
+.multimessenger-room .story-grid,.multimessenger-room .messenger-grid,.multimessenger-room .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.multimessenger-room .story-card,.multimessenger-room .messenger-card,.multimessenger-room .insight-card,.multimessenger-room .timeline article{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.multimessenger-room .story-card small,.multimessenger-room .messenger-card small,.multimessenger-room .insight-card small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+.multimessenger-room .story-card h3,.multimessenger-room .messenger-card h3,.multimessenger-room .insight-card h3{margin:0 0 8px}
+.multimessenger-room .story-card p,.multimessenger-room .messenger-card p,.multimessenger-room .insight-card p,.multimessenger-room .timeline p{margin:0}
+.multimessenger-room .messenger-card .symbol{font-size:30px;color:#d8bd8d;margin:2px 0 10px}
+.multimessenger-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.multimessenger-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.multimessenger-room .timeline strong{display:block;color:#e5c58d;margin-bottom:6px}
+.multimessenger-room .concept-panel{margin:20px 0;padding:20px;border:1px solid #94a3b833;border-radius:16px;background:#0a1221}
+.multimessenger-room .concept-panel h3{margin:0 0 8px}.multimessenger-room .concept-panel p{margin:8px 0 0;color:#c6d1df;font-size:.94em}
+.multimessenger-room .signal-lanes{display:grid;gap:9px;margin:18px 0}
+.multimessenger-room .signal-lane{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;color:#dce5ef;font-size:13px}
+.multimessenger-room .signal-line{height:8px;border-radius:8px;background:linear-gradient(90deg,#6c82b9,#d6bb82);opacity:.9}
+.multimessenger-room .signal-line.gw{background:repeating-linear-gradient(90deg,#d8bd8d 0 7px,transparent 7px 13px)}
+.multimessenger-room .signal-line.nu{background:radial-gradient(circle,#9edbe4 2px,transparent 3px) 0 0/14px 8px}
+.multimessenger-room .signal-line.cr{background:repeating-linear-gradient(110deg,#9b8de4 0 2px,transparent 2px 9px)}
+.multimessenger-room .sources ul{padding-left:22px}.multimessenger-room .sources li{margin:10px 0}.multimessenger-room .sources a{overflow-wrap:anywhere}
+@media(max-width:680px){.multimessenger-room .story-grid,.multimessenger-room .messenger-grid,.multimessenger-room .insight-grid,.multimessenger-room .timeline{grid-template-columns:1fr}.multimessenger-room .messenger-art{min-height:250px}.multimessenger-room .signal-lane{grid-template-columns:94px 1fr}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room">
-  <a class="person-room-back" href="../../#timeline">← 返回历史长河</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 10 / 10</span>
-      <h1 id="era-title">多信使宇宙：现代天文学</h1>
-      <span class="person-room-era">21世纪至今</span>
-      <p class="person-room-tagline">今天，我们不仅接收宇宙的光，还开始聆听时空的涟漪，并捕捉来自极端天体的粒子。</p>
-    </div>
-    <div class="era-room-art art-multimessenger-astronomy" aria-hidden="true"><span>✦</span></div>
-  </section>
-  <section class="era-story-section"><span class="section-kicker">CHAPTER 01</span><h2>不只用光观察宇宙</h2><p>传统天文学主要依赖电磁波。现代探测技术逐渐让引力波、中微子和宇宙线成为新的观测信使。不同信使携带的信息不同，能够揭示单一光学望远镜无法独自回答的问题。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 02</span><h2>引力波打开新的窗口</h2><p>2015年，LIGO首次直接探测到双黑洞并合产生的引力波信号，开启引力波天文学时代。2017年，中子星并合事件同时被引力波与电磁波观测到，展示了多信使协同观测的力量。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 03</span><h2>深空巡天与系外行星</h2><p>开普勒、TESS等任务发现了大量系外行星候选者与行星系统；詹姆斯·韦布空间望远镜进一步研究早期星系、恒星形成区和系外行星大气。新一代巡天项目正在以前所未有的规模记录动态天空。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 04</span><h2>仍在展开的宇宙故事</h2><p>现代天文学并没有一个已经写好的终章。暗物质与暗能量的本质、黑洞内部物理、第一批恒星与星系的形成，以及地外生命是否存在，仍是开放的问题。今天的观测，正在成为明天历史的一部分。</p></section>
-  <section class="era-source-list"><span class="section-kicker">FURTHER READING · 史料与延伸阅读</span><ul><li><a href="https://www.ligo.caltech.edu/page/press-release-gw150914" target="_blank" rel="noreferrer">LIGO：首次引力波探测 ↗</a></li><li><a href="https://science.nasa.gov/mission/webb/" target="_blank" rel="noreferrer">NASA：詹姆斯·韦布空间望远镜 ↗</a></li><li><a href="https://science.nasa.gov/exoplanets/" target="_blank" rel="noreferrer">NASA：系外行星探索 ↗</a></li></ul></section>
-  <p class="person-room-next">这段历史仍在继续。我们会继续补充原始文献、历史观测资料与互动探索，让每个展厅都成为可以慢慢阅读和亲自验证的地方。</p>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../space-age-black-holes/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 09 / 10</span><strong>回到上一时代：走出地球：空间时代与黑洞探索</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room multimessenger-room">
+<a class="person-room-back" href="../space-age-black-holes/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy"><span class="person-room-kicker">PART I · THROUGH THE AGES · 10 / 10</span><p>THE MULTIMESSENGER UNIVERSE</p><h1 id="era-title">多信使宇宙：聆听时空，捕捉宇宙粒子</h1><span class="person-room-era">21世纪至今 · 现代天文学的多信使时代</span><p class="person-room-tagline">光告诉我们宇宙如何发亮，引力波让我们听见时空如何振动，中微子与宇宙线则把极端天体内部的线索带到地球。</p></div><div class="messenger-art" role="img" aria-label="致密天体周围传播的引力波、粒子与电磁辐射概念示意"><span class="wave"></span><span class="wave w2"></span><span class="wave w3"></span><span class="core"></span><span class="ray"></span><span class="particle"></span><span class="art-caption">LIGHT · GRAVITY · NEUTRINOS · COSMIC RAYS</span></div></section>
 
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
-  <p class="person-room-next"><a class="person-room-back" href="../../#people">再去认识推动这些发现的人 →</a></p>
-</main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · MORE THAN LIGHT</span><h2>如果宇宙不只通过光说话呢？</h2><p>几个世纪以来，天文学主要依靠电磁波：从肉眼可见的星光，到射电、红外、紫外、X射线和伽马射线。每一种波段都像一扇窗口，让我们看到不同温度、能量和物理过程。</p><p>但有些宇宙事件会产生不一样的信使。两个黑洞合并时，强烈的时空扰动以引力波形式传播；高能粒子相互作用可能产生几乎不与物质作用的中微子；宇宙线则是来自太空的高能带电粒子。它们携带的信息与光不同，有时能够穿过光无法穿透的环境，或直接记录极端过程。</p><p>当不同信使来自同一宇宙源，并被联合分析时，我们称之为多信使天文学（Multi-messenger Astronomy）。它不是简单地把几种数据放在一起，而是用互补的物理信息重建同一场宇宙事件。</p><div class="note">本展厅以现代多信使天文学的形成作为时代收束。多信使观测并不意味着每个天体都能同时发出所有信使；不同源的信号组合、可探测性和证据强度都不相同。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · FOUR COSMIC MESSENGERS</span><h2>四种信使，四种不同的宇宙语言</h2><div class="messenger-grid">
+<article class="messenger-card"><small>ELECTROMAGNETIC RADIATION</small><div class="symbol">✦</div><h3>电磁波：宇宙的光</h3><p>从射电到伽马射线，电磁波记录温度、成分、磁场、运动和辐射过程。它是传统天文学最成熟的观测信使，但高密度物质可能吸收或散射某些波段。</p></article>
+<article class="messenger-card"><small>GRAVITATIONAL WAVES</small><div class="symbol">〰</div><h3>引力波：时空的涟漪</h3><p>由加速运动的质量分布产生，强烈的致密天体并合可形成可探测信号。它们几乎不被普通物质吸收，直接携带源系统质量、轨道和强引力动力学的信息。</p></article>
+<article class="messenger-card"><small>NEUTRINOS</small><div class="symbol">· · ·</div><h3>中微子：穿行宇宙的幽灵粒子</h3><p>中微子电中性、质量极小，与物质相互作用极弱，能够从恒星核心或高能天体的深处逃逸。代价是它们极难捕捉，探测器往往需要巨大体积。</p></article>
+<article class="messenger-card"><small>COSMIC RAYS</small><div class="symbol">↗</div><h3>宇宙线：来自太空的高能粒子</h3><p>主要包括质子和原子核等带电粒子。它们抵达地球时会受到星际与星系磁场偏转，因此方向信息可能被改变；能谱、成分和大气簇射则提供加速机制线索。</p></article></div>
+<div class="concept-panel"><h3>同一事件，不同信使的观测路径</h3><div class="signal-lanes"><div class="signal-lane"><span>电磁波</span><span class="signal-line"></span></div><div class="signal-lane"><span>引力波</span><span class="signal-line gw"></span></div><div class="signal-lane"><span>中微子</span><span class="signal-line nu"></span></div><div class="signal-lane"><span>宇宙线</span><span class="signal-line cr"></span></div></div><p>图中线条只是视觉概念，不代表真实传播速度差异、信号强度或到达时间。真空中引力波与电磁波均以光速传播；高能中微子的速度极接近光速。</p></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · GRAVITATIONAL WAVES</span><h2>2015年：人类第一次直接探测到引力波</h2><p>爱因斯坦在1916年基于广义相对论预言了引力波。它不是物质在空间中飞行时发出的普通声波，而是时空几何本身的扰动。极端致密天体——例如黑洞或中子星——在彼此绕转并合时，可以产生足够强的引力波。</p><p>探测它极其困难。Advanced LIGO使用两座相距遥远的激光干涉仪，每座仪器有两条互相垂直、长达4公里的真空臂。引力波经过时，会使两个方向的臂长出现极其微小的相对变化；研究者通过激光干涉测量这种变化，并把数据与广义相对论计算的波形进行比较。</p><p>2015年9月14日，LIGO探测到事件GW150914。信号来自一对黑洞的并合，这是人类首次直接探测到引力波，也是黑洞双星并合的首次直接观测证据。2016年2月，LIGO与Virgo合作组正式公布这一发现。它标志着引力波天文学开启，但当时并没有对应的电磁波信号被确认。</p><div class="note">GW150914是引力波信使的里程碑，不是多信使观测的完整范例。它告诉我们：即使一个宇宙事件几乎不发出可识别的电磁对应信号，时空本身仍能把它的消息传到地球。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · GW170817</span><h2>2017年：同一场宇宙爆发，被不同信使共同看见</h2><p>2017年8月17日，LIGO与Virgo探测到来自双中子星并合的引力波信号GW170817。大约1.7秒后，Fermi与INTEGRAL卫星探测到与之相关的短伽马射线暴GRB 170817A。随后，全球大量地面与空间望远镜在不同波段追踪到余辉和后续演化。</p><p>这次事件是多信使天文学的重要转折。引力波给出了双星并合的直接信息；伽马射线揭示了高能爆发现象；可见光、紫外、红外、X射线和射电观测则追踪了并合抛射物质的演化。研究者识别出与快速中子俘获过程（r-process）相符的信号，为中子星并合能够产生金、铂等重元素提供了重要证据。</p><p>多信使观测还帮助测量宇宙学参数。引力波信号可以提供源的光度距离，宿主星系的红移则帮助估计哈勃常数。这种方法常被称为“标准警报器”（standard siren），与传统的标准烛光方法互补。</p><div class="timeline"><article><strong>2017-08-17 · 引力波</strong><p>LIGO与Virgo探测到双中子星并合信号GW170817。</p></article><article><strong>约1.7秒后 · 伽马射线</strong><p>Fermi与INTEGRAL探测到短伽马射线暴GRB 170817A。</p></article><article><strong>随后数小时至数周 · 多波段跟踪</strong><p>全球观测台追踪千新星余辉，研究抛射物质与重元素形成。</p></article><article><strong>科学影响 · 联合推断</strong><p>把引力波、光谱、光变和宿主星系信息结合，研究致密物质与宇宙膨胀。</p></article></div><div class="note">GW170817的观测支持中子星并合是重元素形成的重要场所，但不能据此断言宇宙中所有金、铂等重元素都只来自中子星并合。不同天体环境的相对贡献仍在研究。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · NEUTRINOS FROM THE DEEP UNIVERSE</span><h2>2017年：一颗中微子，把望远镜指向遥远耀变体</h2><p>中微子很难探测，却有一种独特优势：它们几乎不受电磁场影响，也很少与物质发生作用。因此，来自高能天体内部的中微子可能在复杂环境中逃逸，并大致保留源方向的信息。</p><p>IceCube中微子天文台建在南极冰层深处，利用中微子与冰中原子核相互作用后产生的带电粒子所发出的切伦科夫光，推断中微子的能量和来向。2017年9月22日，IceCube探测到高能事件IceCube-170922A，其到达方向与正在活动的耀变体TXS 0506+056相符。随后，多台望远镜开展从射电到伽马射线的联合观测。</p><p>这一关联为耀变体可能是高能宇宙中微子源提供了重要证据。IceCube对更早数据的分析也发现了来自该方向的中微子超额。不过，天体源的高能中微子产生机制仍在研究；不能把一次方向和时间上的关联说成所有高能中微子的起源都已解决。</p><div class="note">中微子“几乎不与物质作用”不等于完全不作用。IceCube正是利用极少数发生相互作用的事件来进行探测；巨大的探测体积是提高捕获概率的关键。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · COSMIC RAYS</span><h2>宇宙线：高能粒子留下的谜题</h2><p>1912年，维克托·赫斯通过气球实验发现，电离辐射会随高度增加，证明有来自宇宙的高能辐射抵达地球。后来人们认识到，宇宙线主要是高速运动的质子和原子核等粒子。它们的能量范围极广，最高能量的宇宙线甚至远超地面加速器能够达到的能量。</p><p>宇宙线带电，因此在星际磁场和银河磁场中会被偏转。低能宇宙线的到达方向往往难以直接指向源头；极高能宇宙线偏转可能较小，但仍受磁场和传播过程影响。研究者必须综合粒子能谱、化学成分、各向异性和大气簇射等信息，寻找它们的加速源。</p><p>切伦科夫望远镜阵列、地面粒子探测阵列和空间探测器各有分工。宇宙线研究与伽马射线、中微子观测相结合，有助于辨别高能粒子究竟来自强激波、活动星系核、伽马射线暴，还是其他极端环境。</p><div class="concept-panel"><h3>为什么宇宙线不像光那样直接指向源头？</h3><p>光子不带电，在传播过程中通常沿测地线传播；宇宙线中的带电粒子会受到洛伦兹力作用而改变方向。磁场越复杂、粒子能量越低，方向信息通常越容易被“搅乱”。因此，宇宙线的能谱与成分有时比单个粒子的到达方向更有诊断价值。</p></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · A NETWORK OF OBSERVATORIES</span><h2>一场宇宙事件，如何召集全球观测网络？</h2><p>多信使天文学需要快速而可靠的信息传递。引力波探测器发现候选事件后，会向全球天文台发布警报；中微子探测器也会报告高能候选事件及其方向不确定区域。望远镜据此调整观测计划，在天空中寻找可能的对应体。</p><p>这项工作并不只是“同时打开很多望远镜”。研究者需要判断信号是否在时间、空间和物理机制上相容；需要考虑各仪器的灵敏度、天空覆盖、天气和背景噪声；还要在数据处理后区分真正的共同来源与偶然重合。</p><div class="story-grid"><article class="story-card"><small>1 · DETECT</small><h3>发现候选信号</h3><p>干涉仪、中微子探测器或高能粒子阵列识别值得跟进的事件。</p></article><article class="story-card"><small>2 · ALERT</small><h3>快速发布警报</h3><p>提供时间、天空定位区域、置信度和初步物理解释。</p></article><article class="story-card"><small>3 · FOLLOW UP</small><h3>多台设备协同追踪</h3><p>不同波段与信使的观测团队在数分钟至数天内开展跟进。</p></article><article class="story-card"><small>4 · SYNTHESIZE</small><h3>联合分析证据</h3><p>把时间、位置、能谱、光变和理论模型结合，检验是否来自同一源。</p></article></div><div class="note">并非每次警报都能找到对应体。没有检测到电磁信号也可能有科学意义：它能够限制源的亮度、辐射方向、环境或物理模型。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 07 · WHAT THE MESSENGERS REVEAL</span><h2>多信使不是多看几张照片，而是回答不同的问题</h2><div class="insight-grid"><article class="insight-card"><small>GRAVITY & SPACETIME</small><h3>引力波告诉我们什么在运动</h3><p>双星质量、轨道演化、自旋和并合动力学，以及强引力场对广义相对论的检验。</p></article><article class="insight-card"><small>HOT MATTER & RADIATION</small><h3>电磁波告诉我们物质如何发光</h3><p>温度、元素组成、磁场、喷流、冲击波和辐射环境。</p></article><article class="insight-card"><small>NUCLEAR PROCESSES</small><h3>中微子告诉我们深处发生了什么</h3><p>高能粒子相互作用、核反应过程，以及光难以逃出的致密环境。</p></article><article class="insight-card"><small>PARTICLE ACCELERATION</small><h3>宇宙线告诉我们粒子如何被加速</h3><p>极端天体中的加速机制、磁场结构与高能粒子传播。</p></article></div><p>当这些线索能够相互印证，我们得到的不只是更多数据，而是更完整的物理图景：同一个宇宙源的动力学、物质组成、能量释放与粒子加速过程可以被放在同一框架中检验。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 08 · THE STORY CONTINUES</span><h2>历史没有终点：我们仍在学习如何聆听宇宙</h2><p>多信使天文学仍处于快速发展之中。未来的地面引力波探测器、空间引力波任务、更大规模的中微子观测站、伽马射线巡天设备和下一代射电望远镜，将进一步提高我们捕捉稀有事件的能力。</p><p>我们仍不知道所有高能宇宙线来自哪里；尚未确定所有高能中微子的源；对中子星内部极端密度物质的状态方程仍有许多问题；暗物质、暗能量和宇宙最早期的物理也仍未揭晓。</p><p>但这正是现代天文学最动人的地方：每一种新信使都打开一扇新的窗，每一次联合观测都可能改变我们对宇宙的理解。历史长河并没有在这里结束，它正在我们此刻的观测中继续向前。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">TIMELINE · 从宇宙射线到多信使时代</span><h2>关键时刻</h2><div class="timeline"><article><strong>1912 · 宇宙线发现</strong><p>赫斯通过高空气球实验发现来自宇宙的电离辐射。</p></article><article><strong>1916 · 引力波预言</strong><p>爱因斯坦在广义相对论框架下提出引力波解。</p></article><article><strong>1960年代 · 中微子天文学</strong><p>太阳中微子和超新星中微子观测逐步建立新的粒子观测窗口。</p></article><article><strong>2015-09-14 · GW150914</strong><p>LIGO首次直接探测到引力波，信号来自双黑洞并合。</p></article><article><strong>2016-02-11 · 首次发现公布</strong><p>LIGO与Virgo合作组正式公布引力波直接探测成果。</p></article><article><strong>2017-08-17 · GW170817</strong><p>双中子星并合被引力波与电磁波共同观测。</p></article><article><strong>2017-09-22 · IceCube-170922A</strong><p>高能中微子事件与耀变体TXS 0506+056的活动相关联。</p></article><article><strong>2019-04-10 · M87*图像公布</strong><p>EHT合作组公布首张黑洞阴影图像，展示全球射电干涉协作的成果。</p></article><article><strong>今天 · 多信使巡天</strong><p>全球探测器与望远镜网络持续联合观测动态宇宙。</p></article></div></section>
+
+<section class="era-story-section sources"><span class="section-kicker">FURTHER READING · 原始发现与合作组资料</span><h2>从第一手科学成果继续阅读</h2><ul>
+<li><a href="https://www.ligo.caltech.edu/page/press-release-gw150914" target="_blank" rel="noreferrer">LIGO：GW150914首次引力波探测发布 ↗</a></li>
+<li><a href="https://ligo.org/detections/gw170817/" target="_blank" rel="noreferrer">LIGO Scientific Collaboration：GW170817双中子星并合 ↗</a></li>
+<li><a href="https://ligo.org/science-summaries/gw170817grb/" target="_blank" rel="noreferrer">LIGO：GW170817与短伽马射线暴GRB 170817A ↗</a></li>
+<li><a href="https://icecube.wisc.edu/data-releases/2018/07/icecube-data-from-2008-to-2017-related-to-analysis-of-txs-0506056/" target="_blank" rel="noreferrer">IceCube：TXS 0506+056方向的中微子数据与分析 ↗</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30002226/" target="_blank" rel="noreferrer">Science：耀变体TXS 0506+056与高能中微子的多信使观测论文 ↗</a></li>
+<li><a href="https://www.auger.org/" target="_blank" rel="noreferrer">Pierre Auger Observatory：超高能宇宙线观测台 ↗</a></li>
+<li><a href="https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole" target="_blank" rel="noreferrer">事件视界望远镜合作组：M87*首张黑洞图像发布 ↗</a></li>
+</ul></section>
+
+<p class="person-room-next">从仰望星空，到用光谱分析星辰；从计算行星轨道，到探测时空的涟漪——人类探索宇宙的方式不断改变，但那份追问始终没有改变。历史长河的十个时代至此相连，而宇宙的下一条消息，仍在路上。</p>
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航"><a class="era-nav-link era-nav-previous" href="../space-age-black-holes/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 09 / 10</span><strong>回到上一时代：走出地球：空间时代与黑洞探索</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a><a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav>
+<p class="person-room-next"><a class="person-room-back" href="../../#people">再去认识推动这些发现的人 →</a></p>
+</main><footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
+</body></html>
