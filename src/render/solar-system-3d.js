@@ -106,6 +106,6 @@ export class SolarSystemRenderer{
   });
   for(const texture of sharedTextures)texture.dispose();
   this.renderer.dispose();
-  if(this.renderer.domElement.parentNode===this.container)this.container.removeChild(this.renderer.domElement);
+  if(this.renderer.domElement.parentNode===this.container)this.container.removeChild(this.renderer.domElement);if(this.debugOverlay?.parentNode===this.container)this.container.removeChild(this.debugOverlay);
  }
 }
