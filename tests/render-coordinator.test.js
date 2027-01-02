@@ -35,7 +35,7 @@ test('main entry point delegates renderer selection to the coordinator', () => {
   const source = readFileSync('src/main.js', 'utf8');
   assert.match(source, /import \{ renderFrame \} from '\.\/view\/render-coordinator\.js'/);
   assert.match(source, /function drawCanvasScene\(\)/);
-  assert.match(source, /function draw\(\)\{renderFrame\(/);
+  assert.match(source, /function draw\(\)\{if\(freeFlight\.active\)camera3d\.freeFlight=freeFlight;.*renderFrame\(/);
   assert.doesNotMatch(source, /solarRenderer\.render\(system\.bodies/);
 });
 
