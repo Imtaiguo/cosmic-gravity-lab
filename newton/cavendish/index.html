@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="通过卡文迪许扭秤实验，理解如何测量万有引力常量 G。">
+<title>卡文迪许实验 · 牛顿引力实验室</title>
+<link rel="stylesheet" href="../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../src/styles/main.css"><link rel="stylesheet" href="../../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../../src/styles/shared-components.css">
+<style>
+body{min-height:100vh;background:#080d18;color:#e8f0fa}.cav-page{width:min(1160px,calc(100% - 32px));margin:34px auto 72px}.cav-back{display:inline-block;color:#8ed5eb;text-decoration:none;margin:8px 0 22px}.cav-intro{max-width:920px;color:#a9b9cb;line-height:1.8}.cav-guide{margin:20px 0;padding:20px;border:1px solid #31506a;border-radius:16px;background:linear-gradient(145deg,rgba(22,43,63,.92),rgba(10,20,34,.96))}.cav-guide h2,.cav-card h2{font-size:1rem;margin:0 0 12px;color:#e5f3ff}.cav-guide p{color:#b4c7d9;line-height:1.8;margin:8px 0}.cav-formula{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.cav-formula span{padding:9px 13px;border:1px solid #35536d;border-radius:9px;background:#0b1b2b;color:#d7efff;font-family:ui-monospace,monospace}.cav-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.cav-step,.cav-task{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.35)}.cav-step b,.cav-task b{font-size:.82rem;color:#dcecff}.cav-step p,.cav-task p{margin:6px 0 0;font-size:.76rem;color:#9fb2c7;line-height:1.65}.cav-layout{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.4fr);gap:18px;margin-top:18px}.cav-card{border:1px solid #29435d;border-radius:16px;padding:20px;background:linear-gradient(155deg,rgba(23,43,63,.96),rgba(12,22,36,.98));min-width:0}.cav-control{margin:16px 0}.cav-control label{display:flex;justify-content:space-between;gap:12px;color:#b9cbdc;font-size:.82rem}.cav-control output{color:#a9dff2;font:600 .8rem ui-monospace,monospace}.cav-control input{display:block;width:100%;margin-top:9px}.cav-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}.cav-fact{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.38);min-width:0}.cav-fact span{display:block;color:#8fa8c1;font-size:.72rem}.cav-fact b{display:block;margin-top:6px;font:600 .88rem ui-monospace,monospace;overflow-wrap:anywhere;color:#dcecff}.cav-visual svg{display:block;width:100%;height:auto}.cav-insight{padding:13px;border-left:2px solid #72c7e8;background:rgba(54,139,167,.09);color:#c5d9e9;font-size:.83rem;line-height:1.75;margin-top:14px}.cav-tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.cav-note{margin-top:18px;color:#8194aa;font-size:.75rem;line-height:1.75}.cav-reset{border:1px solid #52748e;border-radius:8px;padding:9px 13px;background:#17344c;color:#e8f5ff;font:600 .78rem system-ui,sans-serif;cursor:pointer}.cav-reset:hover{background:#214a65}
+@media(max-width:850px){.cav-layout{grid-template-columns:1fr}}@media(max-width:650px){.cav-card,.cav-guide{padding:15px}.cav-steps,.cav-tasks{grid-template-columns:1fr}.cav-facts{gap:7px}.cav-fact{padding:9px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="../../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统"><a href="../../explore/">自由探索</a><a href="../../solar-system/">太阳系探索</a><a href="../../kepler/">开普勒实验室</a><a href="../" aria-current="page">牛顿实验室</a><a href="../../astronomy-history/">天文学历史</a></nav></div></header>
+<main class="cav-page">
+<a class="cav-back" href="../">← 返回牛顿实验室 · 选择其他场景</a>
+<h1>卡文迪许实验：称量地球</h1>
+<p class="microcopy">独立探究场景 · 从微弱的扭转，测出宇宙中最重要的常数之一。</p>
+<p class="cav-intro">牛顿万有引力定律告诉我们两个物体会相互吸引，但实验室里的普通物体之间，引力实在太微弱，难以直接察觉。卡文迪许扭秤把这种微弱吸引转化为可测量的微小转角，再结合扭秤自身的振动周期，反推出万有引力常量 G。</p>
+<section class="cav-guide" aria-labelledby="cav-guide-title">
+<h2 id="cav-guide-title">先读懂实验：我们要研究什么？</h2>
+<p>想象一根轻杆悬挂在细扭丝下方，两端各有一个小球；附近放置两个大球。大球对小球的引力产生微小力矩，使轻杆发生扭转。扭丝越难扭动，转角就越小；已知扭丝的扭转刚度和转角，就能反推出引力大小。</p>
+<div class="cav-formula"><span>F = G M m / d²</span><span>κ = 4π² I / T²</span><span>G = κ θ d² / (2 M m L)</span></div>
+<p>其中 M、m 分别是大球与小球质量，d 是两球球心距，L 是扭秤半臂长；I 是扭秤转动惯量，T 是自由扭转振动周期，κ 是扭转常量，θ 是观测到的平衡转角。两个对称的小球各贡献一个力矩，因此总力矩为 2FL。</p>
+<div class="cav-steps">
+<article class="cav-step"><b>01 · 先校准扭丝</b><p>调整转动惯量 I 与振动周期 T，利用周期测出扭丝的扭转常量 κ。</p></article>
+<article class="cav-step"><b>02 · 观察微弱引力</b><p>改变大球、小球质量和中心距，观察引力如何改变理论扭转角。</p></article>
+<article class="cav-step"><b>03 · 反推出 G</b><p>输入观测转角 θ，利用力矩平衡反算 G，并与参考值比较。</p></article>
+</div>
+</section>
+<div class="cav-layout">
+<section class="cav-card">
+<h2>实验参数 · ADJUST THE APPARATUS</h2>
+<div class="cav-control"><label for="cav-source-mass">大球质量 M <output id="cav-source-value">10.0 kg</output></label><input id="cav-source-mass" type="range" min="2" max="100" step="1" value="10"></div>
+<div class="cav-control"><label for="cav-test-mass">小球质量 m <output id="cav-test-value">0.010 kg</output></label><input id="cav-test-mass" type="range" min="0.002" max="0.1" step="0.001" value="0.01"></div>
+<div class="cav-control"><label for="cav-distance">球心距 d <output id="cav-distance-value">0.200 m</output></label><input id="cav-distance" type="range" min="0.08" max="0.5" step="0.005" value="0.2"></div>
+<div class="cav-control"><label for="cav-arm">扭秤半臂长 L <output id="cav-arm-value">0.150 m</output></label><input id="cav-arm" type="range" min="0.05" max="0.4" step="0.005" value="0.15"></div>
+<div class="cav-control"><label for="cav-inertia">转动惯量 I <output id="cav-inertia-value">2.00e-4 kg·m²</output></label><input id="cav-inertia" type="range" min="0.00005" max="0.001" step="0.00001" value="0.0002"></div>
+<div class="cav-control"><label for="cav-period">自由振动周期 T <output id="cav-period-value">600 s</output></label><input id="cav-period" type="range" min="200" max="1200" step="10" value="600"></div>
+<div class="cav-control"><label for="cav-deflection">观测转角 θ <output id="cav-deflection-value">2.28 mrad</output></label><input id="cav-deflection" type="range" min="0.1" max="10" step="0.01" value="2.28234"></div>
+<button class="cav-reset" id="cav-reset" type="button">恢复默认实验条件</button>
+<div class="cav-facts">
+<div class="cav-fact"><span>单对小球间引力</span><b id="cav-force">—</b></div>
+<div class="cav-fact"><span>总引力力矩</span><b id="cav-torque">—</b></div>
+<div class="cav-fact"><span>扭转常量 κ</span><b id="cav-kappa">—</b></div>
+<div class="cav-fact"><span>理论预测转角</span><b id="cav-predicted">—</b></div>
+<div class="cav-fact"><span>反算万有引力常量 G</span><b id="cav-inferred-g">—</b></div>
+<div class="cav-fact"><span>相对参考值偏差</span><b id="cav-error">—</b></div>
+</div>
+</section>
+<section class="cav-card">
+<h2>扭秤结构 · TORSION BALANCE</h2>
+<div class="cav-visual" id="cav-diagram" aria-label="卡文迪许扭秤结构示意图"></div>
+<p class="cav-insight" id="cav-insight" aria-live="polite">调整参数，观察微小引力如何转化为扭转角。</p>
+</section>
+</div>
+<section class="cav-card" style="margin-top:18px">
+<h2>完成探究 · CHECK YOUR UNDERSTANDING</h2>
+<div class="cav-tasks">
+<article class="cav-task"><b>任务 A · 验证平方反比</b><p>保持其他参数不变，把球心距 d 增大为原来的 2 倍。引力和预测转角分别变成多少？</p></article>
+<article class="cav-task"><b>任务 B · 校准扭秤</b><p>保持转动惯量 I 不变，把振动周期 T 增大为 2 倍。扭转常量 κ 如何变化？</p></article>
+<article class="cav-task"><b>任务 C · 测量 G</b><p>故意把观测转角调高 5%。反算得到的 G 会怎样变化？这说明测量精度为什么重要？</p></article>
+</div>
+<p class="cav-note">模型边界：这是用于理解原理的理想化扭秤模型，假设两组球体对称布置、每个引力方向均与扭秤力臂垂直，且两侧力矩相加为 2FL。真实卡文迪许装置需要考虑球体有限尺寸带来的几何修正、支架与悬丝的非理想性、温度漂移、空气扰动、地面振动和读数误差。本实验不模拟完整实验室光学读数系统，也不把教学模型的数值精度等同于真实测量精度。</p>
+</section>
+</main>
+<script type="module">import { initCavendishWorkspace } from '../../src/workspaces/cavendish.js';const $=id=>document.getElementById(id);initCavendishWorkspace({$});</script>
+</body></html>
