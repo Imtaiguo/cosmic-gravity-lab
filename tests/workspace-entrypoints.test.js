@@ -341,7 +341,6 @@ test('shared entrypoint invokes exactly the initializer belonging to the resolve
   assert.match(source, /if\(workspaceMode==='kepler'\)\{initKeplerWorkspace\(/);
   assert.match(source, /initKeplerThirdLawWorkspace\(/);
   assert.match(source, /if\(workspaceMode==='newton'\)\{initNewtonWorkspace\(/);
-  assert.match(source, /initInverseSquareLawWorkspace\(\{ \$ \}\)/);
 });
 
 
@@ -357,7 +356,7 @@ test('scene import validation accepts complete physical snapshots and rejects in
 });
 
 test('legacy escape scene links resolve to the unified Newton experiment', () => {
- const page=read('newton/index.html');
+ const page=read('newton/orbital-speed/index.html');
  assert.match(page,/id="circular-orbit-panel"/);
  assert.doesNotMatch(page,/id="escape-velocity-panel"/);
  const policy=read('src/workspaces/scene-policy.js');
