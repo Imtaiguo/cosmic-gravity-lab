@@ -121,3 +121,26 @@ test("the first ancient-sky era has a complete independent exhibition and sequen
   assert.match(next, /回到上一时代/);
   assert.match(next, /回到历史长河/);
 });
+
+
+test("the second geocentric exhibition tells the full historical development and has three-way navigation", () => {
+  const secondRoom = new URL("../astronomy-history/eras/geocentric-order/index.html", import.meta.url);
+  const thirdRoom = new URL("../astronomy-history/eras/heliocentric-revolution/index.html", import.meta.url);
+  assert.equal(existsSync(secondRoom), true, "missing second era exhibition");
+  assert.equal(existsSync(thirdRoom), true, "the next-era navigation must not point to a missing page");
+  const page = readFileSync(secondRoom, "utf8");
+  for (const chapter of ["如果每天都是天空在转", "从球形天穹", "行星为什么有时会“倒着走”", "《天文学大成》", "托勒密之后，天文学并没有停止", "一个成功模型的边界"]) {
+    assert.ok(page.includes(chapter), "missing second-era story section: " + chapter);
+  }
+  assert.match(page, /href="\.\.\/first-sky\/"[\s\S]*?回到上一时代/);
+  assert.match(page, /href="\.\.\/heliocentric-revolution\/"[\s\S]*?探索下一时代/);
+  assert.match(page, /href="\.\.\/\.\.\/#timeline"/);
+  assert.match(page, /Islamic Astronomy/);
+  assert.match(page, /Ptolemy’s Planetary Model/);
+  assert.match(page, /geocentric-diagram/);
+  const third = readFileSync(thirdRoom, "utf8");
+  assert.match(third, /回到上一时代/);
+  assert.match(third, /回到历史长河/);
+  assert.match(landing, /href="\.\/eras\/geocentric-order\/" class="era-link"/);
+  assert.match(landing, /href="\.\/eras\/heliocentric-revolution\/" class="era-link"/);
+});
