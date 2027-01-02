@@ -1,44 +1,107 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="时空革命：相对论与膨胀宇宙：宇宙不再只是静止的舞台。时间、空间与引力本身，也成为故事的一部分。">
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第八展厅：时空革命。走进相对论与膨胀宇宙的诞生，了解理论、观测和人物如何共同改变人类的宇宙图景。">
 <title>时空革命：相对论与膨胀宇宙 · 天文学发展史 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.relativity-room .relativity-art{position:relative;min-height:320px;display:grid;place-items:center;overflow:hidden;border:1px solid #9bb4d322;border-radius:20px;background:radial-gradient(ellipse at 50% 48%,#243b59,#101a2c 58%,#080d18)}
+.relativity-room .grid-art{position:absolute;inset:15% 7%;transform:perspective(420px) rotateX(58deg) rotateZ(-18deg);border:1px solid #9fc4e655;background:repeating-linear-gradient(0deg,transparent 0 25px,#8db9dc33 26px 27px),repeating-linear-gradient(90deg,transparent 0 25px,#8db9dc33 26px 27px)}
+.relativity-room .well-art{position:absolute;left:50%;top:49%;width:150px;height:150px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,#f5d9a4 0 3%,#e7b66b44 4% 14%,#0a1220 58%);box-shadow:0 0 32px #e4bd7a55}
+.relativity-room .well-art:before,.relativity-room .well-art:after{content:"";position:absolute;inset:18px;border:1px solid #e6c58b77;border-radius:50%;transform:scaleX(1.7) rotate(-18deg)}
+.relativity-room .well-art:after{inset:36px;transform:scaleX(1.8) rotate(22deg)}
+.relativity-room .hero-caption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#c6d4e6;font-size:10px;letter-spacing:.2em}
+.relativity-room .story-grid,.relativity-room .people-grid,.relativity-room .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.relativity-room .story-card,.relativity-room .person-card,.relativity-room .insight-card,.relativity-room .timeline article{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.relativity-room .story-card small,.relativity-room .person-card small,.relativity-room .insight-card small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+.relativity-room .story-card h3,.relativity-room .person-card h3,.relativity-room .insight-card h3{margin:0 0 8px}
+.relativity-room .story-card p,.relativity-room .person-card p,.relativity-room .insight-card p,.relativity-room .timeline p{margin:0}
+.relativity-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.relativity-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.relativity-room .timeline strong{display:block;color:#e5c58d;margin-bottom:6px}
+.relativity-room .concept-panel{margin:20px 0;padding:20px;border:1px solid #94a3b833;border-radius:16px;background:#0a1221}
+.relativity-room .concept-panel h3{margin:0 0 8px}
+.relativity-room .concept-panel p{margin:8px 0 0;color:#c6d1df;font-size:.94em}
+.relativity-room .redshift-strip{height:46px;border-radius:8px;background:linear-gradient(90deg,#5d286f,#3653a1,#398eae,#5b9b69,#d2b64b,#c77c42,#9c3e38);position:relative;overflow:hidden}
+.relativity-room .redshift-strip:after{content:"";position:absolute;left:25%;top:0;bottom:0;width:3px;background:#080b12;box-shadow:36px 0 #080b12,82px 0 #080b12,144px 0 #080b12}
+.relativity-room .redshift-strip.red:after{left:42%}
+.relativity-room .redshift-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.relativity-room .sources ul{padding-left:22px}.relativity-room .sources li{margin:10px 0}.relativity-room .sources a{overflow-wrap:anywhere}
+@media(max-width:680px){.relativity-room .story-grid,.relativity-room .people-grid,.relativity-room .insight-grid,.relativity-room .timeline,.relativity-room .redshift-pair{grid-template-columns:1fr}.relativity-room .relativity-art{min-height:250px}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room">
-  <a class="person-room-back" href="../../#timeline">← 返回历史长河</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 08 / 10</span>
-      <h1 id="era-title">时空革命：相对论与膨胀宇宙</h1>
-      <span class="person-room-era">20世纪上半叶</span>
-      <p class="person-room-tagline">宇宙不再只是静止的舞台。时间、空间与引力本身，也成为故事的一部分。</p>
-    </div>
-    <div class="era-room-art art-relativity-expanding-universe" aria-hidden="true"><span>✦</span></div>
-  </section>
-  <section class="era-story-section"><span class="section-kicker">CHAPTER 01</span><h2>经典宇宙图景遇到边界</h2><p>牛顿力学在许多尺度上极其成功，但当人们研究高速运动、强引力与宇宙整体时，旧有的绝对时空观开始显露局限。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 02</span><h2>相对论改变引力的含义</h2><p>爱因斯坦的狭义相对论重塑了空间与时间的关系；1915年建立的广义相对论则把引力描述为时空几何。它不仅解释了水星近日点进动等问题，也为研究宇宙整体提供了新的方程。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 03</span><h2>宇宙可能正在演化</h2><p>亚历山大·弗里德曼和乔治·勒梅特等人从广义相对论方程中探索动态宇宙解。与此同时，勒维特的造父变星周光关系帮助建立宇宙距离尺度，哈勃等人的观测揭示了星系距离与退行速度之间的关系。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 04</span><h2>从静态宇宙走向演化宇宙</h2><p>多条理论与观测线索共同推动了膨胀宇宙图景。哈勃—勒梅特定律并非某一个人的孤立发现，而是观测、距离标尺和理论工作的交汇。现代宇宙学由此获得了可检验的历史与尺度。</p></section>
-  <section class="era-source-list"><span class="section-kicker">FURTHER READING · 史料与延伸阅读</span><ul><li><a href="https://science.nasa.gov/missions/hubble/hubble-space-telescope-on-track-for-measuring-the-expansion-rate-of-the-universe/" target="_blank" rel="noreferrer">NASA：测量宇宙膨胀的历史 ↗</a></li><li><a href="https://science.nasa.gov/missions/hubble/hubble-completes-eight-year-effort-to-measure-expanding-universe/" target="_blank" rel="noreferrer">NASA：哈勃与星系距离—速度关系 ↗</a></li></ul></section>
-  <p class="person-room-next">这段历史仍在继续。我们会继续补充原始文献、历史观测资料与互动探索，让每个展厅都成为可以慢慢阅读和亲自验证的地方。</p>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../stellar-astrophysics/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 07 / 10</span><strong>回到上一时代：星光的秘密：天体物理学的诞生</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../space-age-black-holes/"><span class="era-nav-direction">NEXT EXHIBITION · 09 / 10</span><strong>探索下一时代：走出地球：空间时代与黑洞探索</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
-  <p class="person-room-next"><a class="person-room-back" href="../../#people">再去认识推动这些发现的人 →</a></p>
-</main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room ancient-room relativity-room">
+<a class="person-room-back" href="../stellar-astrophysics/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy"><span class="person-room-kicker">PART I · THROUGH THE AGES · 08 / 10</span><p>WHEN SPACE AND TIME BEGAN TO MOVE</p><h1 id="era-title">时空革命：相对论与膨胀宇宙</h1><span class="person-room-era">20世纪上半叶 · 从弯曲时空到演化宇宙</span><p class="person-room-tagline">如果空间不是固定的舞台，时间也不是宇宙统一的钟，那么整个宇宙会是什么模样？</p></div>
+<div class="relativity-art" role="img" aria-label="质量使时空网格产生弯曲的概念示意"><span class="grid-art"></span><span class="well-art"></span><span class="hero-caption">SPACE · TIME · GRAVITY · COSMOS</span></div></section>
+
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · THE OLD STAGE BEGINS TO SHAKE</span><h2>宇宙的舞台，也许并不是永远不变的</h2>
+<p>十九世纪末，牛顿力学仍然是描述日常运动和太阳系轨道的强大工具。麦克斯韦电磁理论却带来了新的问题：光以固定速度传播，这个速度与观察者的运动究竟是什么关系？如果空间和时间像牛顿所设想的那样绝对，不同运动状态的观察者应当如何描述同一束光？</p>
+<p>与此同时，天文学家开始测量恒星光谱、星云距离和天体运动。光谱学告诉人们遥远天体的成分与视向速度，但要理解这些观测背后的宇宙整体，还需要一种新的引力理论。二十世纪初，物理学与天文学在同一个问题上相遇：空间、时间和宇宙本身，是否也会参与变化？</p>
+<div class="note">本展厅有两条彼此交织、但不能混为一谈的主线：相对论重塑时空与引力的物理描述；观测宇宙学则逐渐发现星系距离与红移之间的规律。它们最终共同指向动态宇宙图景。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · SPECIAL RELATIVITY</span><h2>1905年：时间不再是所有人的同一只钟</h2>
+<p>爱因斯坦在1905年发表关于运动物体电动力学的论文，提出狭义相对论。它以相对性原理和真空光速不变为出发点，重新理解空间与时间的测量：不同惯性参考系中的观察者，对同时性、时间间隔和长度的判断可能不同，但物理规律保持一致。</p>
+<p>这并不是说“什么都相对”，更不是说观察者可以任意改变事实。相对论建立了严格的时空关系与可检验的定量预测。时间膨胀、长度收缩和同时性的相对性，都来自同一套运动学结构。</p>
+<div class="concept-panel"><h3>同一段过程，不同运动状态的时钟</h3><div class="story-grid"><article class="story-card"><small>REFERENCE FRAME A</small><h3>相对静止的观察者</h3><p>用自己的钟和尺测量事件，并建立一套时空坐标。</p></article><article class="story-card"><small>REFERENCE FRAME B</small><h3>相对运动的观察者</h3><p>对时间间隔与同时性的测量会不同，但仍遵循同一套物理规律。</p></article></div><p>这是概念说明，并非真实时钟读数或定量实验结果。相对论效应在日常低速条件下极小，但在高速粒子、精密计时和卫星导航中必须认真考虑。</p></div>
+<p>这场革命也不是凭空出现。洛伦兹发展了描述电磁现象的数学变换，庞加莱讨论了相对性原理与同步问题，闵可夫斯基随后以四维时空几何重新表达相对论。爱因斯坦的工作处在一条更广泛的思想与数学发展脉络中。</p>
+<div class="story-grid"><article class="story-card"><small>HENDRIK LORENTZ</small><h3>洛伦兹</h3><p>发展洛伦兹变换和电子理论，为相对论的数学形式提供重要基础。</p></article><article class="story-card"><small>HENRI POINCARÉ</small><h3>庞加莱</h3><p>深入讨论相对性原理、时间同步和电磁理论中的对称性问题。</p></article><article class="story-card"><small>ALBERT EINSTEIN</small><h3>爱因斯坦</h3><p>从基本原理出发重构空间、时间与运动的关系，提出狭义相对论。</p></article><article class="story-card"><small>HERMANN MINKOWSKI</small><h3>闵可夫斯基</h3><p>以四维时空几何表达相对论，让几何结构成为理解物理规律的核心语言。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · GENERAL RELATIVITY</span><h2>1915年：引力不再只是隔空拉扯</h2>
+<p>狭义相对论适用于惯性参考系中的物理规律，却没有把引力纳入完整框架。爱因斯坦从等效原理出发，历经多年探索，于1915年提出广义相对论的场方程，并在1916年发表系统论述。引力不再被简单描述为两个物体之间的瞬时作用，而与物质、能量和时空几何联系起来。</p>
+<p>在广义相对论中，物质与能量影响时空几何；自由落体沿弯曲时空中的自然路径运动。行星轨道、光线偏折和引力造成的时间效应，都可以放进同一理论框架中理解。</p>
+<div class="concept-panel"><h3>时空弯曲的概念模型</h3><div class="relativity-art" style="min-height:190px;border:0"><span class="grid-art"></span><span class="well-art"></span></div><p>网格图只是帮助想象几何弯曲的二维类比。真实时空不是嵌在某个外部空间中的橡胶布，广义相对论描述的是时空自身的几何性质。</p></div>
+<p>广义相对论迅速成为新的引力理论，但理论的优雅并不自动等于被所有人接受。科学家需要寻找能够区分新旧理论的观测证据。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · TESTING THE NEW GRAVITY</span><h2>1919年日食：一次观测，令相对论走进公众视野</h2>
+<p>广义相对论预言，掠过太阳附近的星光会因太阳引力场而发生偏折。平时太阳的强光会淹没附近恒星，日全食则提供了在太阳边缘附近观测背景恒星的机会。英国天文学家亚瑟·爱丁顿参与组织1919年的日食观测，观测队前往普林西比岛和巴西索布拉尔等地。</p>
+<p>观测结果被认为与爱因斯坦的预测相符，新闻报道使爱因斯坦迅速成为国际知名人物。但这次测量受到底片质量、仪器状况和数据处理方法等因素影响，不能把它讲成一次毫无不确定性的终局实验。之后多次日食观测、射电天文学以及更精密的空间测量，逐渐建立了更有力的证据链。</p>
+<div class="note">科学史上的关键区别：1919年日食观测是广义相对论传播史上的重要节点，也提供了支持性证据；它并不是现代意义上一次就排除所有误差与竞争理论的完美测量。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · THE UNIVERSE ENTERS THE EQUATIONS</span><h2>1917年：爱因斯坦把广义相对论用于整个宇宙</h2>
+<p>爱因斯坦很快意识到，广义相对论不仅能描述恒星附近的引力，也可以尝试描述整个宇宙。他在1917年发表宇宙学论文。当时主流宇宙观倾向于认为宇宙整体静态，而在他的模型中，为了得到静态宇宙解，爱因斯坦引入了宇宙学常数。</p>
+<p>荷兰天文学家威廉·德西特也研究了广义相对论的宇宙学解，提出了与爱因斯坦模型不同的宇宙图景。理论方程似乎允许不止一种宇宙结构，问题于是变成：哪一种解能够描述真实宇宙？</p><p>这时，数学家和理论物理学家开始探索宇宙是否可能随时间变化。宇宙不再只是观测者所在的背景，它本身也成为方程所描述的物理对象。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · A DYNAMIC UNIVERSE</span><h2>弗里德曼与勒梅特：方程允许宇宙膨胀</h2>
+<p>1922年，俄罗斯数学家亚历山大·弗里德曼从广义相对论方程中得到动态宇宙解，表明宇宙可以随时间膨胀或收缩，而不必永远静止。他的工作起初没有得到广泛关注，爱因斯坦也曾对其数学推导提出质疑，后来承认这类解在数学上成立。</p>
+<p>1927年，比利时物理学家、天文学家兼神父乔治·勒梅特独立发展动态宇宙模型，并把理论与当时的星系视向速度和距离资料联系起来，推导出后来被称为哈勃定律的线性关系。勒梅特的论文以法文发表于一份传播范围有限的期刊，最初没有引起广泛注意。</p>
+<div class="people-grid"><article class="person-card"><small>ALEXANDER FRIEDMANN · 1888–1925</small><h3>亚历山大·弗里德曼</h3><p>1922年给出动态宇宙的数学解，展示广义相对论允许宇宙膨胀或收缩。他未能活到观测证据广泛建立的年代。</p></article><article class="person-card"><small>GEORGES LEMAÎTRE · 1894–1966</small><h3>乔治·勒梅特</h3><p>把动态宇宙理论与星系红移、距离资料联系起来，在1927年论文中给出膨胀关系的理论与观测估计。</p></article></div>
+<p>这条理论路线与天文观测并不是互相替代的关系。方程说明动态宇宙在理论上可能存在；只有把红移和距离测量联系起来，科学家才有机会判断真实宇宙是否正在演化。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · MEASURING THE DISTANT UNIVERSE</span><h2>先要知道星系有多远，才能知道它们如何运动</h2>
+<p>要建立星系的距离—速度关系，天文学家必须同时拥有两类资料：星系光谱中的红移或视向速度，以及可靠的距离估计。光谱红移的早期测量很大程度上来自洛厄尔天文台的维斯托·斯里弗；而距离尺度的发展，则与造父变星研究密切相关。</p>
+<p>亨丽埃塔·勒维特在研究麦哲伦云中的造父变星时，发现其周期与本征亮度之间存在规律。经过距离标定，这一关系成为重要的宇宙距离尺。1920年，哈洛·沙普利与赫伯·柯蒂斯围绕银河系尺度和旋涡星云性质展开著名辩论；随后，埃德温·哈勃利用造父变星证据确认仙女座等旋涡星云位于银河系之外，改变了人们对宇宙尺度的认识。</p>
+<div class="story-grid"><article class="story-card"><small>HENRIETTA SWAN LEAVITT</small><h3>勒维特：建立距离标尺</h3><p>造父变星的周期—光度关系让天文学家能够估算更遥远天体的距离。</p></article><article class="story-card"><small>VESTO MELVIN SLIPHER</small><h3>斯里弗：测量星系光谱</h3><p>早期系统测量旋涡星云的光谱位移，为后来的星系速度研究提供关键数据。</p></article><article class="story-card"><small>EDWIN HUBBLE</small><h3>哈勃：确认河外星系</h3><p>通过造父变星等证据确认部分旋涡星云是银河系之外的星系，拓展宇宙尺度。</p></article><article class="story-card"><small>MILTON HUMASON</small><h3>哈马森：拓展观测样本</h3><p>与哈勃及其他观测者合作，获取更遥远星系的光谱和距离资料。</p></article></div>
+<p>1929年，哈勃发表星系距离与视向速度之间的经验关系。论文中的距离资料与速度资料来自多位研究者的长期积累；特别是红移测量大量依赖斯里弗等人的工作。勒梅特在1927年已经推导并估算了类似关系。因此，宇宙膨胀的发现不是某一位科学家独自完成的成果，而是理论、距离测量和光谱观测长期交汇的结果。</p>
+<div class="concept-panel"><h3>红移：光谱线向长波长方向移动</h3><div class="redshift-pair"><div><div class="redshift-strip" role="img" aria-label="参考光谱示意"></div><p><strong>实验室参考位置</strong><br>元素谱线的标准波长。</p></div><div><div class="redshift-strip red" role="img" aria-label="红移后光谱线整体向红端移动"></div><p><strong>观测到的红移</strong><br>谱线相对标准位置向长波长方向偏移。</p></div></div>
+<p>对遥远星系而言，宇宙学红移与空间尺度随时间变化有关。它不能简单等同于一辆汽车在静止空间中驶离观察者的普通多普勒效应，尽管在低红移、近似条件下，两者可以建立有用的对应关系。</p></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 07 · SPACE ITSELF EXPANDS</span><h2>膨胀的不是星系在空旷房间里互相逃跑</h2>
+<p>当我们说宇宙膨胀，并不是说星系像碎片一样从某个爆炸中心向静止空间飞散。现代宇宙学的图景是：在足够大的尺度上，空间的尺度因子随宇宙时间演化，星系之间的平均距离随之增加。宇宙没有一个特殊的中心，任何足够大尺度上的观察者都会看到其他遥远星系总体上呈现类似的距离—红移关系。</p>
+<p>引力束缚的系统并不会因此简单地跟着宇宙膨胀：太阳系、银河系以及许多星系团内部的尺度，主要由局部引力和其他相互作用决定。宇宙膨胀描述的是大尺度宇宙的整体演化，不是所有物体、原子和尺子都被均匀拉长。</p>
+<div class="note">概念边界：哈勃—勒梅特定律是观测宇宙学的重要关系；宇宙膨胀是广义相对论宇宙学模型对大尺度时空演化的描述。红移、退行速度与空间尺度变化有关，但不能把它们在所有距离和所有尺度上简单互换。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 08 · A NEW COSMIC PICTURE</span><h2>宇宙有了历史：它可以演化，也留下可检验的线索</h2>
+<p>从狭义相对论到广义相对论，从弗里德曼与勒梅特的理论解，到斯里弗、勒维特、哈勃、哈马森等人的观测，科学家逐渐建立起一个全新的宇宙图景：空间和时间不是外在于宇宙的固定容器，宇宙整体也可能随时间演化。</p>
+<p>这并不意味着二十世纪二十年代人们已经知道了今天的宇宙学全部答案。膨胀宇宙的证据开启了新的研究方向，但宇宙的年龄、组成、早期状态和未来命运仍需要更精密的观测与理论。后来宇宙微波背景、元素丰度和大尺度结构等证据，才逐步建立现代宇宙学的框架。</p>
+<div class="timeline"><article><strong>1905 · 狭义相对论</strong><p>爱因斯坦重新理解时间、空间、同时性与光速。</p></article><article><strong>1915—1916 · 广义相对论</strong><p>引力被纳入时空几何的统一描述。</p></article><article><strong>1917 · 相对论宇宙学</strong><p>爱因斯坦将场方程应用于整个宇宙，并引入宇宙学常数构造静态模型。</p></article><article><strong>1919 · 日食观测</strong><p>爱丁顿参与的观测为太阳引力偏折提供支持性证据，并推动相对论走向公众。</p></article><article><strong>1922 · 弗里德曼解</strong><p>动态宇宙解表明宇宙可以膨胀或收缩。</p></article><article><strong>1923—1924 · 河外星系尺度</strong><p>哈勃利用造父变星证据确认仙女座等天体位于银河系之外。</p></article><article><strong>1927 · 勒梅特论文</strong><p>把动态宇宙模型与星系视向速度、距离资料联系起来。</p></article><article><strong>1929 · 距离—速度关系</strong><p>哈勃发表经验关系，推动膨胀宇宙成为可检验的观测图景。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">EPILOGUE · THE UNIVERSE IS STILL OPEN</span><h2>当宇宙开始膨胀，新的问题也随之诞生</h2>
+<p>如果宇宙正在演化，那么它过去是什么样子？恒星、星系和黑洞如何形成？空间中是否存在我们看不见的物质？极端引力环境又会怎样改变时间与光？</p>
+<p>这些问题把人类带向下一段历史：从地面望远镜走向空间时代，从理论预言走向黑洞与高能宇宙的观测。宇宙不再只是被观看的远方，它成为一部有结构、有演化、也能被不断检验的自然史。</p><blockquote class="ancient-room-quote">我们不只是在宇宙中测量距离。我们开始测量宇宙自身如何改变。</blockquote></section>
+
+<section class="era-source-list sources"><span class="section-kicker">SOURCES & FURTHER READING</span><h2>史料与延伸阅读</h2><p>本展厅将理论发展、观测资料和公众传播分开叙述。尤其是宇宙膨胀的发现，采用多位研究者共同推动的历史脉络。</p><ul>
+<li><a href="https://www.mpg.de/9700434/chronology" target="_blank" rel="noreferrer">Max Planck Society · Milestones of the theory of general relativity ↗</a></li>
+<li><a href="https://history.aip.org/exhibits/cosmology/ideas/expanding.htm" target="_blank" rel="noreferrer">American Institute of Physics · The Expanding Universe ↗</a></li>
+<li><a href="https://www.aps.org/apsnews/2024/05/friedmann-universe-expand-contract" target="_blank" rel="noreferrer">American Physical Society · Friedmann Imagines a Changing Universe ↗</a></li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe" target="_blank" rel="noreferrer">OpenStax Astronomy 2e · The Expanding Universe ↗</a></li>
+<li><a href="https://science.nasa.gov/missions/hubble/hubble-completes-eight-year-effort-to-measure-expanding-universe/" target="_blank" rel="noreferrer">NASA · Hubble and the velocity–distance relation ↗</a></li>
+<li><a href="https://www.esa.int/articles/about-us/directorates/science/relativity-and-the-1919-eclipse" target="_blank" rel="noreferrer">European Space Agency · Relativity and the 1919 eclipse ↗</a></li>
+<li><a href="https://www.pas.va/en/publications/acta/acta24pas/hertog.html" target="_blank" rel="noreferrer">Pontifical Academy of Sciences · The Figure and Legacy of Georges Lemaître ↗</a></li>
+</ul></section>
+
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
+<a class="era-nav-link era-nav-previous" href="../stellar-astrophysics/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 07 / 10</span><strong>回到上一时代：星光的秘密：天体物理学的诞生</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
+<a class="era-nav-link era-nav-next" href="../space-age-black-holes/"><span class="era-nav-direction">NEXT EXHIBITION · 09 / 10</span><strong>探索下一时代：走出地球：空间时代与黑洞探索</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a><a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav>
+</main><footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../../#timeline">回到历史长河 ↑</a></footer></body></html>
