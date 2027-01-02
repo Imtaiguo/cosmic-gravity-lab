@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><meta name="description" content="牛顿引力与轨道动力学实验室：探索逃逸速度、轨道能量与引力运动。"><title>牛顿引力实验室 · Cosmic Gravity Lab</title><link rel="stylesheet" href="../src/styles/design-tokens.css"><link rel="stylesheet" href="../src/styles/main.css"><link rel="stylesheet" href="../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../src/styles/kepler.css"><link rel="stylesheet" href="../src/styles/workspace-guides.css"><link rel="stylesheet" href="../src/styles/workspace-responsive.css"><link rel="stylesheet" href="../src/styles/shared-components.css"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080d18"><meta name="description" content="牛顿引力与轨道动力学实验室：探索万有引力、轨道速度与逃逸运动。"><title>牛顿引力实验室 · Cosmic Gravity Lab</title><link rel="stylesheet" href="../src/styles/design-tokens.css"><link rel="stylesheet" href="../src/styles/main.css"><link rel="stylesheet" href="../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../src/styles/kepler.css"><link rel="stylesheet" href="../src/styles/workspace-guides.css"><link rel="stylesheet" href="../src/styles/workspace-responsive.css"><link rel="stylesheet" href="../src/styles/shared-components.css"></head>
 <body data-default-scene="circular" data-workspace="newton">
 <header class="topbar"><a class="brand" href="../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统">
 <a href="../explore/">自由探索</a>
@@ -39,6 +39,24 @@
 <p class="microcopy">核心关系：v꜀ = √(GM/r)，vₑ = √(2GM/r) = √2 v꜀。在初始速度沿切线、从同一初始距离出发的条件下：低于 v꜀，起点是椭圆轨道远地点；等于 v꜀，形成圆轨道；介于 v꜀ 与 vₑ 之间，起点是椭圆轨道近地点；等于 vₑ，达到抛物线逃逸临界；高于 vₑ，形成双曲线轨道。轨道类型依据初始条件判定，能量判据随模拟实时更新。</p>
 <div class="planet-subhead">探索路线</div>
 <ol class="microcopy"><li>先将速度设为 100%，观察圆轨道。</li><li>降低或提高速度，比较椭圆轨道的远地点与近地点。</li><li>将速度提高到约 141.4%，寻找逃逸临界。</li><li>继续提高速度，观察双曲线轨道与无穷远剩余速度。</li></ol>
+</section>
+<section class="panel-section" id="inverse-square-panel">
+<div class="section-head"><span>万有引力平方反比定律</span><span class="eyebrow">INVERSE-SQUARE LAW</span></div>
+<p class="microcopy">固定两天体质量，改变它们的间距，观察引力如何随距离变化。本实验直接计算牛顿万有引力，不需要运行轨道模拟器。</p>
+<label class="range-row"><span>天体 A 质量 m₁</span><output id="inverse-mass-a-value">1.00 M☉</output><input id="inverse-mass-a" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+<label class="range-row"><span>天体 B 质量 m₂</span><output id="inverse-mass-b-value">1.00 M☉</output><input id="inverse-mass-b" type="range" min="0.1" max="10" step="0.1" value="1"></label>
+<label class="range-row"><span>两天体中心距 r</span><output id="inverse-distance-value">1.00 AU</output><input id="inverse-distance" type="range" min="0.5" max="5" step="0.05" value="1"></label>
+<div class="planet-subhead">实时测量</div><div class="planet-fact-grid">
+<div class="planet-fact"><span>当前引力 F</span><b id="inverse-force">—</b></div>
+<div class="planet-fact"><span>相对 1 AU 的引力</span><b id="inverse-relative-force">—</b></div>
+<div class="planet-fact"><span>距离倍数</span><b id="inverse-distance-factor">—</b></div>
+<div class="planet-fact"><span>理论幂指数</span><b>−2</b></div>
+</div>
+<div class="planet-subhead">引力随距离变化</div>
+<div id="inverse-square-chart" role="img" aria-label="引力与距离的平方反比曲线"></div>
+<p class="microcopy" id="inverse-square-insight">距离变为 2 倍，引力变为 1/4。</p>
+<div class="planet-subhead">动手验证</div>
+<ol class="microcopy"><li>保持质量不变，记录初始引力。</li><li>把距离调成 2 倍、3 倍，观察引力变化。</li><li>尝试改变质量，验证引力与两个质量均成正比。</li></ol>
 </section>
 <section class="panel-section solar-system-only"><div class="section-head"><span>目标跟随</span><span class="eyebrow">TARGET TRACKING</span></div><div id="target-follow-ui"><p class="target-follow-status">选择一个天体即可锁定跟随。</p></div></section><section class="panel-section"><div class="section-head"><span>模拟属性</span><span class="eyebrow">INSPECTOR</span></div><div id="inspector" class="inspector-empty">选择画布中的天体<br>或从左侧列表选择一个对象。</div></section>
 <section class="panel-section"><div class="section-head"><span>显示选项</span><span class="eyebrow">VISUALS</span></div><label class="check-row"><input type="checkbox" id="trail-control" checked><span>显示运动轨迹</span></label><label class="check-row"><input type="checkbox" id="vector-control"><span>显示速度矢量</span></label><label class="check-row"><input type="checkbox" id="gravity-control"><span>显示引力连线</span></label><label class="check-row"><input type="checkbox" id="labels-control" checked><span>显示天体名称</span></label><label class="range-row"><span>轨迹长度</span><output id="trail-value">500</output><input id="trail-length" type="range" min="80" max="1200" step="20" value="500"></label></section>
