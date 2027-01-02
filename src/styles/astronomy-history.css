@@ -547,6 +547,26 @@
   .ptolemy-chapter{margin-top:42px}
   .ptolemy-chapter p{font-size:15px;line-height:1.95}
   .ptolemy-concept-grid{grid-template-columns:1fr}
+  .person-story-navigation{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:14px;
+  margin-top:58px;
+}
+.person-story-navigation .era-nav-link{
+  min-width:0;
+  min-height:104px;
+}
+.person-story-navigation .era-nav-link strong{
+  max-width:calc(100% - 8px);
+  line-height:1.55;
+}
+.person-story-home-card{
+  background:linear-gradient(110deg,rgba(205,169,111,.075),rgba(13,20,32,.78));
+}
+@media(max-width:760px){
+  .ptolemy-chapter{margin-top:42px}
+  .ptolemy-chapter p{font-size:15px;line-height:1.95}
+  .ptolemy-concept-grid{grid-template-columns:1fr}
   .person-story-navigation{grid-template-columns:1fr;margin-top:42px}
-  .person-story-navigation .person-story-home{min-width:0}
 }
