@@ -16,26 +16,26 @@
 .copernicus-story .story-section:last-of-type{border-bottom:0}
 .copernicus-story .story-kicker{color:#d7b979;font:10px var(--font-mono,monospace);letter-spacing:.19em}
 .copernicus-story h2{margin:10px 0 18px;color:#f0e5d2;font:500 clamp(23px,3vw,31px)/1.5 var(--font-serif,Georgia,serif)}
-.copernicus-story p{margin:0 0 15px;color:#b8c2d0;font-size:13px;line-height:2.05}
+.copernicus-story p{margin:0 0 20px;color:#c7d0dc;font-size:18px;line-height:2}
 .copernicus-story strong{color:#e8d6b5;font-weight:600}
-.copernicus-story .story-note{margin:22px 0;padding:18px 21px;border-left:2px solid rgba(226,190,125,.6);background:linear-gradient(90deg,rgba(226,190,125,.08),transparent);color:#c5b99f;font-size:12px;line-height:1.95}
+.copernicus-story .story-note{margin:26px 0;padding:18px 21px;border-left:2px solid rgba(226,190,125,.6);background:linear-gradient(90deg,rgba(226,190,125,.08),transparent);color:#c5b99f;font-size:14px;line-height:1.95}
 .copernicus-story .story-timeline{display:grid;grid-template-columns:92px 1fr;gap:0 18px;margin:24px 0}
 .copernicus-story .story-timeline time{padding:13px 0;color:#d7b979;font:11px var(--font-mono,monospace);border-top:1px solid rgba(205,174,119,.16)}
 .copernicus-story .story-timeline div{padding:11px 0 14px;border-top:1px solid rgba(205,174,119,.16)}
 .copernicus-story .story-timeline b{display:block;margin-bottom:5px;color:#e8dfd0;font-size:13px}
-.copernicus-story .story-timeline p{margin:0;font-size:12px}
+.copernicus-story .story-timeline p{margin:0;font-size:14px;line-height:1.85}
 .copernicus-story .model-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
 .copernicus-story .model-contrast article{padding:17px;border:1px solid rgba(205,174,119,.18);border-radius:8px;background:rgba(15,24,38,.62)}
 .copernicus-story .model-contrast h3{margin:0 0 9px;color:#e8d6b5;font:16px var(--font-serif,Georgia,serif)}
-.copernicus-story .model-contrast p{margin:0;font-size:12px}
-.copernicus-story .source-list{padding-left:18px;color:#aeb9c8;font-size:12px;line-height:2}
+.copernicus-story .model-contrast p{margin:0;font-size:14px;line-height:1.9}
+.copernicus-story .source-list{padding-left:18px;color:#aeb9c8;font-size:14px;line-height:2}
 .copernicus-story .source-list a{color:#d9bd83;text-decoration:underline;text-decoration-color:rgba(217,189,131,.35);text-underline-offset:3px}
 .copernicus-story .source-list li{margin:7px 0}
 .copernicus-story .story-next{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:35px 0 0;padding:22px;border:1px solid rgba(205,174,119,.2);border-radius:9px;background:linear-gradient(120deg,rgba(205,169,111,.08),rgba(13,20,32,.5))}
 .copernicus-story .story-next span{display:block;color:#a99b81;font-size:10px;letter-spacing:.12em}
 .copernicus-story .story-next b{display:block;margin-top:7px;color:#eee2cc;font:18px var(--font-serif,Georgia,serif)}
 .copernicus-story .story-next a{flex:none;color:#d7b979;text-decoration:none;font-size:12px}
-@media(max-width:620px){.copernicus-story{margin-top:30px}.copernicus-story .model-contrast{grid-template-columns:1fr}.copernicus-story .story-timeline{grid-template-columns:75px 1fr;gap:0 12px}.copernicus-story .story-next{align-items:flex-start;flex-direction:column}}
+@media(max-width:620px){.copernicus-story{margin-top:30px}.copernicus-story p{font-size:16px;line-height:1.95}.copernicus-story .model-contrast{grid-template-columns:1fr}.copernicus-story .story-timeline{grid-template-columns:75px 1fr;gap:0 12px}.copernicus-story .story-next{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body class="history-page">
@@ -104,7 +104,21 @@
         <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Copernicus/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics：Nicolaus Copernicus</a> — 求学、观测、雷蒂库斯与印刷过程的补充资料。</li>
       </ul>
     </section>
-    <div class="story-next"><div><span>THE NEXT STAR EXPLORER · III</span><b>第谷·布拉赫：用一生测量天空的人</b></div><a href="../tycho-brahe/">认识下一位星空探索者 ↗</a></div>
+    <nav class="person-story-navigation" aria-label="星空探索者人物导航">
+    <a class="person-story-card person-story-prev" href="../ptolemy/" aria-label="回到上一位星空探索者：托勒密">
+      <span>PREVIOUS EXPLORER · 01</span>
+      <strong>回到上一位星空探索者</strong>
+      <b>托勒密</b>
+      <small>返回上一段人物故事</small>
+      <i aria-hidden="true">←</i>
+    </a>    <a class="person-story-card person-story-next" href="../tycho-brahe/" aria-label="探索下一位星空探索者：第谷·布拉赫">
+      <span>NEXT EXPLORER · 03</span>
+      <strong>探索下一位星空探索者</strong>
+      <b>第谷·布拉赫</b>
+      <small>继续认识下一位改变宇宙观的人</small>
+      <i aria-hidden="true">→</i>
+    </a>
+  </nav><a href="../tycho-brahe/">认识下一位星空探索者 ↗</a></div>
   </div>
 </main>
 <footer class="history-footer"><span>COSMIC GRAVITY LAB · THE HUMAN STORY</span><a href="../../#people">回到人物长廊 ↑</a></footer>
