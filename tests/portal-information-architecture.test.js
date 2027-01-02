@@ -109,8 +109,11 @@ test("homepage groups the six sections into two card-first parts with a cross-cu
   assert.match(html, /id="part-two"/);
   assert.match(html, /class="platform-part-grid platform-part-grid-two"/);
   assert.match(html, /class="platform-part-grid platform-part-grid-three"/);
-  assert.match(html, /class="platform-copilot-band"/);
+  assert.match(html, /class="[^"]*\bplatform-copilot-grid\b[^"]*"/);
   assert.match(platformCss, /\.platform-part-grid-two/);
   assert.match(platformCss, /\.platform-part-grid-three/);
+  assert.match(platformCss, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(platformCss, /border-radius:18px/);
+  assert.match(platformCss, /min-height:250px/);
   assert.doesNotMatch(html, /platform-journey-stage|platform-journey-connector/);
 });

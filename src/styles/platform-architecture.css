@@ -135,3 +135,49 @@
   .platform-copilot-band{grid-template-columns:1fr;gap:16px;margin-top:4px}
   .platform-copilot-card{min-height:115px}
 }
+
+
+/* Homepage cards follow the compact Newton Lab scenario-directory pattern. */
+.platform-part-grid-two,
+.platform-part-grid-three,
+.platform-copilot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.platform-part .platform-directory-card,
+.platform-copilot-grid .platform-directory-card{
+  display:flex;flex-direction:column;min-height:250px;padding:23px;
+  border:1px solid #263b52;border-radius:18px;
+  background:linear-gradient(145deg,#14243a,#0c1524);
+  color:inherit;text-decoration:none;box-shadow:none;backdrop-filter:none;
+  transition:transform .2s,border-color .2s,background .2s
+}
+.platform-part .platform-directory-card:hover,
+.platform-copilot-grid .platform-directory-card:hover{
+  transform:translateY(-4px);border-color:#66c5df;
+  background:linear-gradient(145deg,#192d46,#101d30)
+}
+.platform-part .platform-directory-card>span:first-child,
+.platform-copilot-grid .platform-directory-card>span:first-child{
+  color:#80cde5;font-size:.72rem;letter-spacing:.13em
+}
+.platform-part .platform-directory-card h4,
+.platform-copilot-grid .platform-directory-card h4{
+  margin:20px 0 9px;color:#e4f1fc;font-size:1.2rem;font-weight:600
+}
+.platform-part .platform-directory-card p,
+.platform-copilot-grid .platform-directory-card p{
+  margin:0 0 14px;color:#a9b9cb;font-size:.9rem;line-height:1.75
+}
+.platform-part .platform-directory-card .platform-card-status,
+.platform-copilot-grid .platform-directory-card .platform-card-status{margin-top:auto;margin-bottom:12px}
+.platform-part .platform-directory-card b,
+.platform-copilot-grid .platform-directory-card b{
+  margin-top:auto;padding-top:14px;color:#83d4ec;font-size:.88rem;font-weight:650
+}
+.platform-copilot-section{margin-top:42px}
+@media(max-width:900px){
+ .platform-part-grid-two,.platform-part-grid-three,.platform-copilot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .platform-part-grid-two,.platform-part-grid-three,.platform-copilot-grid{grid-template-columns:1fr}
+ .platform-part .platform-directory-card,.platform-copilot-grid .platform-directory-card{min-height:210px;padding:22px}
+ .platform-copilot-section{margin-top:32px}
+}
