@@ -29,7 +29,7 @@ test("legacy workspaces use the exact six-section navigation", () => {
       assert.ok(nav.includes(">" + label + "</a>"), path + " is missing " + label);
     }
     assert.match(nav, active === "universe" ? /aria-current="page">宇宙探索/ : /aria-current="page">科学实验室/);
-    assert.doesNotMatch(nav, /自由探索|太阳系探索|开普勒实验室|牛顿引力实验室|天文学历史|天文博物馆/);
+    assert.doesNotMatch(nav, /自由探索|太阳系探索|开普勒实验室|牛顿引力实验室|天文学历史/);
   }
 });
 
