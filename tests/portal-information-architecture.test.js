@@ -15,7 +15,8 @@ test("portal presents the six platform sections in the agreed architecture", () 
   for (const href of ["astronomy-history/","universe/","laboratories/","learning/","playground/","copilot/"]) {
     assert.ok(html.includes(`href="${href}"`), `missing section destination: ${href}`);
   }
-  assert.match(html, /PART I/);\n  assert.match(html, /PART II/);
+  assert.match(html, /PART I/);
+  assert.match(html, /PART II/);
 });
 
 test("the six homepage section cards identify their destinations and current status", () => {
