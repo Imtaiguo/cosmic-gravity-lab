@@ -1,44 +1,113 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="走出地球：空间时代与黑洞探索：当观测仪器离开地球大气层，人类开始用全新的眼睛观察宇宙。">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第九展厅：走出地球。追溯空间天文学、X射线观测、黑洞证据与哈勃空间望远镜如何拓展人类的宇宙视野。">
 <title>走出地球：空间时代与黑洞探索 · 天文学发展史 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.space-age-room .space-art{position:relative;min-height:320px;overflow:hidden;display:grid;place-items:center;border:1px solid #9bb4d322;border-radius:20px;background:radial-gradient(ellipse at 50% 48%,#243b59,#101a2c 58%,#080d18)}
+.space-age-room .earth{position:absolute;width:150px;height:150px;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 30%,#b8e1df 0 3%,#377d91 18%,#173c62 56%,#08182d 75%);box-shadow:0 0 42px #5aa8d966}
+.space-age-room .orbit{position:absolute;width:270px;height:105px;border:1px solid #d8c18b88;border-radius:50%;transform:rotate(-24deg)}
+.space-age-room .satellite{position:absolute;width:10px;height:10px;border-radius:50%;background:#f3d79a;box-shadow:0 0 14px #f3d79a;left:calc(50% + 125px);top:calc(50% - 48px)}
+.space-age-room .beam{position:absolute;width:2px;height:155px;left:50%;top:8%;transform:rotate(26deg);background:linear-gradient(#d9c28b99,transparent)}
+.space-age-room .art-caption{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#c6d4e6;font-size:10px;letter-spacing:.2em}
+.space-age-room .story-grid,.space-age-room .people-grid,.space-age-room .insight-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.space-age-room .story-card,.space-age-room .person-card,.space-age-room .insight-card,.space-age-room .timeline article{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.space-age-room .story-card small,.space-age-room .person-card small,.space-age-room .insight-card small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.12em;margin-bottom:8px}
+.space-age-room .story-card h3,.space-age-room .person-card h3,.space-age-room .insight-card h3{margin:0 0 8px}
+.space-age-room .story-card p,.space-age-room .person-card p,.space-age-room .insight-card p,.space-age-room .timeline p{margin:0}
+.space-age-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+.space-age-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.space-age-room .timeline strong{display:block;color:#e5c58d;margin-bottom:6px}
+.space-age-room .concept-panel{margin:20px 0;padding:20px;border:1px solid #94a3b833;border-radius:16px;background:#0a1221}
+.space-age-room .concept-panel h3{margin:0 0 8px}.space-age-room .concept-panel p{margin:8px 0 0;color:#c6d1df;font-size:.94em}
+.space-age-room .spectrum{height:36px;border-radius:8px;background:linear-gradient(90deg,#5b3a91,#315fa5,#398eae,#5b9b69,#d2b64b,#c77c42,#9c3e38)}
+.space-age-room .sources ul{padding-left:22px}.space-age-room .sources li{margin:10px 0}.space-age-room .sources a{overflow-wrap:anywhere}
+@media(max-width:680px){.space-age-room .story-grid,.space-age-room .people-grid,.space-age-room .insight-grid,.space-age-room .timeline{grid-template-columns:1fr}.space-age-room .space-art{min-height:250px}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room">
-  <a class="person-room-back" href="../../#timeline">← 返回历史长河</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 09 / 10</span>
-      <h1 id="era-title">走出地球：空间时代与黑洞探索</h1>
-      <span class="person-room-era">20世纪中后期</span>
-      <p class="person-room-tagline">当观测仪器离开地球大气层，人类开始用全新的眼睛观察宇宙。</p>
-    </div>
-    <div class="era-room-art art-space-age-black-holes" aria-hidden="true"><span>✦</span></div>
-  </section>
-  <section class="era-story-section"><span class="section-kicker">CHAPTER 01</span><h2>地球不再是观测的边界</h2><p>地球大气层吸收或扰动许多波段的电磁辐射。火箭与人造卫星技术发展后，天文学家得以把探测器送入太空，观测紫外线、X射线和伽马射线等地面难以完整接收的信号。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 02</span><h2>黑洞从数学解走向天体候选者</h2><p>广义相对论允许黑洞存在，但它们极难直接观测。X射线双星、活动星系核和恒星运动等证据，让天文学家逐步建立黑洞作为真实天体的观测图景。理论研究也开始把黑洞热力学与量子效应联系起来。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 03</span><h2>空间望远镜拓展宇宙视野</h2><p>哈勃空间望远镜让人类摆脱大气扰动，在可见光、紫外和近红外波段获得深远而清晰的观测。其他空间任务则从X射线、伽马射线和微波背景等不同窗口研究高能宇宙与宇宙早期。</p></section>
-<section class="era-story-section"><span class="section-kicker">CHAPTER 04</span><h2>新的探索方式</h2><p>宇宙不再只通过可见光呈现。多波段空间天文学让黑洞、致密天体、星系形成和宇宙早期过程成为可持续研究的对象。</p></section>
-  <section class="era-source-list"><span class="section-kicker">FURTHER READING · 史料与延伸阅读</span><ul><li><a href="https://science.nasa.gov/mission/hubble/" target="_blank" rel="noreferrer">NASA：哈勃空间望远镜科学 ↗</a></li><li><a href="https://science.nasa.gov/universe/" target="_blank" rel="noreferrer">NASA：宇宙多波段观测 ↗</a></li></ul></section>
-  <p class="person-room-next">这段历史仍在继续。我们会继续补充原始文献、历史观测资料与互动探索，让每个展厅都成为可以慢慢阅读和亲自验证的地方。</p>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../relativity-expanding-universe/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 08 / 10</span><strong>回到上一时代：时空革命：相对论与膨胀宇宙</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../multimessenger-astronomy/"><span class="era-nav-direction">NEXT EXHIBITION · 10 / 10</span><strong>探索下一时代：多信使宇宙：现代天文学</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
-  <p class="person-room-next"><a class="person-room-back" href="../../#people">再去认识推动这些发现的人 →</a></p>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room ancient-room space-age-room">
+<a class="person-room-back" href="../relativity-expanding-universe/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy"><span class="person-room-kicker">PART I · THROUGH THE AGES · 09 / 10</span><p>BEYOND THE ATMOSPHERE · INTO THE DARK</p><h1 id="era-title">走出地球：空间时代与黑洞探索</h1><span class="person-room-era">20世纪中后期 · 从太空观测到黑洞证据</span><p class="person-room-tagline">当观测仪器离开地球大气层，人类开始用全新的眼睛观察宇宙；曾经隐身于方程中的黑洞，也逐渐留下可测量的痕迹。</p></div>
+<div class="space-art" role="img" aria-label="地球、轨道与人造卫星的空间天文学概念示意"><span class="orbit"></span><span class="earth"></span><span class="satellite"></span><span class="beam"></span><span class="art-caption">LEAVE THE GROUND · OPEN NEW WINDOWS</span></div></section>
+
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · A SKY WITH CLOSED WINDOWS</span><h2>我们仰望同一片天空，却并没有看到全部宇宙</h2>
+<p>人类长期依靠地面望远镜观察星空。可地球大气层并不是一扇透明的玻璃窗：它吸收大部分紫外线、X射线和伽马射线，也会让可见光发生闪烁与模糊。某些宇宙信号抵达地球时，已经被大气挡在外面。</p>
+<p>二十世纪中叶，火箭、人造卫星和载人航天技术快速发展。它们最初服务于太空探索与空间技术，但也为天文学打开了新的可能：把探测器送到大气层之上，让仪器直接接收那些地面无法完整观测的信号。</p>
+<div class="note">这一时代不是“人类终于发明了望远镜”，而是观测位置、可接收的波段和仪器技术发生了变化。空间天文学与地面天文学互相补充，并非彼此取代。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · THE SPACE AGE BEGINS</span><h2>从火箭到卫星：把望远镜送出大气层</h2>
+<p>1946年，天文学家莱曼·斯皮策发表关于太空天文台优势的研究设想，指出如果把望远镜放到地球大气层之外，就能避免大气扰动，并观测地面难以接收的波段。这个构想距离真正实现还有数十年，但它为后来大型空间望远镜的发展提供了重要方向。</p>
+<p>1957年，苏联发射第一颗人造地球卫星斯普特尼克1号，太空时代由此开启。1958年，美国发射探索者1号。早期卫星携带的科学仪器并不复杂，却证明了人类能够在轨道上长期运行设备、收集数据并把信息传回地面。</p>
+<p>空间科学与天文学逐渐交汇。火箭可以把仪器短暂送到高空，卫星则能够在轨道上连续观测。天文学家开始把探测器送入太空，研究太阳、地球磁层、宇宙X射线源和高能粒子。</p>
+<div class="timeline"><article><strong>1946 · 太空望远镜设想</strong><p>莱曼·斯皮策系统阐述在大气层之外开展天文观测的科学优势。</p></article><article><strong>1957 · 斯普特尼克1号</strong><p>第一颗人造地球卫星进入轨道，开启人类太空时代。</p></article><article><strong>1958 · 探索者1号</strong><p>美国早期卫星发现范艾伦辐射带，展示轨道科学仪器的价值。</p></article><article><strong>1960年代 · 火箭天文学</strong><p>探空火箭把X射线和紫外探测器送出大气吸收层，开启新的观测窗口。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · X-RAY ASTRONOMY</span><h2>1962年：一枚探空火箭，发现了看不见的X射线天空</h2>
+<p>1962年，里卡尔多·贾科尼、赫伯特·格斯基、弗兰克·保利尼、布鲁诺·罗西等研究者参与的一次探空火箭实验，原本希望探测来自月球的X射线，却意外发现了太阳系之外的强X射线源——天蝎座X-1（Scorpius X-1）。这次发现常被视为非太阳系X射线天文学的开端。</p>
+<p>为什么要把仪器送上火箭？因为地球大气会吸收大部分来自宇宙的X射线。地面望远镜即使再大，也无法直接透过大气看到完整的X射线天空。火箭飞行时间有限，却足以让探测器短暂越过大气层，捕捉到地面无法接收的信号。</p>
+<p>1970年，Uhuru卫星发射，成为第一颗专门用于X射线天文学的卫星。它对X射线天空开展系统巡天，发现大量X射线源，并揭示双星系统中的中子星或黑洞可以从伴星吸积气体，释放强烈X射线。高温星系团气体也成为重要的X射线观测对象。</p>
+<div class="concept-panel"><h3>为什么不同波段需要不同的观测位置？</h3><div class="spectrum" role="img" aria-label="从短波到长波的电磁波颜色示意"></div><div class="story-grid"><article class="story-card"><small>GROUND-BASED WINDOWS</small><h3>地面观测</h3><p>可见光、部分射电波段能够穿过大气窗口，地面大型望远镜仍然发挥不可替代的作用。</p></article><article class="story-card"><small>SPACE-BASED WINDOWS</small><h3>空间观测</h3><p>紫外线、X射线和伽马射线大多被大气吸收，需要火箭、气球高空平台或轨道天文台。</p></article></div><p>示意图只表示观测窗口的概念，并非严格按波长比例绘制。不同波段的具体大气透过率还会随高度、波长和观测条件变化。</p></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · BLACK HOLES BECOME ASTRONOMICAL OBJECTS</span><h2>黑洞：从方程中的可能性，到宇宙中的候选者</h2>
+<p>1916年，卡尔·史瓦西在爱因斯坦场方程发表后不久，求得一个重要的球对称解。后来人们认识到，这类时空几何与黑洞理论密切相关。但数学解的存在，并不意味着天文学家已经找到了真实黑洞。</p>
+<p>1930年代，苏布拉马尼扬·钱德拉塞卡研究白矮星质量极限；1939年，奥本海默与斯奈德分析大质量恒星在广义相对论下的引力坍缩。理论物理逐渐描绘出极端致密天体可能如何形成。此后数十年，黑洞仍然难以确认，因为它本身不发出可以直接逃逸的光。</p>
+<p>转机来自周围环境。若黑洞与普通恒星组成双星系统，它的强引力可能把伴星物质吸引过来。气体在落入前形成高温吸积盘，摩擦、压缩和磁场过程可产生强烈X射线。天文学家因此能够通过周围物质的运动和辐射，寻找黑洞存在的证据。</p>
+<div class="note">我们通常并不是“看见黑洞内部”，而是观测它对周围物质、光线和时空的影响。黑洞的事件视界是因果边界；吸积盘、喷流和恒星轨道则是研究黑洞的重要外部线索。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · CYGNUS X-1 AND THE EVIDENCE</span><h2>天鹅座X-1：看不见的伴星，留下了引力的证据</h2>
+<p>天鹅座X-1在1960年代被识别为强X射线源。后续观测发现，它与一颗大质量蓝色恒星组成双星系统。可见恒星的运动显示，系统中还有一个看不见、质量却很大的致密天体。结合X射线辐射和轨道动力学，天文学家逐渐把它确立为恒星级黑洞的重要候选者。</p>
+<p>1970年代初，Uhuru等X射线观测任务推动了对X射线双星的系统研究；1973年前后，天鹅座X-1的质量与双星运动证据显著加强了黑洞解释。它成为黑洞研究史上的标志性对象，但科学界对单个天体的认识是由多种观测逐步建立的，并非某一次测量突然宣布“发现黑洞”。</p>
+<p>这一研究方式改变了天文学：即使天体本身不可见，也可以通过伴星轨道、光谱、多波段辐射和周围气体的行为，推断它的质量、尺度与物理性质。</p>
+<div class="story-grid"><article class="story-card"><small>WHAT WE OBSERVE</small><h3>可见伴星的轨道</h3><p>恒星光谱中的周期性多普勒位移，揭示它正在绕一个看不见的伴星运动。</p></article><article class="story-card"><small>WHAT WE INFER</small><h3>不可见天体的质量</h3><p>结合轨道周期、速度和系统几何，可估计伴星质量，并检验它是否可能是中子星或黑洞。</p></article><article class="story-card"><small>HIGH-ENERGY CLUE</small><h3>X射线辐射</h3><p>高温吸积气体释放X射线，帮助定位并研究强引力环境。</p></article><article class="story-card"><small>SCIENTIFIC METHOD</small><h3>多条证据相互检验</h3><p>单一信号通常不足以定论；动力学、光谱和高能辐射共同构成证据链。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · SPACE TELESCOPES CHANGE THE VIEW</span><h2>哈勃：把人类的视线安放在大气层之外</h2>
+<p>太空望远镜的构想经历了漫长准备。莱曼·斯皮策早在1946年就论述了空间望远镜的优势，之后工程、探测器和航天技术逐渐成熟。1990年4月24日，哈勃空间望远镜随发现号航天飞机升空，次日进入轨道部署。</p>
+<p>哈勃最初的主镜存在球面像差，导致早期图像不够清晰。1993年的第一次维修任务安装了校正光学系统和新仪器，使望远镜恢复了预期性能。这个过程也成为大型科学工程的经典案例：科学目标、工程设计、故障诊断和在轨维修共同决定了任务成败。</p>
+<p>哈勃在可见光、紫外和近红外波段开展了大量观测，研究恒星诞生与死亡、星系演化、宇宙膨胀和黑洞周围环境。它并不是第一台空间望远镜，也不是所有波段的通用望远镜；它的价值在于长期、稳定、高分辨率的观测，以及与地面和其他空间任务协同工作。</p>
+<div class="timeline"><article><strong>1946 · 斯皮策提出空间望远镜优势</strong><p>理论设想为大型轨道天文台奠定思想基础。</p></article><article><strong>1990 · 哈勃进入轨道</strong><p>大型空间望远镜时代的重要里程碑。</p></article><article><strong>1993 · 首次维修任务</strong><p>安装校正光学系统，解决主镜球面像差问题。</p></article><article><strong>1999 · 钱德拉X射线天文台</strong><p>高角分辨率X射线观测继续揭示高能宇宙。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · BLACK HOLES IN GALAXY CENTERS</span><h2>从恒星级到超大质量：黑洞不只存在于双星系统</h2>
+<p>天文学家逐渐发现，许多星系中心存在极其致密、质量巨大的天体。恒星和气体围绕星系中心的运动、活动星系核释放的巨大能量，以及高分辨率观测到的气体盘，都提示星系核心可能藏着超大质量黑洞。</p>
+<p>1990年代以来，对银河系中心恒星轨道的长期跟踪，显示恒星围绕一个极为致密且不可见的质量集中体运行。后来对恒星S2等轨道的精密测量，进一步支持银河系中心存在约数百万太阳质量的黑洞。这里的关键证据不是黑洞发出的光，而是周围恒星在强引力场中的运动。</p>
+<p>黑洞研究也延伸到理论层面。罗杰·彭罗斯在1965年证明了广义相对论中引力坍缩形成奇点的相关重要结果；斯蒂芬·霍金随后研究黑洞与宇宙学中的奇点问题，并在1970年代提出黑洞辐射理论。雅各布·贝肯斯坦与霍金等人的工作，使黑洞热力学成为连接引力、量子理论和热力学的深刻领域。</p>
+<div class="note">“黑洞蒸发”是理论预言，不等于我们已经在天文观测中直接测得天体黑洞的霍金辐射。对恒星轨道、吸积辐射和黑洞阴影的观测证据，与量子场论中的霍金辐射问题，应当清楚区分。</div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 07 · THE SHADOW OF A BLACK HOLE</span><h2>2019年：人类第一次获得黑洞阴影图像</h2>
+<p>2019年4月10日，事件视界望远镜（Event Horizon Telescope，EHT）合作组公布了星系M87中心超大质量黑洞的首张图像。它不是一台单独的望远镜，而是把分布在全球的毫米波射电望远镜通过甚长基线干涉测量连接起来，形成一个近似地球尺度的虚拟望远镜。</p>
+<p>图像中明亮的环状结构来自黑洞周围炽热气体的辐射，中央较暗区域对应黑洞阴影。强引力会弯曲光线，事件视界附近的光传播路径因此呈现出独特结构。EHT观测到的不是事件视界表面发光，而是周围辐射在强引力时空中的成像结果。</p>
+<p>这项成果依赖全球多地望远镜、精密原子钟、海量数据记录、相关处理和独立成像方法。它是国际合作与长期技术积累的成果，而不是某一台设备或某一个研究者的单独发现。</p>
+<div class="concept-panel"><h3>“黑洞照片”究竟呈现了什么？</h3><div class="space-art" style="min-height:190px;border:0"><span class="earth" style="width:125px;height:125px;background:radial-gradient(circle,#090d15 0 38%,#f1bd70 40% 44%,#9e552c 48%,#101827 68%);box-shadow:0 0 34px #df9d5b66"></span></div><p>这里的圆环是概念示意，不是M87*真实图像。真实EHT图像中的环状发射、中央阴影及其结构，来自对毫米波干涉数据的重建和多种成像方法交叉检验。</p></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 08 · A NEW WAY OF SEEING</span><h2>太空时代留下的，不只是一批望远镜</h2>
+<p>空间天文学让人类获得地面无法接收的电磁波信息；黑洞研究则展示了如何把理论预言转化为观测问题。我们从X射线双星的轨道和辐射，走向星系中心恒星的精密运动，再到EHT重建出的黑洞阴影。每一步都依赖新的仪器、新的分析方法和不同领域研究者的协作。</p>
+<p>与此同时，地面望远镜并未退场。大型光学望远镜、射电阵列、引力波探测器与空间望远镜共同构成现代天文学的观测网络。人类走出地球，不是离开地球上的科学传统，而是把观测能力延伸到更广阔的空间。</p>
+<div class="insight-grid"><article class="insight-card"><small>NEW LOCATION</small><h3>改变观测位置</h3><p>把探测器送出大气层，打开地面无法接收的波段。</p></article><article class="insight-card"><small>NEW MESSENGERS</small><h3>扩展观测窗口</h3><p>从可见光延伸到紫外、X射线和伽马射线等高能信号。</p></article><article class="insight-card"><small>NEW EVIDENCE</small><h3>从间接证据到成像</h3><p>通过轨道、光谱、吸积辐射和黑洞阴影研究极端引力环境。</p></article><article class="insight-card"><small>GLOBAL SCIENCE</small><h3>跨越国界的协作</h3><p>大型空间任务与全球地面阵列都需要长期国际合作。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">HISTORICAL THREAD · 关键人物与团队</span><h2>让宇宙显影的人们</h2>
+<div class="people-grid"><article class="person-card"><small>LYMAN SPITZER</small><h3>莱曼·斯皮策</h3><p>早期系统论证空间望远镜的科学优势，为大型轨道天文台奠定重要思想基础。</p></article><article class="person-card"><small>RICCARDO GIACCONI</small><h3>里卡尔多·贾科尼</h3><p>推动X射线天文学发展，参与发现天蝎座X-1，并推动Uhuru等X射线观测任务。</p></article><article class="person-card"><small>SUBRAHMANYAN CHANDRASEKHAR</small><h3>钱德拉塞卡</h3><p>研究恒星结构与白矮星质量极限，为理解致密天体演化提供关键理论。</p></article><article class="person-card"><small>J. ROBERT OPPENHEIMER</small><h3>奥本海默</h3><p>与哈特兰·斯奈德在1939年研究大质量恒星的引力坍缩。</p></article><article class="person-card"><small>ROGER PENROSE & STEPHEN HAWKING</small><h3>彭罗斯与霍金</h3><p>推动奇点定理、黑洞理论与黑洞热力学发展，拓展广义相对论的深层含义。</p></article><article class="person-card"><small>EVENT HORIZON TELESCOPE COLLABORATION</small><h3>事件视界望远镜合作组</h3><p>把全球射电望远镜连接成地球尺度虚拟望远镜，完成M87*黑洞阴影成像。</p></article></div>
+<p>这些名字背后还有大量工程师、观测者、数据分析者和国际团队。空间时代的科学突破，往往不是孤立英雄的故事，而是理论、仪器、工程与合作共同推进的结果。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">TIMELINE · 时代坐标</span><h2>从第一束X射线信号，到黑洞阴影</h2>
+<div class="timeline"><article><strong>1916 · 史瓦西解</strong><p>广义相对论出现早期重要精确解，为黑洞时空研究提供数学起点。</p></article><article><strong>1939 · 引力坍缩研究</strong><p>奥本海默与斯奈德分析大质量恒星的相对论性坍缩。</p></article><article><strong>1946 · 空间望远镜设想</strong><p>斯皮策阐述在地球大气层之外开展天文观测的优势。</p></article><article><strong>1957 · 太空时代开启</strong><p>斯普特尼克1号进入地球轨道。</p></article><article><strong>1962 · 天蝎座X-1</strong><p>探空火箭发现第一个太阳系外X射线源。</p></article><article><strong>1970 · Uhuru发射</strong><p>第一颗专门用于X射线天文学的卫星开始巡天。</p></article><article><strong>1970年代 · 黑洞候选者</strong><p>X射线双星和轨道动力学为恒星级黑洞提供越来越强的证据。</p></article><article><strong>1990 · 哈勃升空</strong><p>大型空间光学望远镜进入轨道，开启长期高分辨率观测。</p></article><article><strong>1999 · 钱德拉发射</strong><p>高分辨率X射线观测进一步揭示高能宇宙。</p></article><article><strong>2019 · M87*黑洞图像</strong><p>EHT合作组公布首张黑洞阴影图像。</p></article></div></section>
+
+<section class="era-story-section sources"><span class="section-kicker">FURTHER READING · 史料与延伸阅读</span><h2>继续追踪原始任务与观测成果</h2><ul>
+<li><a href="https://www.nasa.gov/universe/50-years-ago-nasas-copernicus-set-the-bar-for-space-astronomy/" target="_blank" rel="noreferrer">NASA：空间X射线天文学的早期发展与Uhuru任务 ↗</a></li>
+<li><a href="https://imagine.gsfc.nasa.gov/science/toolbox/history_xray2.html" target="_blank" rel="noreferrer">NASA Goddard：X射线天文学历史 ↗</a></li>
+<li><a href="https://www.cfa.harvard.edu/facilities-technology/telescopes-instruments/uhuru" target="_blank" rel="noreferrer">哈佛-史密森天体物理中心：Uhuru X射线卫星 ↗</a></li>
+<li><a href="https://science.nasa.gov/mission/hubble/overview/hubble-timeline/hubble-history-timeline-full-text/" target="_blank" rel="noreferrer">NASA：哈勃空间望远镜历史时间线 ↗</a></li>
+<li><a href="https://science.nasa.gov/resource/first-image-of-a-black-hole/" target="_blank" rel="noreferrer">NASA：首张黑洞图像与M87*观测 ↗</a></li>
+<li><a href="https://eventhorizontelescope.org/press-release-april-10-2019-astronomers-capture-first-image-black-hole" target="_blank" rel="noreferrer">事件视界望远镜合作组：2019年M87*首张图像发布 ↗</a></li>
+<li><a href="https://www.nsf.gov/news/astronomers-capture-first-image-black-hole" target="_blank" rel="noreferrer">美国国家科学基金会：黑洞首张图像发布说明 ↗</a></li>
+</ul></section>
+
+<p class="person-room-next">我们已经走出地球，也开始直接研究黑洞周围的极端时空。但宇宙还有更多信使等待被聆听：引力波、中微子和宇宙线，将把我们带入最后一个展厅——多信使宇宙。</p>
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
+<a class="era-nav-link era-nav-previous" href="../relativity-expanding-universe/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 08 / 10</span><strong>回到上一时代：时空革命：相对论与膨胀宇宙</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
+<a class="era-nav-link era-nav-next" href="../multimessenger-astronomy/"><span class="era-nav-direction">NEXT EXHIBITION · 10 / 10</span><strong>探索下一时代：多信使宇宙：现代天文学</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
+<a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav>
+<p class="person-room-next"><a class="person-room-back" href="../../#people">再去认识推动这些发现的人 →</a></p>
 </main>
 <footer class="history-footer"><span>COSMIC GRAVITY LAB · COSMIC HISTORY</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+</body></html>
