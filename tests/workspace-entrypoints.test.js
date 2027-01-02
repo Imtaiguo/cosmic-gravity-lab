@@ -9,6 +9,7 @@ test('platform home links to all three primary workspaces', () => {
   assert.match(home, /href="explore\//);
   assert.match(home, /href="solar-system\//);
   assert.match(home, /href="kepler\//);
+  assert.match(home, /href="newton\//);
 });
 
 test('existing simulator is preserved under the free exploration workspace', () => {
@@ -48,6 +49,7 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.match(page, /id="kepler3-eccentricity"/);
   assert.match(page, /id="kepler3-central-mass"/);
   assert.match(page, /id="kepler3-comparison"/);
+  assert.doesNotMatch(page, /id="escape-velocity-panel"/);
   assert.match(page, /id="kepler-semi-major-input"/);
   assert.match(page, /id="kepler-eccentricity-input"/);
   assert.match(page, /id="kepler-orientation-input"/);
@@ -55,6 +57,17 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.match(page, /id="kepler2-radius"/);
   assert.match(page, /src="\.\.\/src\/main\.js(?:\?[^"]*)?"/);
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
+});
+
+test('Newton workspace exposes the escape experiment independently of Kepler laws', () => {
+  const page = read('newton/index.html');
+  assert.match(page, /data-default-scene="escape"/);
+  assert.match(page, /data-workspace="newton"/);
+  assert.match(page, /id="escape-velocity-panel"/);
+  assert.match(page, /id="escape-central-mass"/);
+  assert.match(page, /id="escape-radius"/);
+  assert.match(page, /id="escape-speed-ratio"/);
+  assert.doesNotMatch(page, /id="kepler-lab-panel"|id="kepler-second-law-panel"|id="kepler-third-law-panel"/);
 });
 
 test('Kepler simulation inspector remains visible and reports selected-body properties without editing the experiment state', () => {
@@ -126,7 +139,8 @@ test('solar-system and Kepler workspaces expose only their own scenes', async ()
   const { getWorkspaceScenes } = await import('../src/workspaces/scene-policy.js');
   const registry = Object.fromEntries(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape'].map(key => [key, { name: key }]));
   assert.deepEqual(getWorkspaceScenes('solar-system', registry).map(([key]) => key), ['solar']);
-  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3', 'escape']);
+  assert.deepEqual(getWorkspaceScenes('kepler', registry).map(([key]) => key), ['kepler', 'kepler2', 'kepler3']);
+  assert.deepEqual(getWorkspaceScenes('newton', registry).map(([key]) => key), ['escape']);
   assert.deepEqual(getWorkspaceScenes('unknown', registry), []);
 });
 
