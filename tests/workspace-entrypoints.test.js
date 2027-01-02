@@ -141,9 +141,10 @@ test('free exploration uses the platform navigation and hides solar-system and K
   const nav = navStart >= 0 && navEnd >= 0 ? explore.slice(navStart, navEnd + 6) : '';
   assert.ok(nav, 'free exploration is missing platform navigation');
   for (const [label, href] of [
-    ['天文博物馆', '../astronomy-history/'],
+    ['历史博物馆', '../astronomy-history/'],
     ['宇宙探索', '../universe/'],
     ['科学实验室', '../laboratories/'],
+    ['知识学习', '../learning/'],
     ['宇宙游乐场', '../playground/'],
     ['Cosmic Copilot', '../copilot/']
   ]) {
