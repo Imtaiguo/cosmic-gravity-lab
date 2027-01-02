@@ -1,5 +1,5 @@
 /** Resolve the active workspace while preserving valid scene-link overrides. */
-const SUPPORTED_SCENES = new Set(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape']);
+const SUPPORTED_SCENES = new Set(['binary', 'three', 'cluster', 'solar', 'kepler', 'kepler2', 'kepler3', 'escape', 'circular']);
 const DEFAULT_SCENE_BY_WORKSPACE = Object.freeze({
   'free-exploration': 'binary',
   'solar-system': 'solar',
@@ -10,7 +10,7 @@ const DEFAULT_SCENE_BY_WORKSPACE = Object.freeze({
 export function resolveWorkspaceContext({ requestedScene = null, declaredWorkspace = null } = {}) {
   const workspaceMode = requestedScene === 'solar'
     ? 'solar-system'
-    : requestedScene === 'escape'
+    : ['escape', 'circular'].includes(requestedScene)
       ? 'newton'
       : ['kepler', 'kepler2', 'kepler3'].includes(requestedScene)
         ? 'kepler'
