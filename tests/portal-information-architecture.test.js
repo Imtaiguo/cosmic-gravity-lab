@@ -41,7 +41,7 @@ test("history is represented as the first independent section of the six-section
   const history = html.indexOf('id="section-history"');
   const universe = html.indexOf('id="section-universe"');
   assert.ok(history >= 0 && universe > history);
-  assert.match(html, /<h3>天文学历史博物馆<\/h3>/);
+  assert.match(html, /<h4>天文学历史博物馆<\/h4>/);
   assert.match(html, /沿着天文学发展的历史长河/);
   assert.match(platformCss, /\.platform-directory-card\s*\{/);
   assert.match(platformCss, /\.platform-directory-grid\s*\{/);
