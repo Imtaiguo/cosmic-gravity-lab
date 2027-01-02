@@ -59,8 +59,17 @@ test('Kepler laboratory opens its own interactive workspace with all three law p
   assert.doesNotMatch(page, /\.\.\/explore\/\?scene=kepler/);
 });
 
-test('Newton workspace presents one unified orbital-speed and escape experiment', () => {
+test('Newton laboratory landing page separates its two independent experiment scenes', () => {
   const page = read('newton/index.html');
+  assert.match(page, /href="\.\/inverse-square\//);
+  assert.match(page, /href="\.\/orbital-speed\//);
+  assert.match(page, /万有引力平方反比定律/);
+  assert.match(page, /轨道速度与逃逸实验/);
+  assert.doesNotMatch(page, /id="inverse-square-panel"|id="circular-orbit-panel"/);
+});
+
+test('Newton orbital-speed scene preserves the existing interactive simulator', () => {
+  const page = read('newton/orbital-speed/index.html');
   assert.match(page, /data-default-scene="circular"/);
   assert.match(page, /data-workspace="newton"/);
   assert.match(page, /id="circular-orbit-panel"/);
@@ -70,8 +79,7 @@ test('Newton workspace presents one unified orbital-speed and escape experiment'
   assert.match(page, /id="circular-speed-ratio"/);
   assert.match(page, /id="circular-escape-ratio-readout"/);
   assert.match(page, /id="circular-energy-state"/);
-  assert.doesNotMatch(page, /id="escape-velocity-panel"/);
-  assert.doesNotMatch(page, /id="kepler-lab-panel"|id="kepler-second-law-panel"|id="kepler-third-law-panel"/);
+  assert.doesNotMatch(page, /id="inverse-square-panel"/);
 });
 
 test('Newton workspace controls initialize one shared set of orbital experiment parameters', async () => {
@@ -311,7 +319,7 @@ test('workspace initializer DOM contracts match the controls present on each pag
     ['solar-system', 'src/workspaces/solar-system.js', 'solar-system/index.html'],
     ['kepler', 'src/workspaces/kepler.js', 'kepler/index.html'],
     ['kepler-third-law', 'src/workspaces/kepler-third-law.js', 'kepler/index.html'],
-    ['newton', 'src/workspaces/newton.js', 'newton/index.html']
+    ['newton', 'src/workspaces/newton.js', 'newton/orbital-speed/index.html']
   ];
 
   for (const [workspace, modulePath, pagePath] of contracts) {
@@ -361,11 +369,12 @@ test('legacy escape scene links resolve to the unified Newton experiment', () =>
 });
 
 
-test('Newton inverse-square experiment is available as a separate theory panel', () => {
-  const page = read('newton/index.html');
-  for (const id of ['inverse-square-panel','inverse-mass-a','inverse-mass-b','inverse-distance','inverse-force','inverse-relative-force','inverse-square-chart']) {
+test('Newton inverse-square investigation has its own standalone page', () => {
+  const page = read('newton/inverse-square/index.html');
+  for (const id of ['inverse-square-panel','inverse-mass-a','inverse-mass-b','inverse-distance','inverse-force','inverse-relative-force','inverse-square-chart','inverse-record-button','inverse-investigation-analysis']) {
     assert.match(page, new RegExp('id="' + id + '"'));
   }
+  assert.match(page, /initInverseSquareLawWorkspace/);
   assert.match(page, /直接计算牛顿万有引力，不需要运行轨道模拟器/);
 });
 
@@ -379,7 +388,9 @@ test('inverse-square force follows mass proportionality and inverse distance squ
   assert.throws(() => calculateInverseSquareForce({ massA: 1, massB: 1, distanceAu: 0 }), RangeError);
 });
 
-test('Newton workspace initializes the independent inverse-square experiment controls', () => {
+test('inverse-square investigation initializes independently of the simulator entrypoint', () => {
   const source = read('src/main.js');
-  assert.match(source, /initInverseSquareLawWorkspace\(\{ \$ \}\)/);
+  const page = read('newton/inverse-square/index.html');
+  assert.doesNotMatch(source, /initInverseSquareLawWorkspace/);
+  assert.match(page, /import \{ initInverseSquareLawWorkspace \}/);
 });
