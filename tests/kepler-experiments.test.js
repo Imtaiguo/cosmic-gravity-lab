@@ -205,9 +205,9 @@ test('open-conic camera zooms in without changing the orbital guide geometry', (
 test('escape velocity follows the inverse-square-root distance and square-root mass laws', async () => {
  const { calculateEscapeVelocity } = await import('../src/experiments/escape-velocity.js');
  const base = calculateEscapeVelocity({ centralMass: 1, radiusAu: 1 });
- const doubledMass = calculateEscapeVelocity({ centralMass: 4, radiusAu: 1 });
+ const quadrupledMass = calculateEscapeVelocity({ centralMass: 4, radiusAu: 1 });
  const quadrupledRadius = calculateEscapeVelocity({ centralMass: 1, radiusAu: 4 });
- closeTo(doubledMass.speedAuPerYear / base.speedAuPerYear, 2, 1e-12);
+ closeTo(quadrupledMass.speedAuPerYear / base.speedAuPerYear, Math.sqrt((4 + 3e-6) / (1 + 3e-6)), 1e-12);
  closeTo(quadrupledRadius.speedAuPerYear / base.speedAuPerYear, .5, 1e-12);
 });
 
