@@ -201,3 +201,30 @@ test('open-conic camera zooms in without changing the orbital guide geometry', (
     assert.equal(guide.points.length, calculateKeplerConicGuide(elements, { maxRadiusFactor: 2 }).points.length);
   }
 });
+
+test('escape velocity follows the inverse-square-root distance and square-root mass laws', async () => {
+ const { calculateEscapeVelocity } = await import('../src/experiments/escape-velocity.js');
+ const base = calculateEscapeVelocity({ centralMass: 1, radiusAu: 1 });
+ const doubledMass = calculateEscapeVelocity({ centralMass: 4, radiusAu: 1 });
+ const quadrupledRadius = calculateEscapeVelocity({ centralMass: 1, radiusAu: 4 });
+ closeTo(doubledMass.speedAuPerYear / base.speedAuPerYear, 2, 1e-12);
+ closeTo(quadrupledRadius.speedAuPerYear / base.speedAuPerYear, .5, 1e-12);
+});
+
+test('escape experiment classifies bound, parabolic and hyperbolic launch speeds', async () => {
+ const { buildEscapeVelocityState, classifyEscapeRegime } = await import('../src/experiments/escape-velocity.js');
+ for (const [ratio, expected] of [[.8, 'bound'], [1, 'parabolic'], [1.2, 'hyperbolic']]) {
+  const state = buildEscapeVelocityState({ speedRatioToEscape: ratio });
+  const elements = calculateKeplerElements(state.bodies, state.G);
+  assert.equal(classifyEscapeRegime(elements.speed / elements.escapeSpeed, 2e-5), expected);
+ }
+});
+
+test('escape experiment preserves the barycentre and rejects invalid parameters', async () => {
+ const { buildEscapeVelocityState } = await import('../src/experiments/escape-velocity.js');
+ const state = buildEscapeVelocityState({ centralMass: 2, radiusAu: 1.5, speedRatioToEscape: .9 });
+ const [star, planet] = state.bodies;
+ closeTo(star.mass * star.x + planet.mass * planet.x, 0, 1e-12);
+ assert.throws(() => buildEscapeVelocityState({ speedRatioToEscape: 0 }), RangeError);
+ assert.throws(() => buildEscapeVelocityState({ radiusAu: 0 }), RangeError);
+});
