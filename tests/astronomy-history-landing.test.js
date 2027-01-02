@@ -179,3 +179,20 @@ test("all ten era rooms follow the sequential previous/next/return navigation ru
     assert.ok(landing.includes('href="./eras/' + slug + '/" class="era-link"'), "missing timeline destination: " + slug);
   }
 });
+
+
+test("the first two historical exhibitions include contextual archival images with attribution", () => {
+  const first = readFileSync(new URL("../astronomy-history/eras/first-sky/index.html", import.meta.url), "utf8");
+  const second = readFileSync(new URL("../astronomy-history/eras/geocentric-order/index.html", import.meta.url), "utf8");
+  for (const [page, assets] of [
+    [first, ["British_Museum%2C_Babylon_Astronomical_Diary", "RPM_%C3%84gypten_159", "Dunhuang_star_map.jpg", "Antikythera-mekanismen.JPG"]],
+    [second, ["Tusi_couple.jpg", "MHS_44141_Astrolabe.jpg", "Maragheh_observatory.JPG"]]
+  ]) {
+    for (const asset of assets) assert.ok(page.includes(asset), "missing historical image: " + asset);
+    assert.ok((page.match(/class="history-evidence-figure"/g) || []).length >= assets.length);
+    assert.ok((page.match(/查看原始图像与授权信息/g) || []).length >= assets.length);
+    assert.ok((page.match(/loading="lazy" decoding="async"/g) || []).length >= assets.length);
+  }
+  assert.match(styles, /\.history-evidence-figure img/);
+  assert.match(styles, /@media\(max-width:700px\)[\s\S]*?\.history-evidence-figure/);
+});
