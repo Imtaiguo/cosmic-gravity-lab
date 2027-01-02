@@ -19,7 +19,6 @@ import { resolveWorkspaceContext } from './workspaces/context.js';
 import { initSolarSystemWorkspace } from './workspaces/solar-system.js';
 import { initKeplerWorkspace } from './workspaces/kepler.js';
 import { initNewtonWorkspace } from './workspaces/newton.js';
-import { initInverseSquareLawWorkspace } from './workspaces/inverse-square-law.js';
 import { initFreeExplorationWorkspace } from './workspaces/explore.js';
 import { buildSolarSystemFromOrbitalElements } from './ephemeris/orbital-elements.js';
 import { mapSolarPosition, SOLAR_BODY_STYLES } from './render/solar-system-2d.js';
@@ -510,7 +509,7 @@ function loadOrbitalScene(date=$('ephemeris-date').value){
 
 if(workspaceMode==='solar-system') initSolarSystemWorkspace({ $, loadOrbitalScene });
 if(workspaceMode==='kepler'){initKeplerWorkspace({ $, refreshKeplerPreview, applyKeplerControls, applyKeplerSecondLawControls, defaultSemiMajorAxisAu: keplerState.firstLaw.semiMajorAxisAu });initKeplerThirdLawWorkspace({ $, applyControls:applyKeplerThirdLawControls });}
-if(workspaceMode==='newton'){initNewtonWorkspace({ $, loadCircularOrbitVelocity, toast });initInverseSquareLawWorkspace({ $ });}
+if(workspaceMode==='newton'){initNewtonWorkspace({ $, loadCircularOrbitVelocity, toast });}
 if(workspaceMode==='free-exploration') initFreeExplorationWorkspace({ $, startStressTest, restoreStressTest, addBodyAt });bindCoreControls({
  $, actions: {
   toggleRun,
