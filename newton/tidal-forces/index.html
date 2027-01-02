@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="独立探究潮汐力、天体自引力与洛希极限，理解行星环与卫星潮汐演化。">
+<title>潮汐力与洛希极限实验 · 牛顿引力实验室</title>
+<link rel="stylesheet" href="../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../src/styles/main.css"><link rel="stylesheet" href="../../src/styles/workspace-navigation.css"><link rel="stylesheet" href="../../src/styles/kepler.css"><link rel="stylesheet" href="../../src/styles/shared-components.css">
+<style>
+body{min-height:100vh;background:#080d18;color:#e8f0fa}.tide-page{width:min(1160px,calc(100% - 32px));margin:34px auto 72px}.tide-back{display:inline-block;color:#8ed5eb;text-decoration:none;margin:8px 0 22px}.tide-intro{max-width:900px;color:#a9b9cb;line-height:1.8}.tide-layout{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.5fr);gap:18px;margin-top:24px}.tide-card{border:1px solid #29435d;border-radius:16px;padding:20px;background:linear-gradient(155deg,rgba(23,43,63,.96),rgba(12,22,36,.98));min-width:0}.tide-card h2{font-size:1rem;margin:0 0 14px;color:#e5f3ff}.tide-controls .range-row{margin:17px 0}.tide-controls .range-row output{float:right;color:#a9dff2;font:600 .8rem var(--mono,monospace)}.tide-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}.tide-fact{padding:12px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.38);min-width:0}.tide-fact span{display:block;color:#8fa8c1;font-size:.72rem}.tide-fact b{display:block;margin-top:6px;font:600 .95rem var(--mono,monospace);overflow-wrap:anywhere;color:#dcecff}.tide-visual svg{display:block;width:100%;height:auto}.tide-visual{display:grid;gap:12px}.tide-insight{padding:13px;border-left:2px solid #72c7e8;background:rgba(54,139,167,.09);color:#c5d9e9;font-size:.83rem;line-height:1.75;margin-top:14px}.tide-explain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}.tide-explain article{padding:13px;border:1px solid #294158;border-radius:10px;background:rgba(4,12,22,.3)}.tide-explain b{color:#dcecff;font-size:.82rem}.tide-explain p{color:#9fb2c7;font-size:.75rem;line-height:1.65;margin:7px 0 0}.tide-note{margin-top:18px;color:#8194aa;font-size:.75rem;line-height:1.75}
+@media(max-width:850px){.tide-layout{grid-template-columns:1fr}}@media(max-width:600px){.tide-card{padding:15px}.tide-explain{grid-template-columns:1fr}.tide-facts{gap:7px}.tide-fact{padding:9px}}
+</style></head>
+<body>
+<header class="topbar"><a class="brand" href="../../"><span class="brand-mark">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><div class="top-actions"><nav class="workspace-nav" aria-label="切换实验系统"><a href="../../explore/">自由探索</a><a href="../../solar-system/">太阳系探索</a><a href="../../kepler/">开普勒实验室</a><a href="../" aria-current="page">牛顿实验室</a><a href="../../astronomy-history/">天文学历史</a></nav></div></header>
+<main class="tide-page">
+<a class="tide-back" href="../">← 返回牛顿实验室 · 选择其他场景</a>
+<h1>潮汐力与洛希极限实验</h1>
+<p class="microcopy">独立探究场景 · 从引力梯度出发，理解潮汐拉伸、卫星结构与行星环的形成条件。</p>
+<p class="tide-intro">引力并不会均匀作用在一个有大小的天体上。卫星靠近中心天体的一侧受到更强的引力，远侧受到较弱的引力。两侧的差异会产生潮汐形变；当潮汐作用足够强时，卫星可能难以保持完整。</p>
+<div class="tide-layout">
+<section class="tide-card tide-controls" aria-label="潮汐实验参数">
+<h2>实验条件 · SYSTEM PARAMETERS</h2>
+<label class="range-row"><span>中心天体质量</span><output id="tide-primary-mass-value">1.0 M⊕</output><input id="tide-primary-mass" type="range" min="0.2" max="20" step="0.1" value="1"></label>
+<label class="range-row"><span>中心天体半径</span><output id="tide-primary-radius-value">1.00 R⊕</output><input id="tide-primary-radius" type="range" min="0.5" max="3" step="0.05" value="1"></label>
+<label class="range-row"><span>卫星平均密度</span><output id="tide-satellite-density-value">3.0 g/cm³</output><input id="tide-satellite-density" type="range" min="0.5" max="8" step="0.1" value="3"></label>
+<label class="range-row"><span>卫星半径</span><output id="tide-satellite-radius-value">100 km</output><input id="tide-satellite-radius" type="range" min="10" max="1000" step="10" value="100"></label>
+<label class="range-row"><span>中心距（中心天体半径）</span><output id="tide-distance-value">3.00 Rₚ</output><input id="tide-distance" type="range" min="1.05" max="10" step="0.01" value="3"></label>
+<div class="tide-facts">
+<div class="tide-fact"><span>近侧差分加速度</span><b id="tide-near-delta">—</b></div>
+<div class="tide-fact"><span>远侧差分加速度</span><b id="tide-far-delta">—</b></div>
+<div class="tide-fact"><span>卫星表面自引力</span><b id="tide-self-gravity">—</b></div>
+<div class="tide-fact"><span>近侧潮汐 / 自引力</span><b id="tide-ratio">—</b></div>
+<div class="tide-fact"><span>流体洛希极限</span><b id="tide-roche-fluid">—</b></div>
+<div class="tide-fact"><span>刚性体洛希估计</span><b id="tide-roche-rigid">—</b></div>
+</div>
+</section>
+<section class="tide-card">
+<h2>潮汐作用 · TIDAL DIFFERENTIAL</h2>
+<div class="tide-visual"><div id="tide-diagram" aria-label="潮汐力示意图"></div><div id="tide-curve" aria-label="潮汐强度随距离变化曲线"></div></div>
+<p class="tide-insight" id="tide-insight" aria-live="polite">调整中心距与天体参数，观察潮汐作用如何变化。</p>
+<div class="tide-explain">
+<article><b>01 · 引力梯度</b><p>近侧比卫星中心受到更强引力，远侧受到更弱引力。相对于卫星中心的差异加速度造成潮汐拉伸。</p></article>
+<article><b>02 · 洛希极限</b><p>经典洛希极限依赖密度比与结构假设。流体卫星与理想刚性卫星的估计边界并不相同。</p></article>
+<article><b>03 · 行星环</b><p>在强潮汐区域，碎片可能难以重新聚集成大型卫星；但行星环的形成还涉及碰撞、迁移与历史演化。</p></article>
+</div>
+<p class="tide-note">模型说明：中心天体和卫星均视为球体，中心天体采用牛顿点质量引力场；显示卫星近侧、远侧相对其中心的差分加速度，并以卫星表面自引力作量级比较。经典流体洛希系数约 2.44，理想刚性体估计系数约 1.26，均乘以 (ρ主 / ρ卫星)^(1/3)。这两个公式是理想化近似，不能单独预测真实卫星何时解体；材料强度、自转、内部结构、轨道偏心率和形状都会影响结果。示意图的形变仅用于视觉解释，不是弹性力学求解。</p>
+</section>
+</div>
+</main>
+<script type="module">import { initTidalForcesWorkspace } from '../../src/workspaces/tidal-forces.js';const $=id=>document.getElementById(id);initTidalForcesWorkspace({$});</script>
+</body></html>
