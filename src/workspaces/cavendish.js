@@ -120,9 +120,76 @@ export function initCavendishWorkspace({ $ }) {
     'cav-test-value','cav-distance-value','cav-arm-value',
     'cav-inertia-value','cav-period-value','cav-deflection-value',
     'cav-force','cav-torque','cav-kappa','cav-predicted',
-    'cav-inferred-g','cav-error','cav-diagram','cav-insight','cav-reset'
+    'cav-inferred-g','cav-error','cav-diagram','cav-insight','cav-reset',
+    'cav-switch-sources','cav-replay','cav-motion-status'
   ];
   if (ids.some(id => !$(id))) return null;
+
+  let sourceSide = 1;
+  let currentVisualAngle = 0;
+  let animationFrame = null;
+  let lastProfile = null;
+
+  const visualAngleFor = profile => Math.min(0.2, Math.max(0.006,
+    Math.abs(profile.predictedDeflectionRad) * 80)) * sourceSide;
+
+  const applySourcePositions = () => {
+    for (const id of ['cav-source-pair', 'cav-force-pair']) {
+      const group = $('cav-diagram').querySelector('#' + id);
+      if (!group) continue;
+      group.style.transformOrigin = '260px 168px';
+      group.style.transition = 'transform 650ms ease';
+      group.style.transform = sourceSide < 0 ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+  };
+
+  const stopAnimation = () => {
+    if (animationFrame !== null) cancelAnimationFrame(animationFrame);
+    animationFrame = null;
+  };
+
+  const animateToEquilibrium = () => {
+    if (!lastProfile) return;
+    stopAnimation();
+    const reducedMotion = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const target = visualAngleFor(lastProfile);
+    if (reducedMotion) {
+      currentVisualAngle = target;
+      const arm = $('cav-diagram').querySelector('#cav-arm-moving');
+      if (arm) arm.setAttribute('transform', 'rotate(' +
+        (currentVisualAngle * 180 / Math.PI).toFixed(4) + ' 260 168)');
+      $('cav-motion-status').textContent = '已到达新的平衡位置（系统减少动态效果）';
+      return;
+    }
+    const startAngle = currentVisualAngle;
+    const startTime = performance.now();
+    const durationMs = 9000;
+    $('cav-motion-status').textContent = '扭秤正在振荡，演示时间已加速……';
+    const frame = now => {
+      const elapsedMs = Math.min(durationMs, now - startTime);
+      const simulatedSeconds = elapsedMs / 1000 *
+        (lastProfile.oscillationPeriodS / 3);
+      currentVisualAngle = calculateDampedTorsionAngle({
+        initialAngleRad: startAngle,
+        targetAngleRad: target,
+        timeSeconds: simulatedSeconds,
+        oscillationPeriodS: lastProfile.oscillationPeriodS,
+        dampingRatio: 0.18
+      });
+      const arm = $('cav-diagram').querySelector('#cav-arm-moving');
+      if (arm) arm.setAttribute('transform', 'rotate(' +
+        (currentVisualAngle * 180 / Math.PI).toFixed(4) + ' 260 168)');
+      if (elapsedMs < durationMs) {
+        animationFrame = requestAnimationFrame(frame);
+      } else {
+        currentVisualAngle = target;
+        animationFrame = null;
+        $('cav-motion-status').textContent = '扭秤已逐渐稳定在新的平衡位置';
+      }
+    };
+    animationFrame = requestAnimationFrame(frame);
+  };
 
   const update = () => {
     try {
@@ -149,7 +216,11 @@ export function initCavendishWorkspace({ $ }) {
       $('cav-inferred-g').textContent = profile.inferredG.toExponential(5) + ' N·m²/kg²';
       $('cav-error').textContent = (profile.relativeErrorPercent > 0 ? '+' : '') +
         profile.relativeErrorPercent.toFixed(2) + '%';
-      $('cav-diagram').innerHTML = renderCavendishDiagram(profile);
+      lastProfile = profile;
+      $('cav-diagram').innerHTML = renderCavendishDiagram(profile, {
+        sourceSide, visualAngleRad: currentVisualAngle
+      });
+      applySourcePositions();
       const difference = Math.abs(profile.relativeErrorPercent);
       $('cav-insight').textContent = difference < 0.5
         ? '当前观测角与理想模型预测非常接近。你已经从微小扭转中反推出 G；这正是卡文迪许实验的核心思想。'
@@ -163,7 +234,19 @@ export function initCavendishWorkspace({ $ }) {
 
   const controls = ['cav-source-mass','cav-test-mass','cav-distance','cav-arm',
     'cav-inertia','cav-period','cav-deflection'];
-  for (const id of controls) $(id).addEventListener('input', update);
+  for (const id of controls) $(id).addEventListener('input', () => {
+    update();
+    if (id !== 'cav-deflection') animateToEquilibrium();
+  });
+  $('cav-switch-sources').addEventListener('click', () => {
+    sourceSide *= -1;
+    applySourcePositions();
+    $('cav-motion-status').textContent = sourceSide < 0
+      ? '大球已换到另一侧，引力力矩方向反转。'
+      : '大球已回到初始位置，引力力矩方向反转。';
+    animateToEquilibrium();
+  });
+  $('cav-replay').addEventListener('click', animateToEquilibrium);
   $('cav-reset').addEventListener('click', () => {
     const defaults = {
       'cav-source-mass':'10','cav-test-mass':'0.01','cav-distance':'0.2',
@@ -171,8 +254,12 @@ export function initCavendishWorkspace({ $ }) {
       'cav-deflection':'2.28234'
     };
     for (const [id, value] of Object.entries(defaults)) $(id).value = value;
+    sourceSide = 1;
+    currentVisualAngle = 0;
+    stopAnimation();
     update();
+    $('cav-motion-status').textContent = '已恢复初始位置与默认实验参数';
   });
   update();
-  return { update };
+  return { update, animateToEquilibrium, stopAnimation };
 }
