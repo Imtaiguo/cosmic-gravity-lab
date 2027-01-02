@@ -27,8 +27,9 @@ test("the six homepage section cards identify their destinations and current sta
     ["section-copilot", "copilot/", "规划中"]
   ];
   for (const [id, href, status] of cards) {
-    const start = html.indexOf(`id="${id}"`);
-    assert.ok(start >= 0, `missing ${id}`);
+    const idPosition = html.indexOf(`id="${id}"`);
+    assert.ok(idPosition >= 0, `missing ${id}`);
+    const start = html.lastIndexOf('<a class="platform-directory-card"', idPosition);
     const card = html.slice(start, html.indexOf("</a>", start));
     assert.ok(card.includes(`href="${href}"`), `${id} has the wrong destination`);
     assert.ok(card.includes(status), `${id} has no current status`);
