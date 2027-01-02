@@ -250,7 +250,9 @@ test('active FPS pointerdown never creates an orbit-rotate drag, even without Po
 
 test('main keeps the solar-system FPS entry active through view switching and view resets', () => {
   const source = readFileSync('src/main.js', 'utf8');
-  assert.match(source, /freeCamera:actions\.enterFreeCamera/);
+  assert.match(source, /enterFreeCamera:\(\)=>enterFreeCamera\(\)/);
+  const controls = readFileSync('src/ui/view-mode-controls.js', 'utf8');
+  assert.match(controls, /\$\('free-camera'\)\.onclick = actions\.enterFreeCamera/);
   assert.match(source, /if\(sceneRuntime\.activeScene==='solar'\)enterFreeCamera\(\)/);
   assert.match(source, /function loadOrbitalScene[\s\S]*?enterFreeCamera\(\)/);
   assert.match(source, /function resetFreeFlightPose\(/);
