@@ -1,42 +1,107 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<meta name="description" content="伽利略与望远镜展厅正在整理史料。">
-<title>伽利略与望远镜 · 即将开放 · Cosmic Gravity Lab</title>
-<link rel="stylesheet" href="../../../src/styles/design-tokens.css">
-<link rel="stylesheet" href="../../../src/styles/shared-components.css">
-<link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d18">
+<meta name="description" content="第四展厅：伽利略与望远镜。探索月球地貌、木星卫星、金星盈亏与太阳黑子，理解望远镜观测如何改变早期现代天文学。">
+<title>伽利略与望远镜 · 天文学发展史 · Cosmic Gravity Lab</title>
+<link rel="stylesheet" href="../../../src/styles/design-tokens.css"><link rel="stylesheet" href="../../../src/styles/shared-components.css"><link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.galileo-room .hero-art{position:relative;min-height:300px;display:grid;place-items:center;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 50%,#263a5c,#101a2c 48%,#080d18)}
+.galileo-room .hero-art:before{content:"";width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9dce0,#8b9aae 48%,#45536a 75%,#1a2638);box-shadow:0 0 55px #9fb8d633}
+.galileo-room .hero-art:after{content:"";position:absolute;width:280px;height:1px;background:linear-gradient(90deg,transparent,#d6bd8a,transparent);transform:rotate(-24deg);box-shadow:0 0 18px #d6bd8a88}
+.galileo-room .hero-art span{position:absolute;right:18px;bottom:16px;color:#c4cfdf;font-size:10px;letter-spacing:.2em;text-align:right}
+.galileo-room .observation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.galileo-room .observation{padding:18px;border:1px solid #94a3b833;border-radius:15px;background:#0d162b88}
+.galileo-room .observation small{display:block;color:#d8b77e;font-size:11px;letter-spacing:.15em;margin-bottom:8px}
+.galileo-room .observation h3{margin:0 0 8px}.galileo-room .observation p{margin:0}
+.galileo-room .mini-diagram{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;margin:8px 0 14px;border-radius:10px;background:radial-gradient(circle,#1b2b45,#0a1221)}
+.galileo-room .moon{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4e5df,#a8b2be 65%,#65748b);box-shadow:0 0 24px #c7d4e533}
+.galileo-room .jupiter{width:56px;height:56px;border-radius:50%;background:repeating-linear-gradient(0deg,#d5bd9b 0 7px,#9a8068 8px 12px,#e4d4b7 13px 18px)}
+.galileo-room .dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e7d9bd;box-shadow:0 0 8px #e7d9bd88}
+.galileo-room .d1{transform:translate(-65px,-25px)}.galileo-room .d2{transform:translate(65px,-10px)}.galileo-room .d3{transform:translate(-72px,25px)}.galileo-room .d4{transform:translate(48px,42px)}
+.galileo-room .venus{width:66px;height:66px;border-radius:50%;background:linear-gradient(90deg,#d5c39e 0 48%,#19243a 49% 100%);box-shadow:0 0 20px #d9c18c55}
+.galileo-room .sun{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#f4d68e,#c88e43);box-shadow:0 0 24px #eab65a66;position:relative}
+.galileo-room .sun:after{content:"";position:absolute;left:24px;top:28px;width:9px;height:7px;border-radius:50%;background:#5d3927;box-shadow:18px -12px 0 -1px #5d3927,-8px 18px 0 -2px #5d3927}
+.galileo-room .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.galileo-room .timeline article{padding:15px;border:1px solid #94a3b833;border-radius:13px;background:#0d162b77}
+.galileo-room .timeline strong{display:block;color:#e5c58d;margin-bottom:5px}.galileo-room .timeline p{margin:0}
+.galileo-room .note{padding:16px 18px;border-left:3px solid #c9a66b;background:#c9a66b12;border-radius:0 12px 12px 0}
+@media(max-width:680px){.galileo-room .observation-grid,.galileo-room .timeline{grid-template-columns:1fr}.galileo-room .hero-art{min-height:240px}}
+</style></head>
 <body class="history-page">
-<header class="history-nav">
-  <a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a>
-  <nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav>
-</header>
-<main class="person-room era-room ancient-room">
-  <a class="person-room-back" href="../heliocentric-revolution/">← 回到上一时代</a>
-  <section class="person-room-cover era-room-cover">
-    <div class="person-room-copy">
-      <span class="person-room-kicker">PART I · THROUGH THE AGES · 04 / 10</span>
-      <h1>伽利略与望远镜</h1>
-      <span class="person-room-era">17世纪初</span>
-      <p class="person-room-tagline">当望远镜第一次指向天空，月球表面的山谷、木星身旁的卫星，以及金星的盈亏，为旧有宇宙图景带来了新的观测证据。</p>
-    </div>
-    <div class="era-room-art" aria-hidden="true">✧</div>
-  </section>
-  <section class="era-story-section">
-    <span class="section-kicker">THE NEXT CHAPTER IS IN PREPARATION</span>
-    <h2>下一段故事，正在整理史料</h2>
-    <p>这一展厅正在整理历史文献、原始观测与现代研究。正式开放时，我们会交代当时的问题从何而来、关键人物如何工作、证据怎样改变旧模型，以及这一时代留下了什么新的宇宙图景。</p>
-  </section>
-  <nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
-    <a class="era-nav-link era-nav-previous" href="../heliocentric-revolution/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 03 / 10</span><strong>回到上一时代：哥白尼与日心说革命</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
-    <a class="era-nav-link era-nav-next" href="../kepler-orbits/"><span class="era-nav-direction">NEXT EXHIBITION · 05 / 10</span><strong>探索下一时代：开普勒与行星运动</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
-    <a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a>
-  </nav>
-</main>
-<footer class="history-footer"><span>COSMIC GRAVITY LAB · 伽利略与望远镜</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
-</body>
-</html>
+<header class="history-nav"><a class="history-brand" href="../../../"><span class="brand-symbol">✦</span><span><b>COSMIC GRAVITY LAB</b><small>宇宙引力实验室</small></span></a><nav aria-label="平台导航"><a href="../../../">平台首页</a><a href="../../">天文学历史</a><a href="../../#timeline" aria-current="page">历史长河</a><a href="../../#people">群星之间</a></nav></header>
+<main class="person-room era-room ancient-room galileo-room">
+<a class="person-room-back" href="../heliocentric-revolution/">← 回到上一时代</a>
+<section class="person-room-cover era-room-cover"><div class="person-room-copy"><span class="person-room-kicker">PART I · THROUGH THE AGES · 04 / 10</span><p>THE TELESCOPE OPENS THE HEAVENS</p><h1>伽利略与望远镜</h1><span class="person-room-era">17世纪初 · 让天空成为可以检验的对象</span><p class="person-room-tagline">当望远镜第一次被认真地指向天空，月球不再完美光滑，木星身旁出现了绕行的卫星，金星呈现出完整的盈亏变化。天空开始向人类展示：它可能与古人想象的并不一样。</p></div><div class="hero-art" role="img" aria-label="月球表面概念图，象征望远镜带来的新观测"><span>A NEW WINDOW<br>TO THE UNIVERSE</span></div></section>
+
+<section class="era-story-section"><span class="section-kicker">PROLOGUE · 从地面仰望到主动观测</span><h2>如果眼睛看不清天空，我们能不能造一双新的眼睛？</h2>
+<p>哥白尼把地球从宇宙静止中心的位置移开，为行星运动提出了新的整体图景。但日心说仍然面对许多难题：地球运动没有直接的日常感觉，恒星视差也尚未被测出；新的宇宙模型需要更多能够区分不同解释的证据。</p>
+<p>十七世纪初，一种新型光学仪器开始改变人们观察远方的方式。望远镜并不是伽利略凭空发明的。1608年前后，低地国家出现了能够放大远处物体的望远镜消息；相关技术很快传到欧洲各地。伽利略听闻这种仪器后，依据光学原理改进设计，制造出放大能力更强、适合天文观测的望远镜。</p>
+<p>这场变化的关键不只是仪器变得更强，而是观测者开始把它当作研究天空的工具：反复观察、记录位置、比较明暗和形状，再把结果公开给其他人检验。天空不再只是哲学推演的对象，也成为可以通过仪器观察和争论的自然世界。</section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 01 · BUILDING A NEW INSTRUMENT</span><h2>伽利略改进了望远镜，也改变了它的用途</h2>
+<p>伽利略（1564—1642）出生于比萨，曾在比萨和帕多瓦从事数学教学与研究。他熟悉数学、力学和光学问题。得知望远镜的消息后，他很快制造出自己的版本，并不断改进镜片与结构。1609年，他开始将望远镜用于系统的天文观测。</p>
+<p>当时的望远镜视场狭窄，成像存在色差和模糊，观测并不像今天透过天文望远镜那样清晰。伽利略需要调整仪器、选择观测时机，并连续多晚追踪同一目标。正是这些细致的重复观察，让微弱的光点和难以察觉的变化变得有意义。</p>
+<p>伽利略并非当时唯一仰望天空的望远镜观察者。英国的托马斯·哈里奥特等人也进行过早期月面观测；太阳黑子和木星卫星的研究同样有其他观察者参与。伽利略的突出之处，在于他迅速把一系列观测整理、解释并出版，使它们进入欧洲学术界的广泛讨论。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 02 · THE MOON IS NOT PERFECT</span><h2>月球表面并不光滑：天空与地面没有想象中那么不同</h2>
+<p>在传统亚里士多德宇宙观中，月下世界充满变化与生成，而月球以上的天界被认为更接近完美、永恒和光滑的球体。望远镜却让月球边缘出现了不规则的明暗轮廓，明暗交界线附近还有许多亮点和阴影。</p>
+<p>伽利略比较不同月相下的光影变化，推断月球表面存在山脉、谷地和凹凸地形。阳光斜照时，山峰会先被照亮，周围仍处于阴影中的区域便显出明暗差异。月球不再是一颗表面完美光滑的天体，而呈现出与地球地貌相似的复杂性。</p>
+<p>这项观测本身并不能证明地球绕太阳运行，却动摇了天界与地面截然不同的传统划分。如果月球也有山谷，那么天空中的天体可能并不遵循一套与地面完全不同的自然秩序。</p>
+<div class="observation-grid"><article class="observation"><small>OBSERVATION 01 · THE MOON</small><h3>明暗交界线揭示地形</h3><div class="mini-diagram"><span class="moon"></span></div><p>月面阴影随太阳照明角度变化。通过比较不同夜晚的明暗边界，可以推断月球表面存在山峰与凹地。</p></article><article class="observation"><small>WHAT CHANGED?</small><h3>天界不再是完美无瑕的领域</h3><p>月球地貌让“天上永恒完美、地上不断变化”的传统区分变得难以维持，为理解天地具有共同自然性质打开了空间。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 03 · JUPITER'S COMPANIONS</span><h2>木星身边的四颗小星：并非所有天体都绕着地球转</h2>
+<p>1609年末至1610年初，伽利略将望远镜对准木星。他注意到木星附近有几颗明亮的小点，起初以为它们是背景恒星。连续观测后，他发现这些光点相对于木星的位置不断变化，却始终伴随木星一起移动。</p>
+<p>他逐渐确认，这些并不是普通恒星，而是围绕木星运行的四颗卫星。今天它们被称为木卫一、木卫二、木卫三和木卫四，也就是艾奥、欧罗巴、盖尼米德和卡利斯托。伽利略最初称它们为“美第奇星”，以纪念他的赞助者美第奇家族。</p>
+<p>这项发现带来一个直接的挑战：地球并不是唯一拥有绕行天体的中心。至少在木星这个系统里，卫星围绕木星运行，而木星本身又在天空中运动。一个天体拥有自己的“伴随者”，并不意味着它必须位于宇宙中心。</p>
+<div class="observation-grid"><article class="observation"><small>OBSERVATION 02 · JUPITER</small><h3>木星与四颗伽利略卫星</h3><div class="mini-diagram"><span class="jupiter"></span><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><i class="dot d4"></i></div><p>连续数夜记录光点相对木星的位置，才看出它们在木星两侧来回变化，构成一个独立的卫星系统。</p></article><article class="observation"><small>WHY IT MATTERED</small><h3>地球不是所有运动的唯一中心</h3><p>木星卫星并不单独证明日心说，但它直接反驳了“所有天体都必须绕地球运行”的简单主张，也让多中心的天体系统成为可见事实。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 04 · THE PHASES OF VENUS</span><h2>金星的盈亏：一项真正区分宇宙模型的观测</h2>
+<p>金星有时像一弯细月，有时呈现半圆形，某些时刻又接近圆面。伽利略在1610年观察到金星具有完整的相位变化。这是一个关键证据，因为它表明金星会在某些位置运行到太阳的另一侧，从地球上看才能出现接近满圆的形状。</p>
+<p>这一结果与托勒密式的传统地心模型不相容：在该模型的典型结构中，金星始终位于地球与太阳之间，无法呈现完整的盈亏变化。金星相位因此强烈支持金星绕太阳运行。</p>
+<p>但必须谨慎：金星相位并不能单独证明地球也绕太阳运行。第谷·布拉赫提出的地球静止体系，同样允许金星和其他行星绕太阳运行，而太阳再绕地球运行。因此，这项观测排除了特定的传统地心模型，却不能单独在哥白尼体系和第谷体系之间作出最终裁决。</p>
+<div class="observation-grid"><article class="observation"><small>OBSERVATION 03 · VENUS</small><h3>金星呈现不同照明相位</h3><div class="mini-diagram"><span class="venus"></span></div><p>金星的可见亮面比例随它相对于地球和太阳的位置变化，从细弯月形到接近圆面。</p></article><article class="observation"><small>MODEL TEST</small><h3>排除一种地心结构，但不是全部</h3><p>金星相位与托勒密式金星轨道安排冲突；然而第谷体系也能解释它，因此观测证据必须与其他现象共同判断。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 05 · SUNSPOTS AND THE CHANGING HEAVENS</span><h2>太阳黑子：太阳也会变化</h2>
+<p>伽利略通过望远镜观察太阳表面的暗斑，并追踪它们随时间在太阳圆面上的位置变化。他由此讨论太阳自转和太阳表面的变化。太阳并不是一颗永远无瑕、绝对不变的光滑球体。</p>
+<p>太阳黑子的观测并非伽利略一人的独立发现。托马斯·哈里奥特、约翰内斯·法布里修斯、克里斯托夫·沙伊纳等人也在相近时期观察或发表了相关记录；中国天文学传统中更早已有肉眼太阳黑子的历史记录。伽利略与沙伊纳后来还围绕黑子的性质和发现优先权展开争论。</p>
+<p>对当时的宇宙观而言，重要的不只是黑子由谁最先看到，而是太阳表面存在可观察的变化。天界并非完全静止、永恒不变的理想领域，这一认识与月球地貌、木星卫星一起，逐渐削弱了天地之间的绝对鸿沟。</p>
+<div class="observation-grid"><article class="observation"><small>OBSERVATION 04 · THE SUN</small><h3>暗斑随太阳表面移动</h3><div class="mini-diagram"><span class="sun"></span></div><p>持续追踪暗斑的位置变化，可以研究太阳自转，也显示太阳表面并非完美无瑕。</p></article><article class="observation"><small>HISTORICAL CAUTION</small><h3>观测优先权并非单人故事</h3><p>多位欧洲观察者几乎同时记录太阳黑子；更早的中国史料也记载过肉眼可见的太阳黑子。历史应区分首次观测、首次解释与公开发表。</p></article></div></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 06 · A BOOK THAT INVITED OTHERS TO LOOK</span><h2>《星际信使》：把望远镜中的新世界带给所有人</h2>
+<p>1610年3月，伽利略在威尼斯出版《星际信使》（Sidereus Nuncius）。这本篇幅不长的小册子介绍了月球表面、银河由大量恒星组成，以及木星四颗卫星等观测结果。它迅速引起欧洲学术界的关注。</p>
+<p>《星际信使》的力量来自它把观察、图像、记录和解释放在一起，并邀请其他天文学家用足够好的望远镜重复观测。它也让伽利略获得了更广泛的声望，并帮助他与美第奇家族建立更紧密的联系。他将木星卫星命名为“美第奇星”，既是科学命名，也是当时知识生产离不开赞助制度的体现。</p>
+<p>科学发现从来不只发生在观察者的眼睛里。仪器需要制造，观测需要时间，记录需要传播，结果还要接受同行的重复与质疑。望远镜带来的新宇宙，正是在这样的公共讨论中逐渐建立起来。</p>
+<p class="note">《星际信使》出版于1610年。伽利略后来继续研究金星相位、太阳黑子和潮汐等问题；其中潮汐理论并不是正确的地球公转证据，不能把他的每一项解释都视为最终答案。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">CHAPTER 07 · EVIDENCE, DEBATE AND THE CHURCH</span><h2>观测改变了争论，却没有让争论立即结束</h2>
+<p>伽利略的望远镜观测为哥白尼体系提供了有力支持，但并没有一次性证明地球绕太阳运行。木星卫星说明存在绕地球以外天体运行的系统；月球地貌和太阳黑子挑战天界完美不变的观念；金星相位排除了托勒密式金星模型，却仍与第谷体系相容。真正的科学判断，需要把不同证据放在一起比较。</p>
+<p>围绕日心说的争论也发生在复杂的宗教、哲学和政治环境中。1616年，罗马教廷对哥白尼学说作出限制，伽利略受到警告；1632年，他出版《关于托勒密和哥白尼两大世界体系的对话》，次年被召至罗马受审。1633年，他被判“强烈嫌疑异端”，被要求公开放弃相关主张，并在余生受到软禁。</p>
+<p>这段历史不宜简化为“科学家对抗宗教”的单线故事。它涉及当时的经文解释、自然哲学、学术权威、出版许可、赞助关系和教廷内部政治，也涉及伽利略本人在论证策略上的选择。科学史的复杂性并不削弱观测证据的意义，反而提醒我们：新知识的接受既需要证据，也受到时代制度与思想环境的影响。</p>
+<p class="note">常被归给伽利略的“可是地球仍在转”（Eppur si muove）缺乏可靠的同时代证据，不能当作1633年庭审后的确定原话。</p></section>
+
+<section class="era-story-section"><span class="section-kicker">EPILOGUE · WHAT THE TELESCOPE CHANGED</span><h2>望远镜打开了天空，科学也学会了新的观看方式</h2>
+<p>伽利略的贡献并不只是“发明望远镜”，也不是用一台仪器瞬间证明了日心说。他改进并使用望远镜，把它变成系统研究天空的工具；他观察到月球地貌、木星卫星、金星相位和太阳黑子，并以公开出版推动这些证据进入共同讨论。</p>
+<p>望远镜让人类看到：天空中的天体并不总是完美、静止、围绕地球运行；行星系统可以拥有不同的运动中心；肉眼看似连续的银河，其实由无数恒星组成。但这些发现仍留下新的问题：行星究竟沿什么轨道运行？它们的速度为什么会改变？能否从观测中找出简洁而精确的数学规律？</p>
+<p>这些问题将把故事带向开普勒。第谷·布拉赫积累的高精度观测资料，帮助开普勒逐步放弃完美圆周，发现行星沿椭圆轨道运行。望远镜打开了天空，而数学将继续揭示天空运动的秩序。</p>
+<blockquote class="ancient-room-quote">新的仪器没有替人类思考，却让一些旧问题再也无法用旧答案轻易回答。</blockquote></section>
+
+<section class="era-source-list"><span class="section-kicker">SOURCES & FURTHER READING</span><h2>史料与延伸阅读</h2><p>本展厅将伽利略的观测记录、同时代其他观察者的贡献，以及后世科学史研究分开处理；关于教廷审查与审判的部分，尤其需要结合原始文书和现代学术研究阅读。</p>
+<ul>
+<li><a href="https://plato.stanford.edu/entries/galileo/" target="_blank" rel="noreferrer">Stanford Encyclopedia of Philosophy · Galileo Galilei ↗</a></li>
+<li><a href="https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/galileo-and-the-telescope/" target="_blank" rel="noreferrer">Library of Congress · Galileo and the Telescope ↗</a></li>
+<li><a href="https://science.nasa.gov/solar-system/moon/galileos-observations-of-the-moon-jupiter-venus-and-the-sun/" target="_blank" rel="noreferrer">NASA Science · Galileo's Observations of the Moon, Jupiter, Venus and the Sun ↗</a></li>
+<li><a href="https://brunelleschi.imss.fi.it/telescopiogalileo/etel.asp?c=50012" target="_blank" rel="noreferrer">Museo Galileo · Galileo's Observations ↗</a></li>
+<li><a href="https://www.loc.gov/item/2021667673/" target="_blank" rel="noreferrer">Library of Congress · Galileo's Observations and Calculations of the Medicean Planets (manuscript) ↗</a></li>
+<li><a href="https://sidereusnuncius.org/" target="_blank" rel="noreferrer">Sidereus Nuncius · English translation and primary text ↗</a></li>
+<li><a href="https://www.vaticanobservatory.org/resources/galileo/historical-events/galileo-a-quick-summary/" target="_blank" rel="noreferrer">Vatican Observatory · Galileo: A Quick Summary ↗</a></li>
+<li><a href="https://www.cambridge.org/core/journals/church-history/article/galileos-nontrial-1616-pretrial-16321633-and-trial-may-10-1633-a-review-of-procedure-featuring-routine-violations-of-the-forum-of-conscience/F5BB9632FA3F4C34B33C119A401EB3BC" target="_blank" rel="noreferrer">Cambridge University Press · Galileo's 1616 and 1633 proceedings ↗</a></li>
+</ul>
+<p class="note">科学史说明：金星盈亏排除了托勒密式金星模型，但不能单独区分哥白尼体系与第谷体系；木星卫星也不等于日心说的直接证明。望远镜观测提供的是一组相互补充、逐步改变宇宙图景的证据。</p></section>
+
+<nav class="era-chapter-navigation era-sequential-navigation" aria-label="历史时代导航">
+<a class="era-nav-link era-nav-previous" href="../heliocentric-revolution/"><span class="era-nav-direction">PREVIOUS EXHIBITION · 03 / 10</span><strong>回到上一时代：哥白尼与日心说革命</strong><span class="era-nav-arrow" aria-hidden="true">←</span></a>
+<a class="era-nav-link era-nav-next" href="../kepler-orbits/"><span class="era-nav-direction">NEXT EXHIBITION · 05 / 10</span><strong>探索下一时代：开普勒与行星运动</strong><span class="era-nav-arrow" aria-hidden="true">→</span></a>
+<a class="era-nav-return" href="../../#timeline">回到历史长河 ↑</a></nav></main>
+<footer class="history-footer"><span>COSMIC GRAVITY LAB · GALILEO AND THE TELESCOPE</span><a href="../../#timeline">回到历史长河 ↑</a></footer>
+</body></html>
