@@ -471,7 +471,7 @@ function drawCanvasScene(){renderCanvas2D({
  showVectors:$('vector-control').checked,showLabels:$('labels-control').checked,
  drawKeplerConicGuide,drawKeplerPreviewGuide,drawKeplerSectors
 });}
-function draw(){renderFrame({viewMode,solarRenderer:solarRendererLifecycle.getRenderer(),bodies:system.bodies,camera:camera3d,orbit,selectedId,trails,showTrails:$('trail-control').checked,showLabels:$('labels-control').checked,renderCanvas:drawCanvasScene});}
+function draw(){if(freeFlight.active)camera3d.freeFlight=freeFlight;else if(camera3d.freeFlight===freeFlight)delete camera3d.freeFlight;renderFrame({viewMode,solarRenderer:solarRendererLifecycle.getRenderer(),bodies:system.bodies,camera:camera3d,orbit,selectedId,trails,showTrails:$('trail-control').checked,showLabels:$('labels-control').checked,renderCanvas:drawCanvasScene});}
 function configureKeplerTrailSampling(){
  const max=Math.max(80,Number($('trail-length').value)||500);
  const elements=calculateKeplerElements(initialSceneState.snapshot?.bodies||system.bodies,initialSceneState.snapshot?.G??system.G);
