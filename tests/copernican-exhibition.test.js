@@ -21,7 +21,7 @@ test("Copernican exhibition is a complete third-era story", () => {
 test("Copernican exhibition preserves chronological navigation", () => {
   assert.match(page, /href="\.\.\/geocentric-order\/"[^>]*>[\s\S]*?回到上一时代：地心宇宙的秩序/);
   assert.match(page, /href="\.\.\/galileo-telescope\/"[^>]*>[\s\S]*?探索下一时代：伽利略与望远镜/);
-  assert.match(page, /href="\.\.\/#timeline"|href="\.\.\/#timeline"/);
+  assert.match(page, /href="\.\.\/\.\.\/#timeline"/);
   assert.match(page, /回到历史长河/);
 });
 
