@@ -213,7 +213,7 @@ test("Ptolemy has a complete standalone biography and correct first-person navig
     "一个成功的模型，也可能不是宇宙的真实结构"
   ]) assert.ok(page.includes(chapter), "missing Ptolemy chapter: " + chapter);
   assert.match(page, /href="\.\.\/copernicus\/"[\s\S]*?认识下一位星空探索者/);
-  assert.match(page, /href="\.\.\/\.\.\/"[\s\S]*?返回天文学历史首页/);
+  assert.match(page, /href="\.\.\/\.\.\/"[\s\S]*?回到天文学历史首页/);
   assert.doesNotMatch(page, /认识上一位星空探索者/);
   assert.match(page, /非托勒密生前画像/);
   assert.match(page, /美国国会图书馆/);
@@ -227,7 +227,7 @@ test("Ptolemy's next-person and history-home navigation use exhibition-style car
   const page = readFileSync(new URL("../astronomy-history/people/ptolemy/index.html", import.meta.url), "utf8");
   assert.match(page, /<nav class="person-story-navigation era-chapter-navigation"/);
   assert.match(page, /class="era-nav-link era-nav-next" href="\.\.\/copernicus\//);
-  assert.match(page, /class="era-nav-link person-story-home-card" href="\.\.\/"[\s\S]*?回到天文学历史首页/);
+  assert.match(page, /class="era-nav-link person-story-home-card" href="\.\.\/\.\."[\s\S]*?回到天文学历史首页/);
   assert.equal((page.match(/class="era-nav-link/g) || []).length, 2, "first person should have exactly two navigation cards");
   assert.doesNotMatch(page, /认识上一位星空探索者/);
   assert.match(styles, /\.person-story-navigation\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
