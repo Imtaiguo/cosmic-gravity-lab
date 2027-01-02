@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   GRAVITATIONAL_CONSTANT,
   calculateCavendishExperiment,
+  calculateDampedTorsionAngle,
   renderCavendishDiagram
 } from '../src/workspaces/cavendish.js';
 
@@ -63,4 +64,33 @@ test('Cavendish lab is linked from the Newton knowledge groups with a complete g
   assert.match(page, /扭转常量/);
   assert.match(page, /反推出万有引力常量/);
   assert.match(page, /模型边界/);
+});
+
+test('damped torsion response starts at the old equilibrium and settles at the new one', () => {
+  const initial = -0.02;
+  const target = 0.02;
+  const atStart = calculateDampedTorsionAngle({
+    initialAngleRad: initial, targetAngleRad: target,
+    timeSeconds: 0, oscillationPeriodS: 600
+  });
+  const afterManyPeriods = calculateDampedTorsionAngle({
+    initialAngleRad: initial, targetAngleRad: target,
+    timeSeconds: 12000, oscillationPeriodS: 600
+  });
+  assert.equal(atStart, initial);
+  assert.ok(Math.abs(afterManyPeriods - target) < 1e-6);
+});
+
+test('damped torsion response rejects invalid time and damping values', () => {
+  assert.throws(() => calculateDampedTorsionAngle({ timeSeconds: -1 }), RangeError);
+  assert.throws(() => calculateDampedTorsionAngle({ dampingRatio: 1 }), RangeError);
+});
+
+test('torsion balance diagram exposes independently movable source masses and arm', () => {
+  const profile = calculateCavendishExperiment();
+  const normal = renderCavendishDiagram(profile, { sourceSide: 1, visualAngleRad: 0.04 });
+  const reversed = renderCavendishDiagram(profile, { sourceSide: -1, visualAngleRad: -0.04 });
+  assert.match(normal, /id="cav-source-pair" transform="rotate\(0 260 168\)"/);
+  assert.match(reversed, /id="cav-source-pair" transform="rotate\(180 260 168\)"/);
+  assert.match(normal, /id="cav-arm-moving"/);
 });
