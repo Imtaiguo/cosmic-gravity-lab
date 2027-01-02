@@ -40,6 +40,43 @@ test('forward and horizontal-right vectors use the rendered simulation axes', ()
   assert.equal(freeFlightRight(1).z, 0);
 });
 
+test('orbit-to-FPS initialization matches the rendered Three.js position and view basis', () => {
+  const target = { x: 2.4, y: -1.3, z: .7 };
+  const orbit = { yaw: .83, pitch: -.31 };
+  const distance = 7.5;
+  const flight = createFreeFlightState(target, distance, orbit);
+  const cp = Math.cos(orbit.pitch);
+  const expectedPosition = {
+    x: target.x + distance * cp * Math.sin(orbit.yaw),
+    y: target.y - distance * cp * Math.cos(orbit.yaw),
+    z: target.z + distance * Math.sin(orbit.pitch)
+  };
+  assert.ok(Math.abs(flight.position.x - expectedPosition.x) < 1e-12);
+  assert.ok(Math.abs(flight.position.y - expectedPosition.y) < 1e-12);
+  assert.ok(Math.abs(flight.position.z - expectedPosition.z) < 1e-12);
+
+  const toTarget = {
+    x: (target.x - flight.position.x) / distance,
+    y: (target.y - flight.position.y) / distance,
+    z: (target.z - flight.position.z) / distance
+  };
+  const forward = freeFlightForward(flight.yaw, flight.pitch);
+  const right = freeFlightRight(flight.yaw);
+  assert.ok(Math.abs(forward.x - toTarget.x) < 1e-12);
+  assert.ok(Math.abs(forward.y - toTarget.y) < 1e-12);
+  assert.ok(Math.abs(forward.z - toTarget.z) < 1e-12);
+
+  // Three.js YXZ local +X, mapped from (x, y, z) to simulation (x, z, y).
+  const expectedRight = {
+    x: Math.cos(flight.yaw),
+    y: -Math.sin(flight.yaw),
+    z: 0
+  };
+  assert.ok(Math.abs(right.x - expectedRight.x) < 1e-12);
+  assert.ok(Math.abs(right.y - expectedRight.y) < 1e-12);
+  assert.equal(right.z, 0);
+});
+
 test('adaptive speed scales with nearest-body distance and remains bounded', () => {
   const bodies = [{ x: 0, y: 0, z: 0 }];
   assert.ok(adaptiveFlightSpeed({ x: .1, y: 0, z: 0 }, bodies) <
