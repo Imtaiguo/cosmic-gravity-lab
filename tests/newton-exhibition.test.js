@@ -44,8 +44,10 @@ test("Newton exhibition uses browser-native accessible formula markup", () => {
   assert.match(page, /F = G/);
   assert.match(page, /formula-symbol/);
   assert.match(page, /aria-label="合外力矢量等于质量乘以加速度矢量"/);
-  assert.match(page, /m<sub>1<\\/sub>m<sub>2<\\/sub>/);
-  assert.doesNotMatch(page, /\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\/);
+  assert.ok(page.includes("m<sub>1</sub>m<sub>2</sub>"));
+  assert.ok(page.includes("r<sup>2</sup>"));
+  assert.ok(!page.includes(String.raw`\\(`));
+  assert.ok(!page.includes(String.raw`\\)`));
   assert.match(page, /作用与反作用/);
   assert.match(page, /球对称天体/);
   assert.match(page, /现代SI制常见写法/);
