@@ -4,11 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="走近哥白尼，了解他所处的时代与改变人类宇宙观的思想。">
-<title>哥白尼 · 群星之间 · Cosmic Gravity Lab</title>
+<meta name="description" content="走近尼古拉·哥白尼：从文艺复兴时期的求学与教会生活，到日心体系的形成、《天体运行论》的出版，以及一场漫长的宇宙观变革。">
+<title>哥白尼：把地球从中心移开 · 群星之间 · Cosmic Gravity Lab</title>
 <link rel="stylesheet" href="../../../src/styles/design-tokens.css">
 <link rel="stylesheet" href="../../../src/styles/shared-components.css">
 <link rel="stylesheet" href="../../../src/styles/astronomy-history.css">
+<style>
+.copernicus-story{max-width:900px;margin:42px auto 0;padding:0 clamp(0px,2vw,18px)}
+.copernicus-story .story-lead{max-width:780px;margin:0 auto 42px;color:#d9d0bf;font:clamp(17px,2vw,21px)/2 var(--font-serif,Georgia,serif)}
+.copernicus-story .story-section{margin:0 auto 42px;padding:0 0 34px;border-bottom:1px solid rgba(205,174,119,.16)}
+.copernicus-story .story-section:last-of-type{border-bottom:0}
+.copernicus-story .story-kicker{color:#d7b979;font:10px var(--font-mono,monospace);letter-spacing:.19em}
+.copernicus-story h2{margin:10px 0 18px;color:#f0e5d2;font:500 clamp(23px,3vw,31px)/1.5 var(--font-serif,Georgia,serif)}
+.copernicus-story p{margin:0 0 15px;color:#b8c2d0;font-size:13px;line-height:2.05}
+.copernicus-story strong{color:#e8d6b5;font-weight:600}
+.copernicus-story .story-note{margin:22px 0;padding:18px 21px;border-left:2px solid rgba(226,190,125,.6);background:linear-gradient(90deg,rgba(226,190,125,.08),transparent);color:#c5b99f;font-size:12px;line-height:1.95}
+.copernicus-story .story-timeline{display:grid;grid-template-columns:92px 1fr;gap:0 18px;margin:24px 0}
+.copernicus-story .story-timeline time{padding:13px 0;color:#d7b979;font:11px var(--font-mono,monospace);border-top:1px solid rgba(205,174,119,.16)}
+.copernicus-story .story-timeline div{padding:11px 0 14px;border-top:1px solid rgba(205,174,119,.16)}
+.copernicus-story .story-timeline b{display:block;margin-bottom:5px;color:#e8dfd0;font-size:13px}
+.copernicus-story .story-timeline p{margin:0;font-size:12px}
+.copernicus-story .model-contrast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0}
+.copernicus-story .model-contrast article{padding:17px;border:1px solid rgba(205,174,119,.18);border-radius:8px;background:rgba(15,24,38,.62)}
+.copernicus-story .model-contrast h3{margin:0 0 9px;color:#e8d6b5;font:16px var(--font-serif,Georgia,serif)}
+.copernicus-story .model-contrast p{margin:0;font-size:12px}
+.copernicus-story .source-list{padding-left:18px;color:#aeb9c8;font-size:12px;line-height:2}
+.copernicus-story .source-list a{color:#d9bd83;text-decoration:underline;text-decoration-color:rgba(217,189,131,.35);text-underline-offset:3px}
+.copernicus-story .source-list li{margin:7px 0}
+.copernicus-story .story-next{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:35px 0 0;padding:22px;border:1px solid rgba(205,174,119,.2);border-radius:9px;background:linear-gradient(120deg,rgba(205,169,111,.08),rgba(13,20,32,.5))}
+.copernicus-story .story-next span{display:block;color:#a99b81;font-size:10px;letter-spacing:.12em}
+.copernicus-story .story-next b{display:block;margin-top:7px;color:#eee2cc;font:18px var(--font-serif,Georgia,serif)}
+.copernicus-story .story-next a{flex:none;color:#d7b979;text-decoration:none;font-size:12px}
+@media(max-width:620px){.copernicus-story{margin-top:30px}.copernicus-story .model-contrast{grid-template-columns:1fr}.copernicus-story .story-timeline{grid-template-columns:75px 1fr;gap:0 12px}.copernicus-story .story-next{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body class="history-page">
 <header class="history-nav">
@@ -20,20 +48,64 @@
   <section class="person-room-cover" aria-labelledby="person-title">
     <div class="person-room-copy">
       <span class="person-room-kicker">PART II · THE PEOPLE BEHIND THE STARS · II</span>
-      <h1 id="person-title">哥白尼</h1>
-      <span class="person-room-era">文艺复兴 · 15—16世纪</span>
-      <p class="person-room-tagline">他重新摆放宇宙中的位置，让地球不再居于故事中央。</p>
+      <h1 id="person-title">尼古拉·哥白尼</h1>
+      <span class="person-room-era">1473—1543 · 文艺复兴时期的欧洲</span>
+      <p class="person-room-tagline">他没有亲眼看见地球从太空中转动，却用一套新的数学图景，让人类第一次认真地把自己的家园也当作一颗行星。</p>
     </div>
     <figure class="person-room-portrait">
-      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nikolaus_KopernikusFXD.jpg" alt="哥白尼的历史肖像" loading="eager" decoding="async">
-      <figcaption>约1580年肖像 · 哥白尼逝世后的画像 · <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_KopernikusFXD.jpg" target="_blank" rel="noreferrer">查看肖像来源</a></figcaption>
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nikolaus_KopernikusFXD.jpg" alt="传统归于托伦市政厅哥白尼肖像的后世绘画" loading="eager" decoding="async">
+      <figcaption>约16世纪末的哥白尼肖像，绘于他逝世之后 · <a href="https://commons.wikimedia.org/wiki/File:Nikolaus_KopernikusFXD.jpg" target="_blank" rel="noopener noreferrer">查看图像与来源说明</a></figcaption>
     </figure>
   </section>
-  <section class="person-room-intro">
-    <span class="section-kicker">A LIFE AMONG THE STARS</span>
-    <p>如果地球并不是静止的中心，天空中那些复杂的运动会不会变得更容易理解？哥白尼重新安排了太阳、地球与行星的位置。</p>
-  </section>
-  <p class="person-room-next">这间人物展厅已经为你打开。完整传记、历史文献与互动内容将在后续逐步展开；我们会把史实、争论与时代背景讲清楚，而不急着用几句话概括一个人的一生。</p>
+  <section class="person-room-intro"><span class="section-kicker">A LIFE AMONG THE STARS</span><p>哥白尼的故事不是一个人突然想到“太阳才是中心”的瞬间。它发生在大学、教会行政机构、古代文本重新流通的文艺复兴世界里，也经历了数十年的计算、犹豫、交流与出版。</p></section>
+  <div class="copernicus-story">
+    <p class="story-lead">1543年，一本厚重的天文学著作在纽伦堡付印。它提出：每天看似绕地球转动的天空，也许只是地球自身转动的结果；一年中太阳的视运动，也许来自地球绕太阳运行。这个想法后来被称为哥白尼革命。但在成为革命之前，它首先是一位学者对天文学旧问题的长期追问。</p>
+    <section class="story-section"><span class="story-kicker">01 · A WORLD IN TRANSITION</span><h2>一个商人家庭的孩子，走进了知识的世界</h2>
+      <p>尼古拉·哥白尼（Nicolaus Copernicus，波兰语名 Mikołaj Kopernik）于<strong>1473年2月19日</strong>出生在托伦（Toruń）。这座城市当时属于普鲁士王室领地，处于波兰王国的政治框架之内。哥白尼的父亲是商人；父亲去世后，舅舅卢卡斯·瓦岑罗德（Lucas Watzenrode）承担起照料他的责任。瓦岑罗德后来成为瓦尔米亚主教，这一家庭关系深刻影响了哥白尼的教育与职业道路。</p>
+      <p>1491年，哥白尼进入克拉科夫大学学习。在那里，他接触到数学、天文学和人文学科。1496年，他前往意大利博洛尼亚学习教会法，并与天文学家多梅尼科·玛利亚·诺瓦拉（Domenico Maria Novara）有了学术接触。此后，他又在帕多瓦学习医学，并于1503年在费拉拉取得教会法博士学位。</p>
+      <p>这些经历提醒我们：哥白尼并不是今天意义上只在大学天文系工作的职业天文学家。他是一位受过广泛教育的教士、行政管理者、医生和数学天文学研究者。天文学研究贯穿他的生活，却常常需要在其他职责之间挤出时间。</p>
+      <div class="story-note">他的出生地与当时的政治归属，不能简单套用今天的国界和民族身份。更准确的做法，是把哥白尼放回15—16世纪波罗的海地区复杂的政治、语言与学术环境中理解。</div>
+    </section>
+    <section class="story-section"><span class="story-kicker">02 · THE QUESTIONS IN THE OLD SKY</span><h2>旧宇宙并非荒唐：它有自己的成功，也有难以统一的部分</h2>
+      <p>在哥白尼之前，欧洲学者长期使用托勒密体系计算行星位置。它以地球为静止中心，通过偏心圆、本轮和均轮等几何结构，能够相当有效地预测肉眼所见的行星运动。它并不是一个随意编造的故事，而是一套经过长期修订、服务于历法和天文计算的数学体系。</p>
+      <p>问题在于，随着不同模型和参数不断累积，天文学家越来越难以从一套统一、协调的原则中理解天体运动。哥白尼在《天体运行论》中表达了对这种不协调的忧虑。他尤其不满意托勒密体系中等距点（equant）对匀速圆周运动原则的处理，希望找到一个结构更协调的天体模型。</p>
+      <p>把太阳置于行星系统的中心附近后，行星次序与周期之间出现了更清楚的关系。地球不再是一个特殊的静止中心，而成为一颗参与运动的行星。这个改变让一些原本复杂的视运动获得了统一的几何解释。</p>
+    </section>
+    <section class="story-section"><span class="story-kicker">03 · A NEW ARRANGEMENT OF THE COSMOS</span><h2>哥白尼究竟改变了什么？</h2>
+      <p>哥白尼模型最有力量的地方，不只是把太阳和地球交换位置，而是重新解释了观测者所在的位置。地球每天自转，天空便呈现出周日周转的表象；地球每年绕太阳运行，太阳在黄道上的周年视运动便有了新的解释；其他行星的逆行，也可以理解为地球与它们以不同速度绕日运行时产生的相对视运动。</p>
+      <div class="model-contrast"><article><h3>地心体系中的逆行</h3><p>行星在天空中有时会暂时改变相对于恒星背景的移动方向。传统模型用本轮等几何结构描述这种表观运动。</p></article><article><h3>日心体系中的逆行</h3><p>当地球在内侧轨道上超过外侧行星时，行星相对于遥远恒星的视位置会短暂向后移动。这是相对运动造成的表观效果。</p></article></div>
+      <p>哥白尼也提出地球的自转、绕日公转以及地轴方向缓慢变化的解释。这些主张把地球从静止舞台变成了一个运动中的天体，迫使学者重新思考运动、重力、天球和宇宙结构。</p>
+      <div class="story-note">重要的历史背景：哥白尼并不是第一个提出日心思想的人。古希腊的阿里斯塔克（Aristarchus of Samos）早已提出过太阳中心的设想。哥白尼的独特贡献，是在文艺复兴时期重新建立并系统论证了一套较完整的数学日心体系。</div>
+    </section>
+    <section class="story-section"><span class="story-kicker">04 · THE LIMITS OF A REVOLUTION</span><h2>他仍然相信圆：哥白尼不是现代太阳系模型的终点</h2>
+      <p>今天回看哥白尼，很容易把他的模型想象成我们熟悉的太阳系图。但这会掩盖真正的历史。哥白尼仍坚持天体运动应由匀速圆周运动构成，因此他的体系依旧需要偏心圆和本轮等复杂几何结构。它没有直接使用后来开普勒发现的椭圆轨道，也没有牛顿的万有引力来解释行星为何沿这些轨道运动。</p>
+      <p>日心体系在概念上重新安排了行星的秩序，却不意味着它在所有行星位置预测上立即全面胜过托勒密体系。它也带来新的物理难题：如果地球真的在运动，为什么地面物体没有明显落在后面？如果地球绕太阳运行，为什么当时还没有测出恒星的周年视差？在哥白尼时代，这些问题都没有得到令人信服的完整回答。</p>
+      <p>恒星视差直到19世纪才被可靠测量。地球运动的物理解释，也要等到伽利略、开普勒、牛顿等人从观测、运动学和动力学等不同方向继续推进。哥白尼打开了一扇门，但门后的道路仍很长。</p>
+    </section>
+    <section class="story-section"><span class="story-kicker">05 · FROM MANUSCRIPT TO PRINT</span><h2>一份手稿，等待了几十年才走向印刷</h2>
+      <p>大约在1510—1514年间，哥白尼写成一份简短的手稿摘要，后世称为<strong>《小评注》（Commentariolus）</strong>。它概述了日心体系的基本设想，并以少量副本在学者之间流传。这说明他的核心思想并非到1543年才突然出现。</p>
+      <p>哥白尼长期没有出版完整著作。原因不能简单归结为“害怕宗教迫害”：他的谨慎可能涉及学术论证尚未完成、数学细节复杂、对批评的顾虑，以及他本人的性格和职业处境。现有史料不足以把这段沉默解释成单一原因。</p>
+      <p>1539年，年轻的数学家乔治·约阿希姆·雷蒂库斯（Georg Joachim Rheticus）来到弗龙堡拜访哥白尼。雷蒂库斯对新体系充满兴趣，随后出版《第一叙述》（Narratio Prima），向学术界介绍哥白尼的理论，也积极推动完整著作付印。最终，《天体运行论》于<strong>1543年在纽伦堡出版</strong>。</p>
+      <div class="story-timeline"><time>1473</time><div><b>出生于托伦</b><p>哥白尼出生于普鲁士王室领地的商业城市托伦。</p></div><time>1491</time><div><b>进入克拉科夫大学</b><p>开始接受大学教育，接触数学与天文学。</p></div><time>1496—1503</time><div><b>在意大利继续学习</b><p>先后在博洛尼亚、帕多瓦和费拉拉求学。</p></div><time>约1510—14</time><div><b>《小评注》形成并流传</b><p>日心体系的核心思想已在学者间传播。</p></div><time>1539</time><div><b>雷蒂库斯前来拜访</b><p>交流与出版推动，使长期准备的著作走向印刷。</p></div><time>1543</time><div><b>《天体运行论》出版</b><p>完整日心体系进入更广泛的学术讨论。</p></div></div>
+    </section>
+    <section class="story-section"><span class="story-kicker">06 · THE BOOK AND ITS RECEPTION</span><h2>书出版了，但它并没有立刻让世界改变</h2>
+      <p>《天体运行论》全名为《天球运行论》（De revolutionibus orbium coelestium）。哥白尼将书献给教皇保禄三世，并在献辞中回应可能的质疑。印刷过程中，路德宗神学家安德烈亚斯·奥西安德尔（Andreas Osiander）未经署名加入一篇致读者序言，把书中的宇宙结构说成一种便于计算的数学假设，而非必须被当作真实宇宙结构的主张。后来，开普勒明确揭示了这篇序言并非哥白尼所写。</p>
+      <p>这段出版史很重要，因为它提醒我们：一本科学著作的面世，不只是作者与思想的故事，也牵涉出版者、编辑、读者、赞助关系和当时的知识环境。哥白尼本人是否在临终前看到了印出的书，常被讲成一个动人的故事；但具体情节带有后世传说色彩，不宜当作完全确定的事实。</p>
+      <p>哥白尼于1543年5月24日在弗龙堡去世。此后，天文学家并没有立即一致接受日心体系。第谷·布拉赫提出了另一种折衷宇宙模型；开普勒利用第谷的精密观测发展出椭圆轨道；伽利略的望远镜观测提供了新的证据；牛顿则在更晚的时候用运动定律和万有引力建立起统一的动力学解释。</p>
+      <div class="story-note">“哥白尼革命”不是1543年某一天所有人突然改变信念，而是一场跨越数代人的知识转型。它改变了后世提出问题的方式，也让地球在宇宙中的位置成为可以通过数学、观测和物理理论检验的问题。</div>
+    </section>
+    <section class="story-section"><span class="story-kicker">07 · PRIMARY SOURCES & FURTHER READING</span><h2>走近原始文献，也看看后来的研究</h2>
+      <p>下面的资料把人物生平、数学体系和出版史分开呈现。历史肖像是后世图像，并非哥白尼生前的摄影式记录；阅读时也应区分当时文献、后来的学术解释与现代科普叙述。</p>
+      <ul class="source-list">
+        <li><a href="https://catalogue.museogalileo.it/biography/NicolausCopernicus.html" target="_blank" rel="noopener noreferrer">Museo Galileo：Nicolaus Copernicus</a> — 生平、求学经历、教会职务、研究与出版时间线。</li>
+        <li><a href="https://plato.stanford.edu/entries/copernicus/" target="_blank" rel="noopener noreferrer">Stanford Encyclopedia of Philosophy：Nicolaus Copernicus</a> — 哥白尼宇宙体系、思想背景、数学模型与早期接受史。</li>
+        <li><a href="https://www.loc.gov/collections/finding-our-place-in-the-cosmos-with-carl-sagan/articles-and-essays/modeling-the-cosmos/whose-revolution-copernicus-brahe-and-kepler" target="_blank" rel="noopener noreferrer">美国国会图书馆：Whose Revolution? Copernicus, Brahe & Kepler</a> — 哥白尼之前的思想脉络，以及他的模型与现代太阳系图景的差别。</li>
+        <li><a href="https://www.early-astronomy-um.org/western_revolutionibus1.php" target="_blank" rel="noopener noreferrer">University of Michigan：De Revolutionibus (1543)</a> — 1543年版本及《小评注》传播背景。</li>
+        <li><a href="https://mathshistory.st-andrews.ac.uk/Biographies/Copernicus/" target="_blank" rel="noopener noreferrer">MacTutor History of Mathematics：Nicolaus Copernicus</a> — 求学、观测、雷蒂库斯与印刷过程的补充资料。</li>
+      </ul>
+    </section>
+    <div class="story-next"><div><span>THE NEXT STAR EXPLORER · III</span><b>第谷·布拉赫：用一生测量天空的人</b></div><a href="../tycho-brahe/">认识下一位星空探索者 ↗</a></div>
+  </div>
 </main>
 <footer class="history-footer"><span>COSMIC GRAVITY LAB · THE HUMAN STORY</span><a href="../../#people">回到人物长廊 ↑</a></footer>
 </body>
